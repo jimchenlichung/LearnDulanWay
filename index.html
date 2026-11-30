@@ -21,7 +21,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   
   <!-- Stylesheet with Cache Buster -->
-  <link rel="stylesheet" href="style.css?v=20261130_spacing">
+  <link rel="stylesheet" href="style.css?v=20261130_mobile2">
   
   
   <style>
@@ -114,6 +114,27 @@
     html.light .btn-course-secondary:hover {
       background: rgba(0, 0, 0, 0.12) !important;
       color: #000000 !important;
+    }
+
+    /* 最新即時特報（熱門推薦與近期活動）：確保電腦版與手機版每個活動之間都留出一到兩行的明顯空白 */
+    .event-promo-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      column-gap: 2.25rem !important;
+      row-gap: 3.75rem !important;
+    }
+    @media (max-width: 860px) {
+      .event-promo-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0 !important;
+      }
+      .event-promo-grid > .promo-card {
+        margin-bottom: 3.5rem !important;
+      }
+      .event-promo-grid > .promo-card:last-child {
+        margin-bottom: 0 !important;
+      }
     }
 
   </style>

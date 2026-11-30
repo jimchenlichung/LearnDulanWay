@@ -2367,8 +2367,15 @@ textarea {
 
 @media (max-width: 860px) {
   .event-promo-grid {
-    grid-template-columns: 1fr;
-    row-gap: 2.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .event-promo-grid > .promo-card {
+    margin-bottom: 3.5rem;
+  }
+  .event-promo-grid > .promo-card:last-child {
+    margin-bottom: 0;
   }
 }
 
