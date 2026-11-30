@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎵 歌曲創作・都蘭山海音樂館｜用旋律書寫生命故事 - 都蘭共學堂</title>
+  <meta name="description" content="都蘭共學堂《歌曲創作》共創音樂典藏館。收錄每一位共學夥伴用真摯情感與 AI 協作譜寫的原創歌曲，包含 Tina 雅婷（藍雅婷）、都蘭阿鐘、夠夠阿華等創作者的動人旋律。">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dulan: {
+              forest: '#1E3F33',
+              dark: '#122820',
+              sand: '#F9F6F0',
+              clay: '#C86D51',
+              teal: '#0D7377',
+              wood: '#8C6849'
+            }
+          },
+          fontFamily: {
+            sans: ['Noto Sans TC', 'sans-serif'],
+            serif: ['Noto Serif TC', 'serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="font-sans text-gray-800 bg-[#F9F6F0] antialiased min-h-screen flex flex-col">
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="https://dulanway.org/" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#1E3F33] bg-[#F9F6F0] hover:bg-emerald-50 px-4 py-2 rounded-full border border-[#1E3F33]/15 transition">
+          <i class="fa-solid fa-arrow-left"></i> 返回共學堂首頁
+        </a>
+        <a href="#creators" class="hidden sm:inline-flex items-center gap-1.5 text-xs font-bold text-white bg-[#C86D51] hover:bg-[#b55c42] px-3.5 py-2 rounded-full shadow-sm transition">
+          <i class="fa-solid fa-headphones"></i> 創作者展廳
+        </a>
+      </div>
+      <div class="text-right">
+        <span class="font-serif text-lg font-bold text-[#1E3F33] block leading-none">歌曲創作・山海音樂館</span>
+        <span class="text-[10px] text-[#C86D51] tracking-widest uppercase block mt-1">Dulan Original Songwriting Showcase</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Banner -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-[#1E3F33] via-[#122820] to-[#0D7377] text-white py-16 sm:py-24">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center space-y-6 relative z-10">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-amber-200 text-xs sm:text-sm font-semibold border border-white/20">
+        🎵 都蘭共學堂 ╳ 原創音樂與生命故事共創典藏
+      </span>
+      <h1 class="font-serif text-3xl sm:text-5xl md:text-6xl font-bold leading-tight">
+        《歌曲創作》把心裡的話，唱成一首歌
+      </h1>
+      <p class="text-sm sm:text-lg text-white/85 max-w-3xl mx-auto leading-relaxed">
+        在都蘭共學堂，每一個人都是自己生命的詞曲作家。無論是寫給母親與家人的深情告白、走過半生對自己的溫柔擁抱，或是山海慢活的靈感吟唱——這裡收錄了每一位共學夥伴用真摯情感與 AI 協作譜寫的原創歌曲。
+      </p>
+
+      <!-- Creator Quick Jump Pills -->
+      <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
+        <button onclick="switchCreator('all')" id="tab-all" class="creator-tab active inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#C86D51] text-white shadow-lg transition cursor-pointer">
+          <i class="fa-solid fa-compact-disc"></i> 全部創作者作品
+        </button>
+        <button onclick="switchCreator('tina')" id="tab-tina" class="creator-tab inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition cursor-pointer">
+          <span>🎤</span> 1. Tina 雅婷（藍雅婷） <span class="bg-amber-400 text-[#122820] text-[11px] px-2 py-0.5 rounded-full font-extrabold">6 首</span>
+        </button>
+        <button onclick="switchCreator('azhong')" id="tab-azhong" class="creator-tab inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition cursor-pointer">
+          <span>🌊</span> 2. 都蘭阿鐘（陳豊鍾）
+        </button>
+        <button onclick="switchCreator('ahua')" id="tab-ahua" class="creator-tab inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition cursor-pointer">
+          <span>🎸</span> 3. 夠夠阿華
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-6xl mx-auto w-full px-4 sm:px-6 py-12 space-y-16 flex-1" id="creators">
+
+    <!-- ==========================================
+         創作者 1：Tina 雅婷（藍雅婷）
+         ========================================== -->
+    <section id="section-tina" class="creator-section bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden p-6 sm:p-10 md:p-12 space-y-10">
+      <!-- Creator Profile Header -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-8 border-b border-gray-100">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold border border-rose-200">
+            <span>🎤 第一位收錄創作者</span>
+            <span>｜</span>
+            <span>親情告白 ╳ 生命留白 ╳ 溫柔療癒</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#1E3F33] flex items-center gap-3">
+            <span>Tina 雅婷（藍雅婷）</span>
+          </h2>
+          <p class="text-gray-600 text-sm sm:text-base leading-relaxed max-w-3xl">
+            將平常說不出口的感謝、對母親與婆婆的深厚親情，以及走過半生回望自己的溫柔體悟，化作一首首動人的台語與華語旋律。每一句歌詞都是真實生命的凝鍊，「半生已過，人間未晚；當我不再急著填滿每個片段，才懂得留白也是一種圓滿。」
+          </p>
+        </div>
+        <div class="flex flex-col sm:flex-row md:flex-col gap-2.5 shrink-0">
+          <span class="inline-flex items-center justify-center gap-2 bg-[#1E3F33] text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-sm">
+            <i class="fa-solid fa-music text-amber-300"></i> 已收錄 6 首原創單曲 MV
+          </span>
+          <a href="https://www.youtube.com/watch?v=09KeMGZ3oPg" target="_blank" class="inline-flex items-center justify-center gap-2 bg-red-50 hover:bg-red-100 text-red-700 text-xs font-bold px-4 py-2.5 rounded-2xl border border-red-200 transition">
+            <i class="fa-brands fa-youtube text-red-600"></i> 前往 YouTube 頻道聆聽 ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- 6 Songs Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Song 1: 心頭肉 -->
+        <article class="bg-[#F9F6F0]/70 rounded-2xl border border-[#1E3F33]/10 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="aspect-video bg-black relative">
+              <iframe class="w-full h-full" src="https://www.youtube.com/embed/09KeMGZ3oPg" title="《心頭肉》給媽媽的一首歌 ❤️ - 藍雅婷" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-rose-100 text-rose-800 text-xs font-bold">❤️ 獻給最愛的媽媽｜台語溫情創作</span>
+                <a href="https://youtu.be/09KeMGZ3oPg" target="_blank" class="text-xs text-[#C86D51] hover:underline font-bold">YouTube 開啟 ↗</a>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1E3F33]">
+                1. 《心頭肉》給媽媽的一首歌 ❤️
+              </h3>
+              <p class="text-gray-600 text-sm leading-relaxed">
+                「這首歌寫了很久，我用妳喜歡的台語和旋律，把一直想對妳說的話，一點一點寫進歌裡。有些話平常說不出口，但我希望妳知道：我一直都很感謝妳，也一直都很愛妳。這首歌，送給最愛的媽媽 ❤️」
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 bg-white/80 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+            <span>✍️ 創作者：Tina 雅婷（藍雅婷）</span>
+            <button onclick="copySongLink('https://youtu.be/09KeMGZ3oPg')" class="text-[#1E3F33] hover:text-[#C86D51] font-bold cursor-pointer">
+              <i class="fa-solid fa-share-nodes"></i> 複製歌曲連結
+            </button>
+          </div>
+        </article>
+
+        <!-- Song 2: 妳的心事我知影 -->
+        <article class="bg-[#F9F6F0]/70 rounded-2xl border border-[#1E3F33]/10 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="aspect-video bg-black relative">
+              <iframe class="w-full h-full" src="https://www.youtube.com/embed/n9hUdx4qUhc" title="《妳的心事我知影》專屬寫給婆婆的一首歌 - 藍雅婷" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">🌷 專屬寫給婆婆｜惜情感恩之歌</span>
+                <a href="https://youtu.be/n9hUdx4qUhc" target="_blank" class="text-xs text-[#C86D51] hover:underline font-bold">YouTube 開啟 ↗</a>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1E3F33]">
+                2. 《妳的心事我知影》專屬寫給婆婆的一首歌
+              </h3>
+              <p class="text-gray-600 text-sm leading-relaxed">
+                「《妳的心事我知影》——專屬寫給婆婆的一首歌。記錄這份難得而珍貴的親情，用溫暖的台語歌聲傾聽長輩心底的牽掛與溫柔，分享這份跨越血緣的愛與感恩。」
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 bg-white/80 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+            <span>✍️ 創作者：Tina 雅婷（藍雅婷）</span>
+            <button onclick="copySongLink('https://youtu.be/n9hUdx4qUhc')" class="text-[#1E3F33] hover:text-[#C86D51] font-bold cursor-pointer">
+              <i class="fa-solid fa-share-nodes"></i> 複製歌曲連結
+            </button>
+          </div>
+        </article>
+
+        <!-- Song 3: 後來才看見自己 -->
+        <article class="bg-[#F9F6F0]/70 rounded-2xl border border-[#1E3F33]/10 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="aspect-video bg-black relative">
+              <iframe class="w-full h-full" src="https://www.youtube.com/embed/BzeyQDrDQ2E" title="《後來才看見自己》｜換我好好愛妳｜ - 藍雅婷" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">🌿 內在覺察與自我擁抱</span>
+                <a href="https://youtu.be/BzeyQDrDQ2E" target="_blank" class="text-xs text-[#C86D51] hover:underline font-bold">YouTube 開啟 ↗</a>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1E3F33]">
+                3. 《後來才看見自己》｜換我好好愛妳
+              </h3>
+              <p class="text-gray-600 text-sm leading-relaxed">
+                「後來才看見自己，換我好好愛妳——寫給一路走來的自己。」在照顧家人與奔波歲月之後，回頭看見那個始終堅韌溫柔的自己，給自己一個最深、最暖的擁抱。
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 bg-white/80 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+            <span>✍️ 創作者：Tina 雅婷（藍雅婷）</span>
+            <button onclick="copySongLink('https://youtu.be/BzeyQDrDQ2E')" class="text-[#1E3F33] hover:text-[#C86D51] font-bold cursor-pointer">
+              <i class="fa-solid fa-share-nodes"></i> 複製歌曲連結
+            </button>
+          </div>
+        </article>
+
+        <!-- Song 4: 人間留白 -->
+        <article class="bg-[#F9F6F0]/70 rounded-2xl border border-[#1E3F33]/10 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="aspect-video bg-black relative">
+              <iframe class="w-full h-full" src="https://www.youtube.com/embed/C9y047z6YH0" title="〈人間留白〉五十有感。 - 藍雅婷" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-teal-100 text-teal-800 text-xs font-bold">🍵 五十有感｜人生哲思代表作</span>
+                <a href="https://youtu.be/C9y047z6YH0" target="_blank" class="text-xs text-[#C86D51] hover:underline font-bold">YouTube 開啟 ↗</a>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1E3F33]">
+                4. 〈人間留白〉五十有感
+              </h3>
+              <p class="text-gray-600 text-sm leading-relaxed">
+                「五十有感，留一首歌給自己。走過半生，對人事多了幾分理解，也學著為生活留些空白。半生已過，人間未晚；不必每朵花都為我盛開，也能深愛整個春天。」
+              </p>
+              <details class="text-xs text-gray-600 bg-white/90 p-3.5 rounded-xl border border-gray-200 cursor-pointer">
+                <summary class="font-bold text-[#1E3F33] hover:text-[#C86D51]">📖 點擊展開〈人間留白〉完整歌詞（作詞：藍雅婷）</summary>
+                <div class="mt-3 space-y-2 leading-relaxed whitespace-pre-line text-gray-700 border-t border-gray-100 pt-2">曾把遠方　當作答案 ／ 一路走著　忘了回頭看
+那些急著抵達的地方 ／ 如今想起　已不再遙遠
+
+有些日子　沒有聲響 ／ 卻在心裡　留下了重量
+曾經以為時間會帶走一切 ／ 後來發現　有些仍在身旁
+
+窗前的光　移過半晌 ／ 照見杯底　未散的茶香
+原來歲月　不是將一切遺忘 ／ 而是讓往事　有了不同的模樣
+
+半生已過　人間未晚 ／ 有些故事　不必說完
+不必每朵花都為我盛開 ／ 也能深愛　整個春天
+
+半生已過　心仍柔軟 ／ 有些悲喜　不必分兩端
+當我不再急著填滿每個片段 ／ 才懂得留白　也是一種圓滿
+
+窗外的光　慢慢轉暗 ／ 杯中的茶　還留著溫暖
+半生已過　人間未晚 ／ 心有天地　此去 悠然</div>
+              </details>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 bg-white/80 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+            <span>✍️ 作詞／創作者：Tina 雅婷（藍雅婷）</span>
+            <button onclick="copySongLink('https://youtu.be/C9y047z6YH0')" class="text-[#1E3F33] hover:text-[#C86D51] font-bold cursor-pointer">
+              <i class="fa-solid fa-share-nodes"></i> 複製歌曲連結
+            </button>
+          </div>
+        </article>
+
+        <!-- Song 5: 創作單曲 I (tNQY41w20iY) -->
+        <article class="bg-[#F9F6F0]/70 rounded-2xl border border-[#1E3F33]/10 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="aspect-video bg-black relative">
+              <iframe class="w-full h-full" src="https://www.youtube.com/embed/tNQY41w20iY" title="Tina 雅婷 原創音樂隨筆 (一) - 藍雅婷" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-purple-100 text-purple-800 text-xs font-bold">🎶 原創音樂隨筆｜2026.09.10 典藏</span>
+                <a href="https://youtu.be/tNQY41w20iY" target="_blank" class="text-xs text-[#C86D51] hover:underline font-bold">YouTube 開啟 ↗</a>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1E3F33]">
+                5. 雅婷原創音樂隨筆（一）｜秋日心曲
+              </h3>
+              <p class="text-gray-600 text-sm leading-relaxed">
+                收錄於 Tina 雅婷個人創作典藏，以溫潤旋律記錄日常生活中的微光與感動，讓音樂成為陪伴心靈流動的溫柔力量。
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 bg-white/80 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+            <span>✍️ 創作者：Tina 雅婷（藍雅婷）</span>
+            <button onclick="copySongLink('https://youtu.be/tNQY41w20iY')" class="text-[#1E3F33] hover:text-[#C86D51] font-bold cursor-pointer">
+              <i class="fa-solid fa-share-nodes"></i> 複製歌曲連結
+            </button>
+          </div>
+        </article>
+
+        <!-- Song 6: 創作單曲 II (sX4pHmicHfw) -->
+        <article class="bg-[#F9F6F0]/70 rounded-2xl border border-[#1E3F33]/10 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="aspect-video bg-black relative">
+              <iframe class="w-full h-full" src="https://www.youtube.com/embed/sX4pHmicHfw" title="Tina 雅婷 原創音樂隨筆 (二) - 藍雅婷" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">🎶 原創音樂隨筆｜2026.09.10 典藏</span>
+                <a href="https://youtu.be/sX4pHmicHfw" target="_blank" class="text-xs text-[#C86D51] hover:underline font-bold">YouTube 開啟 ↗</a>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1E3F33]">
+                6. 雅婷原創音樂隨筆（二）｜歲月輕吟
+              </h3>
+              <p class="text-gray-600 text-sm leading-relaxed">
+                以細膩的情感與輕柔節奏，吟唱歲月裡的靜好時光。在音符起落之間，找回內心的平靜與自在。
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 bg-white/80 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+            <span>✍️ 創作者：Tina 雅婷（藍雅婷）</span>
+            <button onclick="copySongLink('https://youtu.be/sX4pHmicHfw')" class="text-[#1E3F33] hover:text-[#C86D51] font-bold cursor-pointer">
+              <i class="fa-solid fa-share-nodes"></i> 複製歌曲連結
+            </button>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- ==========================================
+         創作者 2：都蘭阿鐘（陳豊鍾）
+         ========================================== -->
+    <section id="section-azhong" class="creator-section bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden p-6 sm:p-10 md:p-12 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-gray-100">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200">
+            <span>🌊 第二位收錄創作者</span>
+            <span>｜</span>
+            <span>都蘭山海慢活 ╳ 人生 70 才開始 ╳ 生活小事</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#1E3F33]">
+            都蘭阿鐘（陳豊鍾）
+          </h2>
+          <p class="text-gray-600 text-sm sm:text-base leading-relaxed max-w-3xl">
+            四季八里自然莊園與都蘭共學堂創辦人。「一手拿滑鼠，一手摸泥土」，將每天清晨在都蘭山麓、八里溪畔與鉛橋海灘衝浪漂浮的生命感悟，化為文字、播客與 AI 協作音樂創作。
+          </p>
+        </div>
+        <div class="shrink-0">
+          <span class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold px-4 py-2.5 rounded-2xl">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> 作品專區已就緒・持續收錄上架中
+          </span>
+        </div>
+      </div>
+
+      <div class="bg-[#F9F6F0] rounded-2xl p-8 text-center space-y-4 border border-dashed border-[#1E3F33]/20">
+        <div class="w-14 h-14 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] flex items-center justify-center mx-auto text-2xl">
+          <i class="fa-solid fa-guitar"></i>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-[#1E3F33]">都蘭阿鐘 原創歌曲專區</h3>
+        <p class="text-sm text-gray-600 max-w-xl mx-auto leading-relaxed">
+          本區連結雲端硬碟 <code class="bg-white px-2 py-0.5 rounded border border-gray-200 text-[#C86D51]">02_Products/歌曲創作/都蘭阿鐘</code> 資料夾。只要將新的歌曲 YouTube 連結或影音檔案放入資料夾，即可隨時一鍵同步上架至此展廳！
+        </p>
+        <div class="pt-2 flex flex-wrap justify-center gap-3">
+          <a href="../azhong/index.html" class="inline-flex items-center gap-2 text-xs font-bold text-[#1E3F33] bg-white hover:bg-emerald-50 px-4 py-2.5 rounded-full border border-[#1E3F33]/20 transition">
+            📖 查看阿鐘老師個人專頁 ➡️
+          </a>
+          <a href="../blog/index.html" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-[#1E3F33] hover:bg-[#122820] px-4 py-2.5 rounded-full transition">
+            🌿 閱讀阿鐘《生活小事》慢活日誌 ➡️
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         創作者 3：夠夠阿華
+         ========================================== -->
+    <section id="section-ahua" class="creator-section bg-white rounded-3xl shadow-xl border border-gray-100 overflow-hidden p-6 sm:p-10 md:p-12 space-y-8">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6 pb-6 border-b border-gray-100">
+        <div class="space-y-3">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold border border-amber-200">
+            <span>🎸 第三位收錄創作者</span>
+            <span>｜</span>
+            <span>土地共生 ╳ 快樂共學 ╳ 自由吟唱</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-[#1E3F33]">
+            夠夠阿華
+          </h2>
+          <p class="text-gray-600 text-sm sm:text-base leading-relaxed max-w-3xl">
+            都蘭共學堂核心共創夥伴與英語共學領航導師。熱愛自然土地與音樂創作，將花東縱谷與太平洋畔的自在活力融入歌聲之中。
+          </p>
+        </div>
+        <div class="shrink-0">
+          <span class="inline-flex items-center gap-2 bg-amber-50 text-amber-800 border border-amber-200 text-xs font-bold px-4 py-2.5 rounded-2xl">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> 作品專區已就緒・持續收錄上架中
+          </span>
+        </div>
+      </div>
+
+      <div class="bg-[#F9F6F0] rounded-2xl p-8 text-center space-y-4 border border-dashed border-[#C86D51]/30">
+        <div class="w-14 h-14 rounded-full bg-[#C86D51]/10 text-[#C86D51] flex items-center justify-center mx-auto text-2xl">
+          <i class="fa-solid fa-microphone-lines"></i>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-[#1E3F33]">夠夠阿華 原創歌曲專區</h3>
+        <p class="text-sm text-gray-600 max-w-xl mx-auto leading-relaxed">
+          本區連結雲端硬碟 <code class="bg-white px-2 py-0.5 rounded border border-gray-200 text-[#C86D51]">02_Products/歌曲創作/夠夠阿華</code> 資料夾。新作品放入後即可立即更新展演！
+        </p>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         共學堂音樂共創邀請卡 (Call to Action)
+         ========================================== -->
+    <section class="bg-gradient-to-r from-[#1E3F33] to-[#0D7377] text-white rounded-3xl p-8 sm:p-12 shadow-xl text-center space-y-5">
+      <span class="inline-block px-4 py-1 rounded-full bg-white/15 text-amber-200 text-xs font-bold tracking-wider uppercase">
+        ✨ Open for All Co-Learners
+      </span>
+      <h2 class="font-serif text-2xl sm:text-4xl font-bold">
+        您也想把自己的故事，寫成一首專屬歌曲嗎？
+      </h2>
+      <p class="text-white/85 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        在都蘭共學堂，我們用 AI 工具輔助作詞、譜曲與影音製作。不論您是否有音樂基礎，只要有一段想訴說的生命故事，都能在這裡擁有屬於自己的創作者專區！
+      </p>
+      <div class="pt-3 flex flex-wrap justify-center gap-4">
+        <a href="https://line.me/ti/g2/-wQG7m__gxJrrtV59eJYXDmzrJqyyBDYjem91A" target="_blank" class="inline-flex items-center gap-2 bg-[#C86D51] hover:bg-[#b55c42] text-white font-bold text-sm px-7 py-3.5 rounded-full shadow-lg transition">
+          <i class="fa-brands fa-line text-lg"></i> 加入「都蘭共學堂」LINE 社群分享作品（密碼：Dulan）
+        </a>
+        <a href="https://dulanway.org/#register" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white font-bold text-sm px-7 py-3.5 rounded-full border border-white/25 transition">
+          ✍️ 預約 AI 創作共學課程 ➡️
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-[#122820] text-white/80 py-10 border-t border-white/10 mt-12">
+    <div class="max-w-6xl mx-auto px-4 text-center space-y-3 text-xs sm:text-sm">
+      <p class="font-serif font-bold text-white text-base">都蘭共學堂 ╳ 四季八里自然莊園｜歌曲創作音樂館</p>
+      <p class="text-white/60">服務處：台東縣東河鄉都蘭村舊部 14 之 2 號 ｜ 聯絡電話：0908-853-322</p>
+      <div class="flex justify-center gap-4 pt-2">
+        <a href="https://dulanway.org/" class="text-emerald-300 hover:underline">返回共學堂首頁</a>
+        <span>·</span>
+        <a href="https://dulanway.org/blog/" class="text-emerald-300 hover:underline">生活小事部落格</a>
+        <span>·</span>
+        <a href="https://www.facebook.com/LongstayTAITUNG" target="_blank" class="text-emerald-300 hover:underline">Facebook 粉專</a>
+      </div>
+      <p class="text-white/40 text-xs pt-2">© 2026 都蘭共學堂 LearnDulanWay. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="copyToast" class="fixed bottom-6 right-6 bg-[#1E3F33] text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl opacity-0 pointer-events-none transition duration-300 flex items-center gap-2 z-50">
+    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+    <span>已複製歌曲連結！</span>
+  </div>
+
+  <script>
+    function switchCreator(creatorId) {
+      const sections = {
+        tina: document.getElementById('section-tina'),
+        azhong: document.getElementById('section-azhong'),
+        ahua: document.getElementById('section-ahua')
+      };
+      const tabs = ['all', 'tina', 'azhong', 'ahua'];
+
+      tabs.forEach(t => {
+        const btn = document.getElementById('tab-' + t);
+        if (!btn) return;
+        if (t === creatorId) {
+          btn.classList.add('bg-[#C86D51]', 'shadow-lg');
+          btn.classList.remove('bg-white/15');
+        } else {
+          btn.classList.remove('bg-[#C86D51]', 'shadow-lg');
+          btn.classList.add('bg-white/15');
+        }
+      });
+
+      Object.keys(sections).forEach(key => {
+        if (!sections[key]) return;
+        if (creatorId === 'all' || creatorId === key) {
+          sections[key].style.display = '';
+        } else {
+          sections[key].style.display = 'none';
+        }
+      });
+    }
+
+    function copySongLink(url) {
+      navigator.clipboard.writeText(url);
+      const toast = document.getElementById('copyToast');
+      toast.classList.remove('opacity-0');
+      setTimeout(() => toast.classList.add('opacity-0'), 2200);
+    }
+  </script>
+</body>
+</html>
