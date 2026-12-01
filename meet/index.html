@@ -8,8 +8,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-    <script src="https://8x8.vc/vpaas-magic-cookie-default/external_api.js" async></script>
-    <script src="https://meet.jit.si/external_api.js"></script>
+    <script src="https://meet.ffmuc.net/external_api.js"></script>
     <style>
         body { font-family: 'Noto Sans TC', sans-serif; }
         .font-serif-tc { font-family: 'Noto Serif TC', serif; }
@@ -47,13 +46,15 @@
 
     <!-- Quick Instructions Banner -->
     <div class="bg-[#183329] border-b border-white/10 px-4 py-2.5 text-center text-xs sm:text-sm text-emerald-100 flex flex-wrap items-center justify-center gap-3">
-        <span>💡 <strong>免下載、免登入</strong>：在下方畫面輸入您的暱稱（例如：阿鐘、美蘭）並點擊「加入會議 (Join Meeting)」即可直接視訊或純聽！</span>
-        <span class="text-amber-300 font-bold">（前期靜心可關鏡頭、關麥克風「純聽不發言」，已經進入官網會議室的人就不需要再去點 LINE 連結囉！）</span>
+        <span>💡 <strong>免下載、免登入帳號</strong>：在下方輸入您的暱稱（例如：阿鐘、美蘭）並點擊「Join meeting」即可直接進入！</span>
+        <a href="https://meet.ffmuc.net/LearnDulanWayLiveRoom2026" target="_blank" class="inline-flex items-center gap-1.5 bg-amber-400 hover:bg-amber-300 text-gray-900 font-bold text-xs px-3 py-1 rounded-full transition">
+            <i class="fa-solid fa-up-right-from-square"></i> 獨立全螢幕開啟（若內嵌無法進入點此）
+        </a>
     </div>
 
     <!-- Main Embedded Video Conference Container -->
     <main class="flex-1 relative w-full flex flex-col">
-        <div id="jitsi-container" class="w-full flex-1 min-h-[76vh] bg-black/60 flex items-center justify-center">
+        <div id="jitsi-container" class="w-full flex-1 bg-black/60 flex items-center justify-center" style="height: 78vh; min-height: 560px;">
             <div id="loading-msg" class="text-center space-y-4 p-6">
                 <div class="text-4xl animate-bounce">🌿</div>
                 <h2 class="font-serif-tc text-xl sm:text-2xl font-bold text-amber-300">正在為您開啟「都蘭共學堂」官網即時視訊會議室...</h2>
@@ -61,7 +62,7 @@
                     若您的手機或瀏覽器詢問「是否允許使用麥克風／攝影機」，請點擊<strong>「允許」</strong>（進入後可隨時自由關閉鏡頭或靜音）。
                 </p>
                 <div class="pt-2">
-                    <a href="https://meet.jit.si/LearnDulanWayLiveRoom2026" target="_blank" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-gray-900 font-extrabold px-6 py-3 rounded-full shadow-lg transition">
+                    <a href="https://meet.ffmuc.net/LearnDulanWayLiveRoom2026" target="_blank" class="inline-flex items-center gap-2 bg-amber-400 hover:bg-amber-300 text-gray-900 font-extrabold px-6 py-3 rounded-full shadow-lg transition">
                         <i class="fa-solid fa-up-right-from-square"></i> 若畫面未自動載入，點此全螢幕開啟視訊會議室
                     </a>
                 </div>
@@ -78,9 +79,12 @@
     <script>
         document.addEventListener("DOMContentLoaded", function() {
             try {
-                const domain = "meet.jit.si";
+                const domain = "meet.ffmuc.net";
                 const container = document.querySelector('#jitsi-container');
                 const loadingMsg = document.querySelector('#loading-msg');
+                if (loadingMsg) {
+                    loadingMsg.style.display = 'none';
+                }
                 const options = {
                     roomName: "LearnDulanWayLiveRoom2026",
                     width: "100%",
@@ -105,10 +109,6 @@
                     }
                 };
                 const api = new JitsiMeetExternalAPI(domain, options);
-                if (loadingMsg) {
-                    loadingMsg.style.display = 'none';
-                }
-                container.style.height = "78vh";
             } catch (err) {
                 console.error("Jitsi load fallback:", err);
             }
