@@ -3129,3 +3129,265 @@ html.light .btn-course-secondary:hover {
 }
 
 
+
+/* ==========================================================================
+   3-Layer Architecture Styles (精簡首頁樞紐 + 第二層子頁面標頭與篩選)
+   ========================================================================== */
+
+.nav-link.active {
+  color: var(--accent-color, #C86D51) !important;
+  font-weight: 700;
+}
+
+/* 首頁四大主題館 Hub Cards */
+.hub-section {
+  padding: 3.5rem 0 2.5rem;
+}
+
+.hub-grid {
+  gap: 1.5rem;
+}
+
+.hub-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.75rem;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+  border: 1px solid var(--border-color);
+}
+
+.hub-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(200, 109, 81, 0.55);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+
+.hub-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.hub-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.hub-tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.7rem;
+  border-radius: 9999px;
+  background: rgba(13, 115, 119, 0.2);
+  color: #5eead4;
+  border: 1px solid rgba(94, 234, 212, 0.25);
+}
+
+html.light .hub-tag {
+  background: rgba(13, 115, 119, 0.1);
+  color: #0D7377;
+  border-color: rgba(13, 115, 119, 0.25);
+}
+
+.hub-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.65rem;
+  color: var(--text-primary);
+}
+
+.hub-card p {
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+  flex: 1;
+}
+
+.hub-link {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--accent-color, #C86D51);
+}
+
+/* 當期焦點精選 */
+.spotlight-section {
+  padding: 2.5rem 0 3rem;
+}
+
+.spotlight-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.spotlight-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(245, 158, 11, 0.5);
+}
+
+.spotlight-tag {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+  margin-bottom: 0.85rem;
+}
+
+.spotlight-tag.tag-emerald {
+  background: rgba(16, 185, 129, 0.18);
+  color: #6ee7b7;
+}
+
+.spotlight-tag.tag-amber {
+  background: rgba(245, 158, 11, 0.18);
+  color: #fcd34d;
+}
+
+.spotlight-tag.tag-blue {
+  background: rgba(14, 165, 233, 0.18);
+  color: #7dd3fc;
+}
+
+html.light .spotlight-tag.tag-emerald { color: #047857; }
+html.light .spotlight-tag.tag-amber { color: #b45309; }
+html.light .spotlight-tag.tag-blue { color: #0369a1; }
+
+.spotlight-card h3 {
+  font-size: 1.12rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.spotlight-card p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 1rem;
+  flex: 1;
+}
+
+.spotlight-action {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--accent-color, #C86D51);
+}
+
+/* 精簡預約行動呼籲條 */
+.cta-banner-section {
+  padding: 1.5rem 0 4rem;
+}
+
+.cta-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 2rem 2.25rem;
+  flex-wrap: wrap;
+}
+
+.cta-banner-text h2 {
+  font-size: 1.45rem;
+  margin-bottom: 0.4rem;
+  color: var(--text-primary);
+}
+
+.cta-banner-text p {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.cta-banner-actions {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+/* 第二層子頁面標頭與麵包屑 */
+.subpage-hero {
+  padding: 7.5rem 0 2.25rem;
+  text-align: center;
+}
+
+.breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 1rem;
+}
+
+.breadcrumb a {
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  color: var(--accent-color, #C86D51);
+}
+
+.subpage-title {
+  font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+  font-weight: 900;
+  margin: 0.65rem 0 0.75rem;
+  color: var(--text-primary);
+}
+
+.subpage-subtitle {
+  max-width: 680px;
+  margin: 0 auto;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* 課程館分類篩選按鈕列 */
+.course-filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem;
+  margin: 0.5rem 0 1rem;
+}
+
+.filter-chip {
+  padding: 0.55rem 1.15rem;
+  border-radius: 9999px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border: 1px solid var(--border-color);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filter-chip:hover {
+  border-color: var(--accent-color, #C86D51);
+  color: var(--text-primary);
+}
+
+.filter-chip.active {
+  background: linear-gradient(135deg, #C86D51, #e07a5f);
+  color: #ffffff;
+  border-color: #C86D51;
+}
+
+html.light .filter-chip {
+  background: rgba(0, 0, 0, 0.04);
+  color: #374151;
+}
+
+html.light .filter-chip.active {
+  color: #ffffff;
+}

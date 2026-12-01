@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>理念精神、山海週曆與實戰故事 | 🌿 四季八里都蘭共學堂</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-1015765517"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-1015765517');
+  </script>
+  <meta name="description" content="認識四季八里都蘭共學堂的四大核心精神、每週固定共學週曆，以及溫暖的在地實戰故事。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=20261201_3layer">
+  <style>
+    /* 核心按鈕保證樣式 (Guaranteed Button Styles) */
+    .course-card {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      height: 100% !important;
+    }
+    .course-card-content {
+      flex: 1 0 auto;
+      margin-bottom: 1.25rem;
+    }
+    .course-card-footer {
+      margin-top: auto;
+      width: 100%;
+    }
+    .btn-course {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0.5rem !important;
+      width: 100% !important;
+      padding: 0.75rem 1.25rem !important;
+      border-radius: 9999px !important;
+      font-size: 0.92rem !important;
+      font-weight: 700 !important;
+      text-decoration: none !important;
+      cursor: pointer !important;
+      box-sizing: border-box !important;
+      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+      border: 1.5px solid transparent !important;
+    }
+    .btn-course:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+    }
+    .btn-course-accent {
+      background: linear-gradient(135deg, #C86D51, #e07a5f) !important;
+      color: #ffffff !important;
+      border-color: #C86D51 !important;
+      box-shadow: 0 4px 16px rgba(200, 109, 81, 0.45) !important;
+    }
+    .btn-course-teal {
+      background: linear-gradient(135deg, #0D7377, #149196) !important;
+      color: #ffffff !important;
+      border-color: #0D7377 !important;
+      box-shadow: 0 4px 16px rgba(13, 115, 119, 0.45) !important;
+    }
+    .btn-course-blue {
+      background: linear-gradient(135deg, #0284C7, #0ea5e9) !important;
+      color: #ffffff !important;
+      border-color: #0284C7 !important;
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.45) !important;
+    }
+    .btn-course-amber {
+      background: linear-gradient(135deg, #D97706, #f59e0b) !important;
+      color: #ffffff !important;
+      border-color: #D97706 !important;
+      box-shadow: 0 4px 16px rgba(217, 119, 6, 0.45) !important;
+    }
+    .btn-course-red {
+      background: linear-gradient(135deg, #B93A32, #dc2626) !important;
+      color: #ffffff !important;
+      border-color: #B93A32 !important;
+      box-shadow: 0 4px 16px rgba(185, 58, 50, 0.45) !important;
+    }
+    .btn-course-purple {
+      background: linear-gradient(135deg, #7C3AED, #9333ea) !important;
+      color: #ffffff !important;
+      border-color: #7C3AED !important;
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.45) !important;
+    }
+    .btn-course-secondary {
+      background: rgba(255, 255, 255, 0.12) !important;
+      color: var(--text-primary) !important;
+      border: 1px solid var(--border-color) !important;
+    }
+    .btn-course-secondary:hover {
+      background: rgba(255, 255, 255, 0.22) !important;
+      color: #ffffff !important;
+    }
+    html.light .btn-course-secondary {
+      background: rgba(0, 0, 0, 0.06) !important;
+      color: #1a1a1a !important;
+      border-color: rgba(0, 0, 0, 0.15) !important;
+    }
+    html.light .btn-course-secondary:hover {
+      background: rgba(0, 0, 0, 0.12) !important;
+      color: #000000 !important;
+    }
+
+    /* 最新即時特報（熱門推薦與近期活動）：確保電腦版與手機版每個活動之間都留出一到兩行的明顯空白 */
+    .event-promo-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      column-gap: 2.25rem !important;
+      row-gap: 3.75rem !important;
+    }
+    @media (max-width: 860px) {
+      .event-promo-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0 !important;
+      }
+      .event-promo-grid > .promo-card {
+        margin-bottom: 3.5rem !important;
+      }
+      .event-promo-grid > .promo-card:last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+</style>
+</head>
+<body data-base="../">
+
+  <div class="glow-bg glow-1"></div>
+  <div class="glow-bg glow-2"></div>
+
+  <!-- Global Navigation Bar -->
+  <header class="navbar-header" id="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="nav-logo" id="navLogo">
+        <span class="logo-emoji">🌿</span>
+        <span class="logo-text">都蘭共學堂</span>
+      </a>
+      
+      <nav class="nav-menu" id="navMenu">
+        <a href="../index.html" class="nav-link">首頁</a>
+        <a href="../courses/index.html" class="nav-link">共學課程</a>
+        <a href="../lifestyle/index.html" class="nav-link">山海生活誌</a>
+        <a href="../stores/index.html" class="nav-link">共生商店</a>
+        <a href="../about/index.html" class="nav-link active">理念與週曆</a>
+        <a href="../meet/index.html" class="nav-link" style="color: #34d399; font-weight: 700;">🎥 視訊會議室</a>
+        <a href="../register/index.html" class="nav-btn" id="link-register">預約報名</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="切換深淺模式" title="切換深淺模式">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="打開選單">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subpage Compact Header -->
+  <section class="subpage-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">🏠 首頁</a>
+        <span>/</span>
+        <span>理念與週曆</span>
+      </div>
+      <div class="badge">🌿 第二層總覽 ‧ 精神與節奏</div>
+      <h1 class="subpage-title">理念精神、週曆與實戰故事</h1>
+      <p class="subpage-subtitle">一手拿滑鼠，一手摸泥土。看見科技如何成為連接土地與人的溫暖陪伴。</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main>
+<section class="philosophy-section" id="philosophy">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">🌿 核心價值</span>
+        <h2 class="section-title" id="philosophyTitle">共學與共生精神</h2>
+        <p class="section-subtitle" id="philosophySubtitle">結合山海自然環境、人工智慧科技、身心靈療癒與共享經濟</p>
+      </div>
+      <div class="grid grid-4" id="philosophyGrid">
+        
+        <!-- Card 1 -->
+        <div class="claim-card glass-card">
+          <div class="card-icon-wrap bg-blue-glow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="m17 5-5-3-5 3"/><path d="m17 19-5 3-5-3"/><path d="M2 12h20"/><path d="m5 7 3 5-3 5"/><path d="m19 7-3 5 3 5"/></svg>
+          </div>
+          <h3 class="card-title">🔄 翻轉與共生</h3>
+          <p class="card-desc">從個人自我學習翻轉出發，最終融入社區，與居民共學、同頻，共同邁向自然與和諧的共生關係。</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="claim-card glass-card">
+          <div class="card-icon-wrap bg-green-glow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/><path d="M3 9h18"/><path d="M3 15h18"/></svg>
+          </div>
+          <h3 class="card-title">🛠️ 雙核心工具</h3>
+          <p class="card-desc">以最先進的 AI 科技（如 Gemini、NotebookLM）搭配每日生活微小習慣的養成，實現大腦認知的升級與個人效能躍升。</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="claim-card glass-card">
+          <div class="card-icon-wrap bg-amber-glow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.5 0 2.5 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.5 0 2.5 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.5 0 2.5 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>
+          </div>
+          <h3 class="card-title">🏔️ 山海大教室</h3>
+          <p class="card-desc">擺脫冷冰冰的四壁教室。都蘭山脈、水往上流生態及太平洋海浪即是我們學習自然、汲取生命能量的廣闊教室。</p>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="claim-card glass-card">
+          <div class="card-icon-wrap bg-purple-glow">
+            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z"/><path d="M12 7v10"/><path d="M8 12h8"/></svg>
+          </div>
+          <h3 class="card-title">🧘 身心靈探索</h3>
+          <p class="card-desc">藉由靜心內觀、靈魂治療與工藝創作等多元面向探索身心靈，學會愛與關懷，接受宇宙生命豐盛的贈與。</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+<section class="schedule-section" id="schedule">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">📅 節律與時程</span>
+        <h2 class="section-title" id="scheduleTitle">山海共學生態週曆</h2>
+        <p class="section-subtitle" id="scheduleSubtitle">規律的生活節奏，在山海與音符中汲取平靜與活力</p>
+      </div>
+
+      <div class="daily-notice glass-card" id="dailyNotice">
+        <div class="daily-notice-content">
+          <span class="notice-icon">🌊</span>
+          <div class="notice-text">
+            <strong>每日山海節律：</strong> 每天下午 16:00 ｜ 鉛橋海灘衝浪與海洋漂浮（視天候海象狀況進行）
+          </div>
+        </div>
+        <a href="../surfing/index.html" class="schedule-action-btn">
+          🏄 開啟衝浪專頁 ➡️
+        </a>
+      </div>
+
+      <div class="table-responsive glass-card">
+        <table class="schedule-table" id="scheduleTable">
+          <thead>
+            <tr>
+              <th>頻率 / 時段</th>
+              <th>活動名稱</th>
+              <th>內容重點</th>
+              <th>上課地點</th>
+              <th>類別標籤</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="time-col">每晚 20:55–21:20</td>
+              <td class="event-name">🧘 線上亞特蘭提斯神聖幾何揚升靜心</td>
+              <td>20:55–21:00 上線、21:00–21:20 正式靜心（12月免費企劃：啟動大腦新迴路）</td>
+              <td>LINE 靜心群組通話（私訊阿中入群）</td>
+              <td><span class="tag tag-weekly">12月免費企劃</span></td>
+            </tr>
+            <tr>
+              <td class="time-col">每週二 09:00</td>
+              <td class="event-name">🎸 古典吉他與民謠</td>
+              <td>古典吉他指法練習、樂理與彈撥交流</td>
+              <td>都蘭 四季八里莊園</td>
+              <td><span class="tag tag-weekly">每週常態</span></td>
+            </tr>
+            <tr>
+              <td class="time-col">每週二 10:30</td>
+              <td class="event-name">🧘 身心靈探索</td>
+              <td>內觀靜心、身心整合與心靈探索</td>
+              <td>都蘭 四季八里莊園</td>
+              <td><span class="tag tag-weekly">每週常態</span></td>
+            </tr>
+            <tr>
+              <td class="time-col">每月第一週 07:30</td>
+              <td class="event-name">🎶 用月琴吟恆春古調</td>
+              <td>傳統民謠演唱、聲音採集與文化交流（11月直播紀錄已上線）</td>
+              <td>都蘭 四季八里莊園</td>
+              <td><span class="tag tag-monthly">每月主題</span></td>
+            </tr>
+            <tr>
+              <td class="time-col">每月首週週日</td>
+              <td class="event-name">🦅 都蘭山定點生態觀察</td>
+              <td>鳥類與植物記錄踏查（10/4 稜線觀察紀錄已上線，下一場 12/06）</td>
+              <td>都蘭山步道</td>
+              <td><span class="tag tag-monthly">每月主題</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+<section class="stories-section" id="stories">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">💡 真實案例</span>
+        <h2 class="section-title" id="storiesTitle">都蘭共學實戰故事</h2>
+        <p class="section-subtitle" id="storiesSubtitle">AI 在都蘭不是冰冷的科技，而是連接人與人、人與土地的溫暖陪伴</p>
+      </div>
+
+      <!-- Carousel Container -->
+      <div class="carousel-container">
+        
+        <!-- Story 1 -->
+        <div class="story-slide active" id="story-1">
+          <div class="story-card glass-card">
+            <div class="story-img-wrap">
+              <img src="../assets/rescue_phone.jpg" alt="用 Gemini 救回鎖死的手機">
+              <span class="story-badge bg-blue-glow">數位雪巴排障</span>
+            </div>
+            <div class="story-content">
+              <h3>📱 救回貴美阿嬤鎖死的三星手機</h3>
+              <p class="story-meta">💡 都蘭共學堂第二堂課的真實數位救援冒險</p>
+              <div class="story-text">
+                貴美阿嬤在課堂上意外設定了開機密碼並忘記，手機瞬間鎖死變「磚頭」。由於是美版二手機無購買證明，官方維修站直接拒收。阿中教練沒有查死板的手冊，而是把 Google Gemini 當成「數位雪巴嚮導」進行實時排障重置。Gemini 精確指引「必須先接上傳輸線連接電腦，再長按特定按鍵組合 7 秒」才能順利進入 Android 工程模式，最終成功強制重置手機，保住了阿嬤的手機與笑臉！
+              </div>
+              <div class="story-footer">
+                <span class="story-highlight">啟示：AI 提供的是「互動決策」而非死板的百科全書，也是長輩學習的最暖安全網。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story 2 -->
+        <div class="story-slide" id="story-2">
+          <div class="story-card glass-card">
+            <div class="story-img-wrap">
+              <img src="../assets/barter_system.jpg" alt="當老師的價值只剩下陪伴">
+              <span class="story-badge bg-green-glow">以物易物與陪伴</span>
+            </div>
+            <div class="story-content">
+              <h3>🌾 用米換一堂 AI 課：當老師只剩陪伴</h3>
+              <p class="story-meta">💡 阿芬的雨中補課記，與「精通壓縮」的奇蹟</p>
+              <div class="story-text">
+                在一個大雨滂沱的都蘭下午，學員阿芬無法出門。阿中教練利用線上補課，手把手引導她使用 Gemini 與 NotebookLM。阿芬學會了將 NotebookLM 比喻為「五星級廚房」，放入文本文獻作為食材，下指令點餐，最後自動產出所需的企劃案。在不到一小時內，她跨越了傳統需要學習三年半的知識鴻溝，甚至直接利用 AI 來規劃在農地上興建資材室的法律與設計，真正打破了專業門檻！
+              </div>
+              <div class="story-footer">
+                <span class="story-highlight">啟示：當 AI 隨時在線且回覆更完美時，老師的角色退居為給予情感支持的「生命陪伴者」。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Story 3 -->
+        <div class="story-slide" id="story-3">
+          <div class="story-card glass-card">
+            <div class="story-img-wrap">
+              <img src="../assets/companionship.jpg" alt="個人 AI 的四桶金">
+              <span class="story-badge bg-amber-glow">人生四桶金</span>
+            </div>
+            <div class="story-content">
+              <h3>🌅 個人 AI 四桶金：從中央廚房到黃金提煉機</h3>
+              <p class="story-meta">💡 整理自阿中教練的個人 AI 實踐與心理反思</p>
+              <div class="story-text">
+                阿中教練利用 NotebookLM 作為個人「黃金提煉機」，成功把人生閱歷轉化為四桶金：第一桶「健康紅利」，用 AI 精準分析個人健檢並監控健康；第二桶「財經冷靜劑」，篩選紛雜的財經新聞以做出理智投資；第三桶「創作自我實現」，把語音紀錄、靈感寫成多本書籍與播客；第四桶「時間紅利」，讓 AI 託管繁重行政，省下數天時間去海邊衝浪與生活。
+              </div>
+              <div class="story-footer">
+                <span class="story-highlight">啟示：學習是「私有化」的自我成長，有了 AI 廚房，人人人都可以自主掌控人生的主廚。</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Carousel Navigation Dots -->
+      <div class="carousel-dots" id="carouselDots">
+        <button class="dot active" data-target="story-1" aria-label="故事一"></button>
+        <button class="dot" data-target="story-2" aria-label="故事二"></button>
+        <button class="dot" data-target="story-3" aria-label="故事三"></button>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-area">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo-emoji">🌿</span>
+          <h4>四季八里都蘭共學堂 ╳ 四季八里自然莊園</h4>
+        </div>
+        <p class="footer-moto">「一手拿滑鼠，一手摸泥土。用 AI 慢活，用愛共創。」</p>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 四季八里都蘭共學堂. All rights reserved.</p>
+        <p class="location-stamp">服務處：台東縣東河鄉都蘭村舊部 14 之 2 號 ｜ 聯絡電話：0908853322</p>
+        <div class="footer-social-links">
+          <a href="../index.html" class="footer-social-link">🏠 返回精簡首頁</a>
+          <a href="https://www.facebook.com/LongstayTAITUNG" target="_blank" class="footer-social-link">粉絲專頁：四季八里自然莊園</a>
+          <a href="../blog/index.html" class="footer-social-link" style="border-color: #0D7377; color: #5eead4;">🌿 生活小事部落格</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js?v=20261201_3layer"></script>
+
+</body>
+</html>

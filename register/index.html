@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>預約報名與聯絡基地 | 🌿 四季八里都蘭共學堂</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-1015765517"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-1015765517');
+  </script>
+  <meta name="description" content="線上預約都蘭共學堂課程、1對1諮詢、民宿實戰營與以物易物提案，查看莊園與市區教室位置。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=20261201_3layer">
+  <style>
+    /* 核心按鈕保證樣式 (Guaranteed Button Styles) */
+    .course-card {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      height: 100% !important;
+    }
+    .course-card-content {
+      flex: 1 0 auto;
+      margin-bottom: 1.25rem;
+    }
+    .course-card-footer {
+      margin-top: auto;
+      width: 100%;
+    }
+    .btn-course {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0.5rem !important;
+      width: 100% !important;
+      padding: 0.75rem 1.25rem !important;
+      border-radius: 9999px !important;
+      font-size: 0.92rem !important;
+      font-weight: 700 !important;
+      text-decoration: none !important;
+      cursor: pointer !important;
+      box-sizing: border-box !important;
+      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+      border: 1.5px solid transparent !important;
+    }
+    .btn-course:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+    }
+    .btn-course-accent {
+      background: linear-gradient(135deg, #C86D51, #e07a5f) !important;
+      color: #ffffff !important;
+      border-color: #C86D51 !important;
+      box-shadow: 0 4px 16px rgba(200, 109, 81, 0.45) !important;
+    }
+    .btn-course-teal {
+      background: linear-gradient(135deg, #0D7377, #149196) !important;
+      color: #ffffff !important;
+      border-color: #0D7377 !important;
+      box-shadow: 0 4px 16px rgba(13, 115, 119, 0.45) !important;
+    }
+    .btn-course-blue {
+      background: linear-gradient(135deg, #0284C7, #0ea5e9) !important;
+      color: #ffffff !important;
+      border-color: #0284C7 !important;
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.45) !important;
+    }
+    .btn-course-amber {
+      background: linear-gradient(135deg, #D97706, #f59e0b) !important;
+      color: #ffffff !important;
+      border-color: #D97706 !important;
+      box-shadow: 0 4px 16px rgba(217, 119, 6, 0.45) !important;
+    }
+    .btn-course-red {
+      background: linear-gradient(135deg, #B93A32, #dc2626) !important;
+      color: #ffffff !important;
+      border-color: #B93A32 !important;
+      box-shadow: 0 4px 16px rgba(185, 58, 50, 0.45) !important;
+    }
+    .btn-course-purple {
+      background: linear-gradient(135deg, #7C3AED, #9333ea) !important;
+      color: #ffffff !important;
+      border-color: #7C3AED !important;
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.45) !important;
+    }
+    .btn-course-secondary {
+      background: rgba(255, 255, 255, 0.12) !important;
+      color: var(--text-primary) !important;
+      border: 1px solid var(--border-color) !important;
+    }
+    .btn-course-secondary:hover {
+      background: rgba(255, 255, 255, 0.22) !important;
+      color: #ffffff !important;
+    }
+    html.light .btn-course-secondary {
+      background: rgba(0, 0, 0, 0.06) !important;
+      color: #1a1a1a !important;
+      border-color: rgba(0, 0, 0, 0.15) !important;
+    }
+    html.light .btn-course-secondary:hover {
+      background: rgba(0, 0, 0, 0.12) !important;
+      color: #000000 !important;
+    }
+
+    /* 最新即時特報（熱門推薦與近期活動）：確保電腦版與手機版每個活動之間都留出一到兩行的明顯空白 */
+    .event-promo-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      column-gap: 2.25rem !important;
+      row-gap: 3.75rem !important;
+    }
+    @media (max-width: 860px) {
+      .event-promo-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0 !important;
+      }
+      .event-promo-grid > .promo-card {
+        margin-bottom: 3.5rem !important;
+      }
+      .event-promo-grid > .promo-card:last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+</style>
+</head>
+<body data-base="../">
+
+  <div class="glow-bg glow-1"></div>
+  <div class="glow-bg glow-2"></div>
+
+  <!-- Global Navigation Bar -->
+  <header class="navbar-header" id="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="nav-logo" id="navLogo">
+        <span class="logo-emoji">🌿</span>
+        <span class="logo-text">都蘭共學堂</span>
+      </a>
+      
+      <nav class="nav-menu" id="navMenu">
+        <a href="../index.html" class="nav-link">首頁</a>
+        <a href="../courses/index.html" class="nav-link">共學課程</a>
+        <a href="../lifestyle/index.html" class="nav-link">山海生活誌</a>
+        <a href="../stores/index.html" class="nav-link">共生商店</a>
+        <a href="../about/index.html" class="nav-link">理念與週曆</a>
+        <a href="../meet/index.html" class="nav-link" style="color: #34d399; font-weight: 700;">🎥 視訊會議室</a>
+        <a href="../register/index.html" class="nav-btn active" id="link-register">預約報名</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="切換深淺模式" title="切換深淺模式">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="打開選單">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subpage Compact Header -->
+  <section class="subpage-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">🏠 首頁</a>
+        <span>/</span>
+        <span>預約報名</span>
+      </div>
+      <div class="badge">✍️ 第二層總覽 ‧ 報名與聯絡</div>
+      <h1 class="subpage-title">預約報名與聯絡基地</h1>
+      <p class="subpage-subtitle">無論您想報名線上共學、親臨都蘭莊園，或洽詢以物易物合作，都能在這裡快速完成預約。</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main>
+<section class="register-section" id="register">
+    <div class="container">
+      <div class="register-layout glass-card">
+        <div class="register-info-panel">
+          <span class="panel-badge">🌿 預約報名</span>
+          <h2>開啟您的<br>都蘭山海共學生活</h2>
+          <p>歡迎預約各項常態共學與專題工坊！我們支援在地小農以物易物折抵、外縣市莊園加購住宿，以及手把手在地教練實體陪伴。</p>
+          <ul class="benefit-list">
+            <li>🤖 <strong>雙核心工具賦能：</strong> AI 實戰與史丹佛微習慣科學</li>
+            <li>🤝 <strong>支持以物易物：</strong> 在地小農與民宿主可用農產或勞務折抵學費</li>
+            <li>🌴 <strong>莊園加購住宿：</strong> 深度融入都蘭四季八里，享受充實慢活假期</li>
+          </ul>
+
+          <div style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border-color);">
+            <div style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.5rem;">💳 線上繳納訂金 / 課程學費：</div>
+            <a href="https://p.ecpay.com.tw/21C851F" target="_blank" class="btn-green-pay">
+              <span>🛡️</span> 綠界官方核准安全線上付款 ➡️
+            </a>
+          </div>
+        </div>
+        
+        <div class="register-form-panel">
+
+          <!-- 十二月免費企劃與生活小事部落格導引 -->
+          <div class="september-enroll-guide" style="border-left: 4px solid #10B981; background: rgba(16, 185, 129, 0.12); margin-bottom: 0.75rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+              <span class="guide-tag" style="background: #059669;">🧠 12月免費特別企劃</span>
+              <span style="font-size: 0.85rem; color: #6ee7b7; font-weight: 700;">全免費線上共學 ‧ 每日 07:00 首播</span>
+            </div>
+            <strong style="color: var(--text-primary); font-size: 1.05rem;">欲參加「啟動大腦新迴路：小習慣 × AI × 快樂學英文 × 線上靜心」？</strong>
+            <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin: 0;">
+              免報名費！每日早上 07:00 於官網《生活小事》部落格、YouTube 與 LINE 同步推播，每晚 20:30 英語共學、20:55 線上靜心自由連線參加。
+            </p>
+            <div style="margin-top: 0.45rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <a href="../december/index.html" class="btn-guide-link" style="background: #059669;">
+                📘 查看 12 月企劃與 30 天課表 ➡️
+              </a>
+              <a href="../blog/index.html" class="btn-guide-link" style="background: #d97706;">
+                🌿 閱讀《生活小事》官網部落格 ➡️
+              </a>
+              <a href="https://line.me/R/ti/g/vGGfKYgvSw" target="_blank" class="btn-guide-link" style="background: #0284c7;">
+                ✅ 加入 LINE 打卡共學群組 ➡️
+              </a>
+            </div>
+          </div>
+          
+          <!-- 十月活動專屬導引 -->
+          <div class="september-enroll-guide" style="border-left: 4px solid #D97706; background: rgba(217, 119, 6, 0.08);">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+              <span class="guide-tag" style="background: #D97706;">🔥 10月網路免費實踐</span>
+              <span style="font-size: 0.75rem; color: #FCD34D; font-weight: 600;">30天生命躍遷 ╳ 6大資產盤點</span>
+            </div>
+            <strong style="color: var(--text-primary); font-size: 0.95rem;">欲參與「人生 70 才開始：如何創造財富」10 月活動？</strong>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; margin: 0;">
+              10月活動提供每日早晨 07:00 YouTube 首播影音、3分鐘極簡練習、LINE 打卡群組與專屬 1 對 1 官方管家！
+              <br><span style="color: #FCD34D;">💡 增設「1對1諮詢付費每小時1000元 (可網路，也可親臨四季八里自然莊園，感受真實的力量)」，可於下方選單選擇預約！</span>
+            </p>
+            <div style="margin-top: 0.25rem;">
+              <a href="../wealth_index/index.html" class="btn-guide-link" style="background: #D97706;">
+                前往十月活動專屬網頁 ➡️
+              </a>
+            </div>
+          </div>
+
+          <!-- 十月民宿實戰營專屬導引 -->
+          <div class="september-enroll-guide" style="border-left: 4px solid #10B981; background: rgba(16, 185, 129, 0.08); margin-top: 0.75rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+              <span class="guide-tag" style="background: #10B981;">🏡 10月實體營隊</span>
+              <span style="font-size: 0.75rem; color: #6EE7B7; font-weight: 600;">10/9-10/11 三天兩夜 ‧ 零風險微型創業支持</span>
+            </div>
+            <strong style="color: var(--text-primary); font-size: 0.95rem;">欲預約「10月從零到民宿經營管理實戰營」？</strong>
+            <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; margin: 0;">
+              東台灣三大名宿案例剖析、AI 助理一人營運與四季八里水電機具房務實務。建議直接前往專屬 Google 表單（自動同步試算表）完成預約！
+            </p>
+            <div style="margin-top: 0.35rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+              <a href="../homestay/index.html" class="btn-guide-link" style="background: #059669;">
+                前往實戰營專屬網頁 ➡️
+              </a>
+              <a href="https://docs.google.com/forms/d/e/1FAIpQLSfPKSKU0ThH9_ZTl3ikBDJbkMo9la1p9gdq-ZDJEkGfIbJcig/viewform" target="_blank" class="btn-guide-link btn-homestay-gform-link" style="background: #D97706;">
+                📋 前往專屬 Google 表單報名（連動試算表） ➡️
+              </a>
+            </div>
+          </div>
+
+          <form id="enrollmentForm" action="#" method="POST">
+            
+            <div class="form-group">
+              <label for="studentName">姓名 / 稱呼 <span class="required">*</span></label>
+              <input type="text" id="studentName" name="name" required placeholder="例如：林阿芬">
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="studentPhone">聯絡電話 <span class="required">*</span></label>
+                <input type="tel" id="studentPhone" name="phone" required placeholder="例如：0912345678">
+              </div>
+              <div class="form-group">
+                <label for="studentLine">LINE ID</label>
+                <input type="text" id="studentLine" name="line" placeholder="方便助教加入聯絡">
+              </div>
+            </div>
+
+            <!-- Course Selection -->
+            <div class="form-group">
+              <label for="courseSelect">欲選讀的課程或體驗項目 <span class="required">*</span></label>
+              <select id="courseSelect" name="course_select" class="form-select" required>
+                <option value="" disabled>請選擇您想預約的課程...</option>
+                <optgroup label="💻 AI 與慢活科技">
+                  <option value="12月免費企劃：啟動大腦新迴路（小習慣×AI×快樂學英文×線上靜心）" selected>🧠 【12月免費企劃】啟動大腦新迴路：小習慣 × AI × 快樂學英文 × 線上靜心</option>
+                  <option value="英語會話微練習 App (70歲學英文)">英語會話微練習 App (阿鐘 ‧ 70歲自學免費工具)</option>
+                  <option value="人生70才開始：如何創造財富">人生 70 才開始：如何創造財富 (10月30天實踐)</option>
+                  <option value="人生70才開始:如何創造財富1對1諮詢">人生70才開始:如何創造財富1對1諮詢 (每小時 $1,000 ‧ 網路/莊園)</option>
+                  <option value="一人開創的理想生活：從零到民宿經營管理實戰營">一人開創的理想生活：從零到民宿經營管理實戰營 (10/9-10/11 實體營隊)</option>
+                  <option value="用 AI 翻轉人生">用 AI 翻轉人生 (阿中)</option>
+                  <option value="哈爸 AI 慢活共創營">哈爸 AI 慢活共創營 (哈爸 ╳ 在地助教群)</option>
+                  <option value="用 AI 翻轉人生九月活動">用 AI 翻轉人生九月活動 (已圓滿結業成果)</option>
+                </optgroup>
+                <optgroup label="🌱 生態與山海實作">
+                  <option value="綠光食物森林學校">綠光食物森林學校 (施炳霖)</option>
+                  <option value="都蘭山定點觀察">都蘭山定點觀察 (每月首週日 ‧ 施炳霖 / 荒野台東)</option>
+                  <option value="衝浪與海洋漂浮">衝浪與海洋漂浮 (阿中)</option>
+                  <option value="水上運動設備租借">水上運動設備租借 (專屬表單)</option>
+                </optgroup>
+                <optgroup label="🔨 工藝、寫作與藝術">
+                  <option value="歌曲創作（把心裡的話唱成一首歌）">🎵 歌曲創作・山海音樂館 (Tina 雅婷 ╳ 都蘭阿鐘 ╳ 夠夠阿華)</option>
+                  <option value="人生寫作課">人生寫作課 (江冠明)</option>
+                  <option value="古典吉他與民謠">古典吉他與民謠 (陽光道)</option>
+                  <option value="用月琴吟恆春古調">用月琴吟恆春古調 (美蘭)</option>
+                  <option value="陶藝創作">陶藝創作 (洋洋)</option>
+                  <option value="手作木工教室">手作木工教室 (阿中)</option>
+                  <option value="自由心靈書法">自由心靈書法 (阿中)</option>
+                </optgroup>
+                <optgroup label="🧘 身心靈探索與成長">
+                  <option value="無極園 Serene Guide (希塔療癒/身心靈能量整合)">無極園 Serene Guide (嚴招弟 Judi ╳ 陳祈君 June ‧ 免費30分鐘體驗)</option>
+                  <option value="氣韻漫舞 ‧ 舞中禪">氣韻漫舞 ‧ 舞中禪 (林爰言)</option>
+                  <option value="身心靈探索">身心靈探索 (gunja)</option>
+                  <option value="靈魂治療">靈魂治療 (Rebaca)</option>
+                  <option value="療癒角落 (木沐沐)">療癒角落 -- 木沐沐 (蕙君)</option>
+                  <option value="職涯發展規劃">職涯發展規劃 (林玉鳳)</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="expectations">您最希望透過共學解決什麼日常問題 / 自我期待？</label>
+              <textarea id="expectations" name="expectations" rows="3" placeholder="例如：想整理自己的故事但不知道怎麼下筆、手機能不能自動記帳、想為自家的農產品寫文案..."></textarea>
+            </div>
+
+            <div style="margin-top: 0.5rem;">
+              <button type="submit" class="btn btn-primary btn-block" id="btnSubmit">送出預約申請</button>
+            </div>
+
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+<section class="contact-section" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">🏡 實體空間</span>
+        <h2 class="section-title" id="contactTitle">實體基地與聯絡窗口</h2>
+        <p class="section-subtitle" id="contactSubtitle">歡迎預約參訪、報名共學或洽詢以物易物提案</p>
+      </div>
+
+      <div class="grid grid-2" id="contactGrid">
+        
+        <!-- Base 1 -->
+        <div class="contact-card glass-card">
+          <div class="contact-icon">🏡</div>
+          <h3>四季八里自然莊園</h3>
+          <p>共學堂主要的實體基地，坐落於都蘭山麓，坐擁無敵海景。身心靈課程、木工書法與恆春古調在此舉辦。</p>
+          <p class="contact-detail">📍 台東縣東河鄉都蘭村舊部 14 之 2 號</p>
+        </div>
+
+        <!-- Base 2 -->
+        <div class="contact-card glass-card">
+          <div class="contact-icon">☕</div>
+          <h3>台東市區輔導教室</h3>
+          <p>位於市區的「生活管家就醬點」，每週三下午在此舉辦 AI 補課、數位問題排障與諮詢。</p>
+          <p class="contact-detail">📍 台東市正氣北路166巷90號 (生活管家就醬點)</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+<!-- Submission Success Modal -->
+  <div class="modal-overlay hidden" id="successModal">
+    <div class="modal-content glass-card" style="max-width: 520px; text-align: center;">
+      <span class="modal-success-icon">🎉</span>
+      <h3 id="modalTitle">報名預約成功！</h3>
+      <p id="modalDesc">我們已收到您的共學預約資訊，資料已同步連動紀錄。</p>
+      <div class="modal-summary glass-card" id="modalSummary" style="text-align: left; margin: 1.25rem 0; font-size: 0.9rem; line-height: 1.6;">
+        <!-- Will be filled by JS -->
+      </div>
+      <div id="emailActivationNotice" style="display: none; background: rgba(245, 158, 11, 0.15); border: 1.5px solid #F59E0B; color: #FCD34D; padding: 0.75rem; border-radius: 0.75rem; font-size: 0.82rem; margin-bottom: 0.75rem; text-align: left; line-height: 1.5;">
+        ⚠️ <strong>初次啟用提醒：</strong>系統已向您的 Gmail（<code>jimchenlichung@gmail.com</code>）寄發 FormSubmit 啟用信，請至 Gmail 收件匣或垃圾郵件匣點擊 <strong>「Activate Form」</strong>，往後每筆報名即可正常自動入信！
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0.65rem; margin-top: 1rem;">
+        <button type="button" id="btnCopyBookingText" class="btn btn-primary" style="background: linear-gradient(135deg, #10B981, #059669); border: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; font-weight: bold; cursor: pointer;">
+          📋 一鍵複製完整預約資料
+        </button>
+        <a id="btnHomeLineCoachNotify" href="https://line.me/ti/p/~0908853322" target="_blank" class="btn btn-primary" style="background: #06C755; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; font-weight: bold;">
+          📲 加阿中教練 LINE（ID: 0908853322）直接洽詢
+        </a>
+        <a id="btnEmailDirectFallback" href="mailto:jimchenlichung@gmail.com" class="btn btn-secondary" style="border: 1.5px solid #3B82F6; color: #60A5FA; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; font-weight: bold; background: rgba(59,130,246,0.08);">
+          ✉️ 透過 Email 直接寄送預約單給主辦人
+        </a>
+        <a href="tel:0908853322" class="btn btn-secondary" style="border: 1.5px solid #F59E0B; color: #FCD34D; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; font-weight: bold; background: rgba(245,158,11,0.08);">
+          📞 電話直接聯繫阿中教練：0908-853322
+        </a>
+        <a href="https://line.me/ti/g2/-wQG7m__gxJrrtV59eJYXDmzrJqyyBDYjem91A?utm_source=invitation&utm_medium=link_copy&utm_campaign=default" target="_blank" class="btn btn-secondary" style="border: 1.5px solid #06C755; color: #06C755; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; font-weight: bold; background: rgba(6,199,85,0.08);">
+          💬 加入「都蘭共學堂」LINE 社群（🔑 入群密碼：Dulan）
+        </a>
+        <button type="button" class="btn btn-secondary" id="btnExportCSV" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;">
+          📥 匯出並下載報名試算表 (CSV)
+        </button>
+        <button class="btn btn-secondary" id="closeModalBtn" style="opacity: 0.8; margin-top: 0.25rem;">關閉視窗</button>
+      </div>
+    </div>
+  </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-area">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo-emoji">🌿</span>
+          <h4>四季八里都蘭共學堂 ╳ 四季八里自然莊園</h4>
+        </div>
+        <p class="footer-moto">「一手拿滑鼠，一手摸泥土。用 AI 慢活，用愛共創。」</p>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 四季八里都蘭共學堂. All rights reserved.</p>
+        <p class="location-stamp">服務處：台東縣東河鄉都蘭村舊部 14 之 2 號 ｜ 聯絡電話：0908853322</p>
+        <div class="footer-social-links">
+          <a href="../index.html" class="footer-social-link">🏠 返回精簡首頁</a>
+          <a href="https://www.facebook.com/LongstayTAITUNG" target="_blank" class="footer-social-link">粉絲專頁：四季八里自然莊園</a>
+          <a href="../blog/index.html" class="footer-social-link" style="border-color: #0D7377; color: #5eead4;">🌿 生活小事部落格</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js?v=20261201_3layer"></script>
+
+</body>
+</html>

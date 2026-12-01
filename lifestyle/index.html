@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>山海生活與創作誌 | 🌿 四季八里都蘭共學堂</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-1015765517"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-1015765517');
+  </script>
+  <meta name="description" content="集結生活小事部落格、山海音樂館、70歲學英文 App、奧修禪卡、視訊會議室與 Podcast 播客影音。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=20261201_3layer">
+  <style>
+    /* 核心按鈕保證樣式 (Guaranteed Button Styles) */
+    .course-card {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      height: 100% !important;
+    }
+    .course-card-content {
+      flex: 1 0 auto;
+      margin-bottom: 1.25rem;
+    }
+    .course-card-footer {
+      margin-top: auto;
+      width: 100%;
+    }
+    .btn-course {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0.5rem !important;
+      width: 100% !important;
+      padding: 0.75rem 1.25rem !important;
+      border-radius: 9999px !important;
+      font-size: 0.92rem !important;
+      font-weight: 700 !important;
+      text-decoration: none !important;
+      cursor: pointer !important;
+      box-sizing: border-box !important;
+      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+      border: 1.5px solid transparent !important;
+    }
+    .btn-course:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+    }
+    .btn-course-accent {
+      background: linear-gradient(135deg, #C86D51, #e07a5f) !important;
+      color: #ffffff !important;
+      border-color: #C86D51 !important;
+      box-shadow: 0 4px 16px rgba(200, 109, 81, 0.45) !important;
+    }
+    .btn-course-teal {
+      background: linear-gradient(135deg, #0D7377, #149196) !important;
+      color: #ffffff !important;
+      border-color: #0D7377 !important;
+      box-shadow: 0 4px 16px rgba(13, 115, 119, 0.45) !important;
+    }
+    .btn-course-blue {
+      background: linear-gradient(135deg, #0284C7, #0ea5e9) !important;
+      color: #ffffff !important;
+      border-color: #0284C7 !important;
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.45) !important;
+    }
+    .btn-course-amber {
+      background: linear-gradient(135deg, #D97706, #f59e0b) !important;
+      color: #ffffff !important;
+      border-color: #D97706 !important;
+      box-shadow: 0 4px 16px rgba(217, 119, 6, 0.45) !important;
+    }
+    .btn-course-red {
+      background: linear-gradient(135deg, #B93A32, #dc2626) !important;
+      color: #ffffff !important;
+      border-color: #B93A32 !important;
+      box-shadow: 0 4px 16px rgba(185, 58, 50, 0.45) !important;
+    }
+    .btn-course-purple {
+      background: linear-gradient(135deg, #7C3AED, #9333ea) !important;
+      color: #ffffff !important;
+      border-color: #7C3AED !important;
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.45) !important;
+    }
+    .btn-course-secondary {
+      background: rgba(255, 255, 255, 0.12) !important;
+      color: var(--text-primary) !important;
+      border: 1px solid var(--border-color) !important;
+    }
+    .btn-course-secondary:hover {
+      background: rgba(255, 255, 255, 0.22) !important;
+      color: #ffffff !important;
+    }
+    html.light .btn-course-secondary {
+      background: rgba(0, 0, 0, 0.06) !important;
+      color: #1a1a1a !important;
+      border-color: rgba(0, 0, 0, 0.15) !important;
+    }
+    html.light .btn-course-secondary:hover {
+      background: rgba(0, 0, 0, 0.12) !important;
+      color: #000000 !important;
+    }
+
+    /* 最新即時特報（熱門推薦與近期活動）：確保電腦版與手機版每個活動之間都留出一到兩行的明顯空白 */
+    .event-promo-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      column-gap: 2.25rem !important;
+      row-gap: 3.75rem !important;
+    }
+    @media (max-width: 860px) {
+      .event-promo-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0 !important;
+      }
+      .event-promo-grid > .promo-card {
+        margin-bottom: 3.5rem !important;
+      }
+      .event-promo-grid > .promo-card:last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+</style>
+</head>
+<body data-base="../">
+
+  <div class="glow-bg glow-1"></div>
+  <div class="glow-bg glow-2"></div>
+
+  <!-- Global Navigation Bar -->
+  <header class="navbar-header" id="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="nav-logo" id="navLogo">
+        <span class="logo-emoji">🌿</span>
+        <span class="logo-text">都蘭共學堂</span>
+      </a>
+      
+      <nav class="nav-menu" id="navMenu">
+        <a href="../index.html" class="nav-link">首頁</a>
+        <a href="../courses/index.html" class="nav-link">共學課程</a>
+        <a href="../lifestyle/index.html" class="nav-link active">山海生活誌</a>
+        <a href="../stores/index.html" class="nav-link">共生商店</a>
+        <a href="../about/index.html" class="nav-link">理念與週曆</a>
+        <a href="../meet/index.html" class="nav-link" style="color: #34d399; font-weight: 700;">🎥 視訊會議室</a>
+        <a href="../register/index.html" class="nav-btn" id="link-register">預約報名</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="切換深淺模式" title="切換深淺模式">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="打開選單">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subpage Compact Header -->
+  <section class="subpage-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">🏠 首頁</a>
+        <span>/</span>
+        <span>山海生活誌</span>
+      </div>
+      <div class="badge">🎵 第二層總覽 ‧ 日常共學與創作</div>
+      <h1 class="subpage-title">山海生活與創作誌</h1>
+      <p class="subpage-subtitle">把學習融入每日呼吸：閱讀文字、聽見音樂、練習英語、線上靜心，隨時隨地與共學夥伴同行。</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main>
+
+  <section class="lifestyle-hub-section" style="padding: 2rem 0 1rem;">
+    <div class="container">
+      <div class="grid grid-3" style="gap: 1.5rem;">
+        <a href="../blog/index.html" class="hub-card glass-card">
+          <div class="hub-icon">🌿</div>
+          <h3>生活小事・慢活日誌</h3>
+          <p>每日早上 07:00 更新的生活感悟與莊園慢活隨筆，沉澱心靈的文字角落。</p>
+          <span class="hub-link">進入部落格 ➡️</span>
+        </a>
+        <a href="../songs/index.html" class="hub-card glass-card">
+          <div class="hub-icon">🎵</div>
+          <h3>山海音樂館・歌曲創作</h3>
+          <p>Tina 雅婷 ╳ 都蘭阿鐘 ╳ 夠夠阿華，把心裡的話唱成一首屬於都蘭的歌。</p>
+          <span class="hub-link">聆聽原創音樂 ➡️</span>
+        </a>
+        <a href="https://dulanway.org/English/index.html" class="hub-card glass-card">
+          <div class="hub-icon">💬</div>
+          <h3>70歲學英文・會話 App</h3>
+          <p>阿鐘老師親自打造的自學微練習工具，每天三分鐘無痛開口說英文。</p>
+          <span class="hub-link">開啟會話練習 ➡️</span>
+        </a>
+        <a href="../osho/index.html" class="hub-card glass-card">
+          <div class="hub-icon">🔮</div>
+          <h3>奧修禪卡靈數抽牌</h3>
+          <p>結合靜心與直覺指引的線上抽牌系統，為每日生活帶來一份清明的覺察。</p>
+          <span class="hub-link">抽取今日禪卡 ➡️</span>
+        </a>
+        <a href="../meet/index.html" class="hub-card glass-card">
+          <div class="hub-icon">🎥</div>
+          <h3>官網專屬視訊會議室</h3>
+          <p>每晚 20:30 英語共學、20:55 線上靜心，免安裝直接連線與夥伴相見。</p>
+          <span class="hub-link">進入視訊教室 ➡️</span>
+        </a>
+        <a href="../december/index.html" class="hub-card glass-card">
+          <div class="hub-icon">🧠</div>
+          <h3>12月免費企劃：啟動大腦新迴路</h3>
+          <p>小習慣 × AI × 快樂學英文 × 線上靜心，30天全免費線上共學打卡營。</p>
+          <span class="hub-link">查看 30 天課表 ➡️</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+<section class="podcast-section" id="podcast">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge">🎙️ 聲音專欄</span>
+        <h2 class="section-title" id="podcastTitle">播客影音與學習典藏</h2>
+        <p class="section-subtitle" id="podcastSubtitle">傾聽都蘭共學小組的深度對談，在對話中開啟思維啟發</p>
+      </div>
+
+      <div class="podcast-layout glass-card">
+        <!-- Playlist Side -->
+        <div class="podcast-playlist">
+          <h3 class="playlist-header">🎙️ 節目播放清單</h3>
+          <div class="playlist-items" id="playlistItems">
+            
+            <div class="playlist-item active" data-index="0" data-src="../simulated_audio_1" data-duration="12:04">
+              <span class="play-indicator">▶</span>
+              <div class="item-meta">
+                <h4>1. 當老師的價值只剩下「陪伴」</h4>
+                <p>都蘭 AI 補課記與學習的終極轉型</p>
+              </div>
+              <span class="item-duration">12:04</span>
+            </div>
+
+            <div class="playlist-item" data-index="1" data-src="../simulated_audio_2" data-duration="15:30">
+              <span class="play-indicator">▶</span>
+              <div class="item-meta">
+                <h4>2. 用 Gemini 救回鎖死的三星手機</h4>
+                <p>都蘭共學堂的長輩數位賦能實戰</p>
+              </div>
+              <span class="item-duration">15:30</span>
+            </div>
+
+            <div class="playlist-item" data-index="2" data-src="../simulated_audio_3" data-duration="09:45">
+              <span class="play-indicator">▶</span>
+              <div class="item-meta">
+                <h4>3. 學 AI 先開除老師</h4>
+                <p>從廚房隱喻看 AI 時代終身學習</p>
+              </div>
+              <span class="item-duration">09:45</span>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Player Detail Side -->
+        <div class="podcast-player-container">
+          <div class="player-visual-area">
+            <div class="disc-wrapper">
+              <div class="vinyl-disc" id="vinylDisc">
+                <div class="vinyl-center">🌿</div>
+              </div>
+            </div>
+            <div class="track-details">
+              <h3 id="playerTrackTitle">當老師的價值只剩下「陪伴」</h3>
+              <p id="playerTrackSubtitle">都蘭 AI 補課筆記與學習的終極轉型</p>
+            </div>
+          </div>
+
+          <!-- Controls -->
+          <div class="player-controls">
+            <!-- Time tracker -->
+            <div class="time-slider-container">
+              <span id="currentTime">00:00</span>
+              <input type="range" id="timeSlider" class="time-slider" min="0" max="100" value="0">
+              <span id="totalDuration">12:04</span>
+            </div>
+            <!-- Action buttons -->
+            <div class="control-buttons">
+              <button class="btn-ctrl" id="btnPrev" aria-label="上一首">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></svg>
+              </button>
+              <button class="btn-ctrl btn-play" id="btnPlay" aria-label="播放">
+                <svg class="icon-play" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>
+                <svg class="icon-pause hidden" xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></svg>
+              </button>
+              <button class="btn-ctrl" id="btnNext" aria-label="下一首">
+                <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></svg>
+              </button>
+            </div>
+          </div>
+
+          <!-- Transcript/Lyrics Toggle -->
+          <div class="transcript-box">
+            <div class="transcript-header">
+              <span>💬 播客即時精選逐字稿</span>
+              <button id="toggleTranscriptBtn" class="btn-text">顯示全文</button>
+            </div>
+            <div class="transcript-content" id="transcriptContent">
+              <p class="lyric-line active" data-time="0"><strong>[00:00]</strong> 想像一下這個畫面：你今天準備去報名一堂最尖端的人工智慧科技課程...</p>
+              <p class="lyric-line" data-time="8"><strong>[00:08]</strong> 但你手上拿去繳學費的不是信用卡，也不是一疊千元鈔票，而是...</p>
+              <p class="lyric-line" data-time="15"><strong>[00:15]</strong> 一袋你自己辛苦種出來的有機稻米，或者是早上剛出爐的手作麵包對吧？</p>
+              <p class="lyric-line" data-time="22"><strong>[00:22]</strong> 沒錯，這聽起來就像科幻小說裡才會出現的烏托邦情節。</p>
+              <p class="lyric-line" data-time="30"><strong>[00:30]</strong> 但這卻是此時此刻正在台灣台東都蘭真實發生的事。</p>
+              <p class="lyric-line" data-time="35"><strong>[00:35]</strong> 歡迎來到都蘭共學堂！在這裡，我們不講複雜的代碼，我們學 AI、也學生活。</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      
+      <div class="archive-links-wrap" id="archiveLinks">
+        <a href="https://www.youtube.com/@LearnDulanWay" target="_blank" class="archive-btn btn-yt" id="btnYoutube">
+          <span>📺 前往 YouTube 官方頻道 @LearnDulanWay</span>
+        </a>
+        <a href="../AI筆記目錄_精簡版.md" target="_blank" class="archive-btn btn-md" id="btnNotes">
+          <span>📖 閱讀《AI 筆記目錄精簡版》(.md)</span>
+        </a>
+        <a href="../AI筆記目錄_精簡版.docx" download class="archive-btn btn-md" id="btnNotesDocx">
+          <span>📥 下載 Word 格式筆記目錄 (.docx)</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-area">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo-emoji">🌿</span>
+          <h4>四季八里都蘭共學堂 ╳ 四季八里自然莊園</h4>
+        </div>
+        <p class="footer-moto">「一手拿滑鼠，一手摸泥土。用 AI 慢活，用愛共創。」</p>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 四季八里都蘭共學堂. All rights reserved.</p>
+        <p class="location-stamp">服務處：台東縣東河鄉都蘭村舊部 14 之 2 號 ｜ 聯絡電話：0908853322</p>
+        <div class="footer-social-links">
+          <a href="../index.html" class="footer-social-link">🏠 返回精簡首頁</a>
+          <a href="https://www.facebook.com/LongstayTAITUNG" target="_blank" class="footer-social-link">粉絲專頁：四季八里自然莊園</a>
+          <a href="../blog/index.html" class="footer-social-link" style="border-color: #0D7377; color: #5eead4;">🌿 生活小事部落格</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../app.js?v=20261201_3layer"></script>
+
+</body>
+</html>

@@ -82,10 +82,8 @@
     <header class="sticky top-0 z-50 bg-[#122820]/95 backdrop-blur-md border-b border-white/10 text-white transition-all duration-300 shadow-md">
         <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-18 py-3 flex items-center justify-between">
             <div class="flex items-center gap-2 sm:gap-3">
-                <a href="https://jimchenlichung.github.io/LearnDulanWay/" class="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-emerald-300 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full transition border border-white/10">
-                    <i class="fa-solid fa-arrow-left"></i> 返回共學堂首頁
-                </a>
-                <a href="../index.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-amber-300 bg-amber-950/50 hover:bg-amber-900/60 px-3 py-1.5 rounded-full transition border border-amber-400/20">
+                <a href="../../courses/index.html" class="inline-flex items-center gap-1.5 sm:gap-2 text-xs sm:text-sm text-emerald-300 bg-white/10 hover:bg-white/20 px-3 py-1.5 rounded-full transition border border-white/10" onclick="if(document.referrer && document.referrer.indexOf(location.host) !== -1){ history.back(); return false; }"><i class="fa-solid fa-arrow-left"></i> 返回上一頁</a>
+                <a href="../index.html" class="hidden sm:inline-flex items-center gap-1.5 text-xs text-amber-300 bg-amber-950/50 hover:bg-amber-900/60 px-3 py-1.5 rounded-full transition border border-amber-400/20" onclick="if(document.referrer && document.referrer.indexOf(location.host) !== -1){ history.back(); return false; }">
                     <i class="fa-solid fa-mountain"></i> 都蘭山年度總覽
                 </a>
             </div>
@@ -699,9 +697,9 @@
             </p>
 
             <div class="flex flex-wrap items-center justify-center gap-4 text-xs text-gray-400 mb-6">
-                <a href="https://jimchenlichung.github.io/LearnDulanWay/" class="hover:text-emerald-300 transition">共學堂首頁</a>
+                <a href="../../courses/index.html" class="hover:text-emerald-300 transition" onclick="if(document.referrer && document.referrer.indexOf(location.host) !== -1){ history.back(); return false; }"><i class="fa-solid fa-arrow-left"></i> 返回上一頁</a>
                 <span>‧</span>
-                <a href="../index.html" class="hover:text-emerald-300 transition">都蘭山定觀總覽</a>
+                <a href="../index.html" class="hover:text-emerald-300 transition" onclick="if(document.referrer && document.referrer.indexOf(location.host) !== -1){ history.back(); return false; }">都蘭山定觀總覽</a>
                 <span>‧</span>
                 <a href="https://line.me/ti/p/~0908853322" target="_blank" rel="noopener noreferrer" class="hover:text-emerald-300 transition">聯絡阿中教練</a>
             </div>

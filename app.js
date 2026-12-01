@@ -3,6 +3,7 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
+  const basePath = document.body.dataset.base || '';
 
   // ==========================================
   // 1. 導覽列滾動效果與手機版選單
@@ -22,24 +23,26 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // 手機版選單開關
-  mobileToggle.addEventListener('click', () => {
-    navMenu.classList.toggle('open');
-    // 切換按鈕圖示
-    const isOpen = navMenu.classList.contains('open');
-    mobileToggle.innerHTML = isOpen 
-      ? `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>`
-      : `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>`;
-  });
-
-  // 點擊選單項目後自動關閉選單 (RWD 手機端體驗)
-  navLinks.forEach(link => {
-    link.addEventListener('click', () => {
-      if (navMenu.classList.contains('open')) {
-        navMenu.classList.remove('open');
-        mobileToggle.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>`;
-      }
+  if (mobileToggle && navMenu) {
+    mobileToggle.addEventListener('click', () => {
+      navMenu.classList.toggle('open');
+      // 切換按鈕圖示
+      const isOpen = navMenu.classList.contains('open');
+      mobileToggle.innerHTML = isOpen 
+        ? `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>`
+        : `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>`;
     });
-  });
+
+    // 點擊選單項目後自動關閉選單 (RWD 手機端體驗)
+    navLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        if (navMenu.classList.contains('open')) {
+          navMenu.classList.remove('open');
+          mobileToggle.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>`;
+        }
+      });
+    });
+  }
 
 
   // ==========================================
@@ -52,15 +55,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const savedTheme = localStorage.getItem('theme') || 'dark';
   htmlEl.className = savedTheme;
 
-  themeToggle.addEventListener('click', () => {
-    if (htmlEl.classList.contains('dark')) {
-      htmlEl.className = 'light';
-      localStorage.setItem('theme', 'light');
-    } else {
-      htmlEl.className = 'dark';
-      localStorage.setItem('theme', 'dark');
-    }
-  });
+  if (themeToggle) {
+    themeToggle.addEventListener('click', () => {
+      if (htmlEl.classList.contains('dark')) {
+        htmlEl.className = 'light';
+        localStorage.setItem('theme', 'light');
+      } else {
+        htmlEl.className = 'dark';
+        localStorage.setItem('theme', 'dark');
+      }
+    });
+  }
 
 
   // ==========================================
@@ -68,41 +73,43 @@ document.addEventListener('DOMContentLoaded', () => {
   // ==========================================
   const slides = document.querySelectorAll('.story-slide');
   const dots = document.querySelectorAll('.dot');
-  let currentSlideIndex = 0;
-  let carouselInterval;
+  if (slides.length > 0 && dots.length > 0) {
+    let currentSlideIndex = 0;
+    let carouselInterval;
 
-  function showSlide(index) {
-    slides.forEach(slide => slide.classList.remove('active'));
-    dots.forEach(dot => dot.classList.remove('active'));
-    
-    slides[index].classList.add('active');
-    dots[index].classList.add('active');
-    currentSlideIndex = index;
-  }
+    function showSlide(index) {
+      slides.forEach(slide => slide.classList.remove('active'));
+      dots.forEach(dot => dot.classList.remove('active'));
+      
+      slides[index].classList.add('active');
+      dots[index].classList.add('active');
+      currentSlideIndex = index;
+    }
 
-  // 監聽導航點點擊
-  dots.forEach((dot, index) => {
-    dot.addEventListener('click', () => {
-      showSlide(index);
-      resetAutoPlay();
+    // 監聽導航點點擊
+    dots.forEach((dot, index) => {
+      dot.addEventListener('click', () => {
+        showSlide(index);
+        resetAutoPlay();
+      });
     });
-  });
 
-  // 自動播放
-  function startAutoPlay() {
-    carouselInterval = setInterval(() => {
-      let nextIndex = (currentSlideIndex + 1) % slides.length;
-      showSlide(nextIndex);
-    }, 8000); // 8 秒切換一次
-  }
+    // 自動播放
+    function startAutoPlay() {
+      carouselInterval = setInterval(() => {
+        let nextIndex = (currentSlideIndex + 1) % slides.length;
+        showSlide(nextIndex);
+      }, 8000); // 8 秒切換一次
+    }
 
-  function resetAutoPlay() {
-    clearInterval(carouselInterval);
+    function resetAutoPlay() {
+      clearInterval(carouselInterval);
+      startAutoPlay();
+    }
+
+    // 啟動自動播放
     startAutoPlay();
   }
-
-  // 啟動自動播放
-  startAutoPlay();
 
 
   // ==========================================
@@ -174,6 +181,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const totalDurationText = document.getElementById('totalDuration');
   const timeSlider = document.getElementById('timeSlider');
   const btnPlay = document.getElementById('btnPlay');
+  if (btnPlay && vinylDisc && playlistItems.length > 0) {
   const iconPlay = btnPlay.querySelector('.icon-play');
   const iconPause = btnPlay.querySelector('.icon-pause');
   const btnPrev = document.getElementById('btnPrev');
@@ -211,7 +219,7 @@ document.addEventListener('DOMContentLoaded', () => {
     playerTrackSubtitle.textContent = track.subtitle;
     
     // 更新音軌檔案
-    audio.src = track.file;
+    audio.src = basePath + track.file;
     audio.load();
     
     // 重設進度與時間顯示
@@ -387,6 +395,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // 初始化載入第一首歌
   loadTrack(0);
+  }
 
   // ==========================================
   // 4.5. 共生商店 Tabs 切換邏輯
@@ -462,9 +471,34 @@ document.addEventListener('DOMContentLoaded', () => {
                           `【聯絡電話】${phone}\n` +
                           `【LINE ID】${line}\n` +
                           `【學習期待】${expectation}`;
+
+      // 複製預約明細按鈕
+      const btnCopy = document.getElementById('btnCopyBookingText');
+      if (btnCopy) {
+        btnCopy.onclick = () => {
+          navigator.clipboard.writeText(homeLineMsg).then(() => {
+            btnCopy.innerHTML = "✅ 已成功複製預約明細！可至 LINE 直接貼上";
+            setTimeout(() => {
+              btnCopy.innerHTML = "📋 一鍵複製完整預約資料";
+            }, 4000);
+          }).catch(() => {
+            alert("已為您選取，請按 Ctrl+C 複製：\n\n" + homeLineMsg);
+          });
+        };
+      }
+
+      // LINE 直接加好友並對話
       const btnHomeLineCoach = document.getElementById('btnHomeLineCoachNotify');
       if (btnHomeLineCoach) {
-        btnHomeLineCoach.href = `https://line.me/R/msg/text/?${encodeURIComponent(homeLineMsg)}`;
+        btnHomeLineCoach.href = `https://line.me/ti/p/~0908853322`;
+      }
+
+      // Email 備援直接寄信 (mailto)
+      const btnEmailDirect = document.getElementById('btnEmailDirectFallback');
+      if (btnEmailDirect) {
+        const mailSubject = encodeURIComponent(`【都蘭共學堂】線上預約：${name}（${courseSelect}）`);
+        const mailBody = encodeURIComponent(homeLineMsg);
+        btnEmailDirect.href = `mailto:jimchenlichung@gmail.com?subject=${mailSubject}&body=${mailBody}`;
       }
 
       // 方案 1：自動發送即時 Email 通知至主辦人信箱 jimchenlichung@gmail.com
@@ -486,7 +520,34 @@ document.addEventListener('DOMContentLoaded', () => {
           _template: "table",
           _captcha: "false"
         })
-      }).catch(err => console.log("Email Notification sent:", err));
+      })
+      .then(res => res.json())
+      .then(data => {
+        console.log("Email Notification response:", data);
+        if (data && data.success === "false" && data.message && data.message.includes("Activation")) {
+          const actNotice = document.getElementById('emailActivationNotice');
+          if (actNotice) actNotice.style.display = 'block';
+        }
+      })
+      .catch(err => console.log("Email Notification sent:", err));
+
+      // 雲端同步：自動寫入 Google 試算表 (Google Sheets Webhook)
+      const GOOGLE_SHEET_WEBHOOK = "https://script.google.com/macros/s/AKfycbzLYj1fS0jbLm59lI71iBntUosDrC81t1vU7hng_DuCKlcjBwVE40b4DaGdTJ0GaN_y/exec";
+      fetch(GOOGLE_SHEET_WEBHOOK, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          sn: sn,
+          timestamp: timestamp,
+          name: name,
+          phone: phone,
+          email: "官網首頁線上預約",
+          line: line,
+          plan: courseSelect,
+          goal: expectation
+        })
+      }).catch(err => console.log("Google Sheets Sync:", err));
 
       // 塞入彈出視窗並顯示
       modalSummary.innerHTML = summaryHtml;
@@ -545,4 +606,305 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // ==========================================
+  // 6. 都蘭共生商店 購物車與綠界付款系統
+  // ==========================================
+  const ECPAY_PAYMENT_URL = "https://p.ecpay.com.tw/21C851F";
+  let cart = JSON.parse(localStorage.getItem('dulan_cart') || '[]');
+
+  // 顯示 Toast 提示
+  function showToast(msg) {
+    const toast = document.getElementById('cartToast');
+    const toastMsg = document.getElementById('cartToastMsg');
+    if (!toast || !toastMsg) return;
+    toastMsg.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => {
+      toast.classList.remove('show');
+    }, 2800);
+  }
+
+  // 儲存購物車至 localStorage 並重新渲染
+  function saveAndRenderCart() {
+    localStorage.setItem('dulan_cart', JSON.stringify(cart));
+    renderCart();
+  }
+
+  // 渲染購物車介面
+  function renderCart() {
+    const emptyMsg = document.getElementById('cartEmptyMsg');
+    const tableWrap = document.getElementById('cartTableWrap');
+    const tableBody = document.getElementById('cartTableBody');
+    const summaryPanel = document.getElementById('cartSummaryPanel');
+    const btnClear = document.getElementById('btnClearCart');
+    const badgeCount = document.getElementById('cartBadgeCount');
+    const floatingBtn = document.getElementById('floatingCartBtn');
+    const floatingBadge = document.getElementById('floatingCartBadge');
+    
+    const summaryItemsCount = document.getElementById('cartSummaryItemsCount');
+    const summaryTotalQty = document.getElementById('cartSummaryTotalQty');
+    const totalDisplay = document.getElementById('cartTotalDisplay');
+    const btnPayAmount = document.getElementById('btnPayAmount');
+
+    if (!emptyMsg || !tableWrap || !tableBody) return;
+
+    if (cart.length === 0) {
+      emptyMsg.style.display = 'block';
+      tableWrap.style.display = 'none';
+      if (summaryPanel) summaryPanel.style.display = 'none';
+      if (btnClear) btnClear.style.display = 'none';
+      if (badgeCount) badgeCount.textContent = '0 項商品';
+      if (floatingBtn) floatingBtn.style.display = 'none';
+      return;
+    }
+
+    // 計算總項數、總件數、總金額
+    let totalQty = 0;
+    let totalPrice = 0;
+
+    let rowsHtml = '';
+    cart.forEach(item => {
+      const subtotal = item.price * item.qty;
+      totalQty += item.qty;
+      totalPrice += subtotal;
+
+      const visualHtml = item.visual.startsWith('assets/') || item.visual.startsWith('http')
+        ? `<img src="${item.visual}" alt="${item.name}">`
+        : `<span>${item.visual}</span>`;
+
+      rowsHtml += `
+        <tr>
+          <td>
+            <div style="display: flex; align-items: center;">
+              <div class="cart-item-visual">${visualHtml}</div>
+              <div>
+                <strong style="color: var(--text-primary); font-size: 0.95rem;">${item.name}</strong>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">規格：${item.unit}</div>
+              </div>
+            </div>
+          </td>
+          <td style="color: var(--text-muted); font-size: 0.9rem;">
+            NT$ ${item.price}
+          </td>
+          <td style="text-align: center;">
+            <div class="cart-qty-ctrl">
+              <button class="cart-qty-btn" onclick="updateCartQty('${item.id}', -1)" title="減少數量">-</button>
+              <span class="cart-qty-num">${item.qty}</span>
+              <button class="cart-qty-btn" onclick="updateCartQty('${item.id}', 1)" title="增加數量">+</button>
+            </div>
+          </td>
+          <td style="text-align: right; font-weight: 700; color: #10B981; font-size: 0.95rem;">
+            NT$ ${subtotal.toLocaleString()}
+          </td>
+          <td style="text-align: center;">
+            <button class="cart-del-btn" onclick="removeFromCart('${item.id}')" title="移除此商品">🗑️</button>
+          </td>
+        </tr>
+      `;
+    });
+
+    tableBody.innerHTML = rowsHtml;
+    emptyMsg.style.display = 'none';
+    tableWrap.style.display = 'block';
+    if (summaryPanel) summaryPanel.style.display = 'flex';
+    if (btnClear) btnClear.style.display = 'inline-block';
+
+    if (badgeCount) badgeCount.textContent = `${cart.length} 項商品`;
+    if (summaryItemsCount) summaryItemsCount.textContent = cart.length;
+    if (summaryTotalQty) summaryTotalQty.textContent = totalQty;
+    if (totalDisplay) totalDisplay.textContent = `NT$ ${totalPrice.toLocaleString()}`;
+    if (btnPayAmount) btnPayAmount.textContent = `NT$ ${totalPrice.toLocaleString()}`;
+
+    if (floatingBtn && floatingBadge) {
+      floatingBtn.style.display = 'flex';
+      floatingBadge.textContent = totalQty;
+    }
+  }
+
+  // 加入購物車
+  window.addToCart = function(id, name, price, unit, visual) {
+    const existing = cart.find(i => i.id === id);
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({ id, name, price, unit, visual, qty: 1 });
+    }
+    saveAndRenderCart();
+    showToast(`🛒 已將「${name}」加入購物車！`);
+  };
+
+  // 修改數量
+  window.updateCartQty = function(id, delta) {
+    const item = cart.find(i => i.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) {
+      cart = cart.filter(i => i.id !== id);
+      showToast(`已從購物車移除「${item.name}」`);
+    }
+    saveAndRenderCart();
+  };
+
+  // 移除商品
+  window.removeFromCart = function(id) {
+    const item = cart.find(i => i.id === id);
+    const itemName = item ? item.name : '商品';
+    cart = cart.filter(i => i.id !== id);
+    saveAndRenderCart();
+    showToast(`已從購物車移除「${itemName}」`);
+  };
+
+  // 清空購物車
+  window.clearCart = function() {
+    if (confirm('確定要清空購物車內的所有商品嗎？')) {
+      cart = [];
+      saveAndRenderCart();
+      showToast('購物車已清空');
+    }
+  };
+
+  // 複製購物車訂單摘要
+  window.copyCartSummary = function() {
+    if (cart.length === 0) {
+      alert('購物車目前是空的喔！');
+      return;
+    }
+
+    let totalQty = 0;
+    let totalPrice = 0;
+    let details = '🌿【都蘭共生商店 訂單明細】\n';
+    details += '------------------------------------\n';
+
+    cart.forEach((item, index) => {
+      const subtotal = item.price * item.qty;
+      totalQty += item.qty;
+      totalPrice += subtotal;
+      details += `${index + 1}. ${item.name} (${item.unit}) × ${item.qty} = NT$ ${subtotal}\n`;
+    });
+
+    details += '------------------------------------\n';
+    details += `📦 總件數：${totalQty} 件 (${cart.length} 項商品)\n`;
+    details += `💰 應付總額：NT$ ${totalPrice} 元\n`;
+    details += `💳 綠界付款網址：${ECPAY_PAYMENT_URL}\n`;
+    details += `📅 訂購時間：${new Date().toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' })}`;
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(details).then(() => {
+        showToast('📋 訂單明細已複製到剪貼簿！');
+        alert('📋 購買明細已成功複製！\n\n您可以在前往綠界付款時，將明細貼在付款備註，或傳送給 LINE 客服進行對帳確認！');
+      }).catch(() => {
+        prompt('請手動複製以下訂單明細：', details);
+      });
+    } else {
+      prompt('請手動複製以下訂單明細：', details);
+    }
+  };
+
+  // 前往綠界結帳處理
+  window.handleEcpayCheckout = function(event) {
+    if (cart.length === 0) {
+      event.preventDefault();
+      alert('購物車內目前沒有商品，請先挑選商品後再前往結帳！');
+      return;
+    }
+
+    let totalPrice = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+    const proceed = confirm(
+      `【前往綠界安全付款確認】\n\n` +
+      `目前購物車應付總金額為：NT$ ${totalPrice} 元\n\n` +
+      `點擊「確定」後將開啟綠界官方收款頁面（${ECPAY_PAYMENT_URL}）。\n` +
+      `系統已自動為您複製訂單明細並記錄於訂單清冊，您可在綠界輸入金額後完成刷卡/ATM繳費！`
+    );
+
+    if (!proceed) {
+      event.preventDefault();
+    } else {
+      const orderId = 'DL-SHOP-' + new Date().toISOString().slice(0, 10).replace(/-/g, '') + '-' + Math.floor(1000 + Math.random() * 9000);
+      const timestamp = new Date().toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' });
+      let totalQty = 0;
+      let itemsArray = [];
+      let details = `🌿【都蘭共生商店 訂單明細】\n訂單編號：${orderId}\n時間：${timestamp}\n`;
+      details += '------------------------------------\n';
+
+      cart.forEach((item, index) => {
+        const sub = item.price * item.qty;
+        details += `${index + 1}. ${item.name} (${item.unit}) × ${item.qty} = NT$ ${sub}\n`;
+        totalQty += item.qty;
+        itemsArray.push(`${item.name}(${item.unit})x${item.qty}`);
+      });
+      details += '------------------------------------\n';
+      details += `應付總額：NT$ ${totalPrice} 元 (共 ${totalQty} 件)\n綠界網址：${ECPAY_PAYMENT_URL}`;
+
+      // 1. 本地記錄訂單 (方便管理員匯出試算表)
+      const orderRecord = {
+        orderId,
+        timestamp,
+        itemsSummary: itemsArray.join('; '),
+        totalQty,
+        totalPrice,
+        status: '待付款/綠界結帳中'
+      };
+      const orderHistory = JSON.parse(localStorage.getItem('dulan_shop_orders') || '[]');
+      orderHistory.unshift(orderRecord);
+      localStorage.setItem('dulan_shop_orders', JSON.stringify(orderHistory));
+
+      // 2. 自動複製明細
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(details);
+      }
+    }
+  };
+
+  // 匯出購物訂單試算表 (CSV - Excel & Google Sheets 相容)
+  window.exportShopOrdersToCSV = function() {
+    const orders = JSON.parse(localStorage.getItem('dulan_shop_orders') || '[]');
+    if (orders.length === 0 && cart.length === 0) {
+      alert('目前尚無已產生的購物訂單紀錄！\n當在購物車點擊「前往綠界付款」時，系統會自動生成並記錄每筆訂單。');
+      return;
+    }
+
+    // 若有當前購物車但尚未送出，亦合併產生即時匯出
+    let recordsToExport = [...orders];
+    if (cart.length > 0) {
+      const currentCartTotal = cart.reduce((acc, i) => acc + (i.price * i.qty), 0);
+      const currentCartQty = cart.reduce((acc, i) => acc + i.qty, 0);
+      const currentCartSummary = cart.map(i => `${i.name}(${i.unit})x${i.qty}`).join('; ');
+      recordsToExport.unshift({
+        orderId: 'DL-CART-CURRENT',
+        timestamp: new Date().toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' }) + ' (當前購物車)',
+        itemsSummary: currentCartSummary,
+        totalQty: currentCartQty,
+        totalPrice: currentCartTotal,
+        status: '購物車暫存中'
+      });
+    }
+
+    let csvContent = "\uFEFF訂單編號,訂購時間,購買商品明細清單,總件數,應付總金額(NTD),金流狀態\n";
+    recordsToExport.forEach(o => {
+      csvContent += `"${o.orderId}","${o.timestamp}","${o.itemsSummary}","${o.totalQty}","${o.totalPrice}","${o.status}"\n`;
+    });
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.setAttribute("href", url);
+    link.setAttribute("download", `都蘭共學堂_共生商店訂單清單_${new Date().toISOString().slice(0,10)}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    showToast('📥 購物訂單試算表 (CSV) 已成功匯出！');
+  };
+
+  // 初始化購物車
+  renderCart();
+
+  // 民宿實戰營 Google 表單統一設定（首頁與子頁同步設定）
+  const HOMESTAY_GOOGLE_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSfPKSKU0ThH9_ZTl3ikBDJbkMo9la1p9gdq-ZDJEkGfIbJcig/viewform";
+  document.querySelectorAll('.btn-homestay-gform-link').forEach(btn => {
+    btn.setAttribute('href', HOMESTAY_GOOGLE_FORM_URL);
+    btn.setAttribute('target', '_blank');
+  });
+
 });
+
+

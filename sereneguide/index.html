@@ -43,8 +43,8 @@
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
             <div class="flex items-center gap-2 sm:gap-3 flex-wrap">
-                <a href="https://jimchenlichung.github.io/LearnDulanWay/" class="inline-flex items-center gap-1.5 text-xs text-dulan-forest bg-dulan-sand hover:bg-gray-100 px-3.5 py-2 rounded-full border border-dulan-forest/15 font-medium transition">
-                    <i class="fa-solid fa-arrow-left"></i> 返回共學堂首頁
+                <a href="../index.html" class="inline-flex items-center gap-1.5 text-xs text-dulan-forest bg-dulan-sand hover:bg-gray-100 px-3.5 py-2 rounded-full border border-dulan-forest/15 font-medium transition" onclick="if(document.referrer && document.referrer.indexOf(location.host) !== -1){ history.back(); return false; }">
+                    <i class="fa-solid fa-arrow-left"></i> 返回上一頁
                 </a>
                 <a href="https://www.sereneguide.com/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-xs text-white bg-dulan-forest hover:bg-dulan-dark px-4 py-2 rounded-full font-bold shadow-sm hover:shadow transition">
                     <i class="fa-solid fa-globe"></i> 前往 Serene Guide 官網 ↗
@@ -589,7 +589,7 @@
         <div class="max-w-5xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
             <p>🌿 都蘭共學堂 LearnDulanWay ╳ 無極園 Serene Guide ‧ 身心靈共學推薦專頁</p>
             <div class="flex items-center gap-4">
-                <a href="https://jimchenlichung.github.io/LearnDulanWay/" class="hover:text-white underline">返回都蘭共學堂首頁</a>
+                <a href="../courses/index.html" class="hover:text-white underline" onclick="if(document.referrer && document.referrer.indexOf(location.host) !== -1){ history.back(); return false; }">返回上一頁</a>
                 <span>|</span>
                 <a href="https://www.sereneguide.com/" target="_blank" rel="noopener" class="hover:text-white underline">Serene Guide 官方網站 ↗</a>
             </div>

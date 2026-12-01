@@ -41,8 +41,8 @@
     <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md shadow-sm border-b border-gray-100">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
             <div class="flex items-center gap-4">
-                <a href="https://jimchenlichung.github.io/LearnDulanWay/" class="inline-flex items-center gap-1.5 text-xs text-dulan-forest bg-dulan-sand hover:bg-gray-100 px-3 py-1.5 rounded-full border border-dulan-forest/10 transition">
-                    <i class="fa-solid fa-arrow-left"></i> 返回共學堂首頁
+                <a href="../index.html" class="inline-flex items-center gap-1.5 text-xs text-dulan-forest bg-dulan-sand hover:bg-gray-100 px-3 py-1.5 rounded-full border border-dulan-forest/10 transition" onclick="if(document.referrer && document.referrer.indexOf(location.host) !== -1){ history.back(); return false; }">
+                    <i class="fa-solid fa-arrow-left"></i> 返回上一頁
                 </a>
             </div>
             <div class="text-right">
@@ -138,6 +138,7 @@
                                 src="https://www.youtube.com/embed/b2SpzUTqe6s"
                                 title="2026/08 美蘭老師月琴晨會｜用月琴吟恆春古調"
                                 frameborder="0"
+                                referrerpolicy="strict-origin-when-cross-origin"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                                 allowfullscreen loading="lazy">
                         </iframe>
@@ -148,9 +149,9 @@
                             八月第一週週二的清晨，美蘭老師在共學堂莊園抱起月琴，與學員和在地長輩圍坐庭院，一起吟唱恆春民謠與古調，完整記錄晨會現場的琴聲與歌聲。
                         </p>
                         <div class="flex flex-wrap gap-3 pt-2">
-                            <a href="https://youtu.be/b2SpzUTqe6s" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-red-600 hover:bg-red-700 px-4 py-2.5 rounded-xl shadow-sm transition">
-                                <i class="fa-brands fa-youtube text-sm"></i> 在 YouTube 開啟觀看
-                            </a>
+                            <button type="button" onclick="openVideoModal('https://www.youtube.com/embed/b2SpzUTqe6s?autoplay=1', '2026/08 美蘭老師月琴晨會｜用月琴吟恆春古調')" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-red-600 hover:bg-red-700 px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+                                <i class="fa-solid fa-expand text-sm"></i> 放大播放影片（可隨時退出）
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -182,6 +183,7 @@
                                 src="https://www.youtube.com/embed/kAT3W1jicNc" 
                                 title="美蘭老師每月教學紀錄：認識恆春古調 - 思想起" 
                                 frameborder="0" 
+                                referrerpolicy="strict-origin-when-cross-origin"
                                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
                                 allowfullscreen>
                         </iframe>
@@ -193,9 +195,9 @@
                             九月清晨的晨會時光，美蘭老師抱起月琴，細細拆解恆春最經典的調式——《思想起》。從雙弦四度音定弦的伴奏、拖腔即興的氣息流轉，到學員齊聲合唱的聲音採集，真實記錄了土地與古調交織的動人瞬間。
                         </p>
                         <div class="flex flex-wrap gap-3 pt-2">
-                            <a href="https://youtu.be/kAT3W1jicNc?si=EwrUFV-kkZuuwtIN" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-red-600 hover:bg-red-700 px-4 py-2.5 rounded-xl shadow-sm transition">
-                                <i class="fa-brands fa-youtube text-sm"></i> 在 YouTube 開啟觀看
-                            </a>
+                            <button type="button" onclick="openVideoModal('https://www.youtube.com/embed/kAT3W1jicNc?autoplay=1', '美蘭老師每月教學紀錄：認識恆春古調 - 思想起')" class="inline-flex items-center gap-2 text-xs font-bold text-white bg-red-600 hover:bg-red-700 px-4 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+                                <i class="fa-solid fa-expand text-sm"></i> 放大播放影片（可隨時退出）
+                            </button>
                             <a href="https://www.facebook.com/share/v/1C78VCYAGL/" target="_blank" class="inline-flex items-center gap-2 text-xs font-bold text-gray-700 bg-white hover:bg-gray-50 border border-gray-200 px-4 py-2.5 rounded-xl shadow-sm transition">
                                 <i class="fa-brands fa-facebook text-blue-600 text-sm"></i> 臉書現場短片
                             </a>
@@ -338,6 +340,43 @@
         <p>都蘭共學堂學習筆記 ‧ 恆春古調月琴傳唱</p>
         <p>導師：美蘭 老師 ‧ 活動時間：每月第一週週二上午 07:30 ‧ 地點：都蘭共學堂莊園</p>
     </footer>
+
+    <!-- 原頁 YouTube 放大播放彈窗（可隨時一鍵退出） -->
+    <div id="videoModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target === this) closeVideoModal()">
+        <div class="w-full max-w-4xl bg-gray-900 rounded-2xl overflow-hidden shadow-2xl border border-white/15">
+            <div class="flex items-center justify-between px-4 py-3 bg-gray-950 border-b border-white/10">
+                <span id="videoModalTitle" class="text-sm font-bold text-white truncate pr-4">影片播放</span>
+                <button type="button" onclick="closeVideoModal()" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-red-600 hover:bg-red-700 text-white text-xs font-bold transition cursor-pointer shrink-0">
+                    ✕ 關閉影片並退出
+                </button>
+            </div>
+            <div class="relative w-full aspect-video bg-black">
+                <iframe id="videoModalFrame" class="absolute inset-0 w-full h-full" src="" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openVideoModal(src, title) {
+            const modal = document.getElementById('videoModal');
+            const frame = document.getElementById('videoModalFrame');
+            const titleEl = document.getElementById('videoModalTitle');
+            if (!modal || !frame) return;
+            titleEl.textContent = title || '影片播放';
+            frame.src = src;
+            modal.classList.remove('hidden');
+        }
+        function closeVideoModal() {
+            const modal = document.getElementById('videoModal');
+            const frame = document.getElementById('videoModalFrame');
+            if (!modal || !frame) return;
+            frame.src = '';
+            modal.classList.add('hidden');
+        }
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeVideoModal();
+        });
+    </script>
 
 </body>
 </html>

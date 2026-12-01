@@ -43,10 +43,8 @@
   <header class="sticky top-0 z-50 bg-[#122820]/95 backdrop-blur-md border-b border-white/10 text-white shadow-md">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
       <div class="flex items-center gap-2 sm:gap-3">
-        <a href="https://dulanway.org/" class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-emerald-300 bg-white/10 hover:bg-white/20 px-3.5 py-1.5 rounded-full transition border border-white/10">
-          <i class="fa-solid fa-house"></i> 首頁
-        </a>
-        <a href="../index.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-gray-200 hover:text-white px-3 py-1.5 rounded-full transition">
+        <a href="../../courses/index.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-emerald-300 bg-white/10 hover:bg-white/20 px-3.5 py-1.5 rounded-full transition border border-white/10" onclick="if(document.referrer && document.referrer.indexOf(location.host) !== -1){ history.back(); return false; }"><i class="fa-solid fa-arrow-left"></i> 返回上一頁</a>
+        <a href="../index.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-gray-200 hover:text-white px-3 py-1.5 rounded-full transition" onclick="if(document.referrer && document.referrer.indexOf(location.host) !== -1){ history.back(); return false; }">
           <i class="fa-solid fa-calendar-days text-amber-400"></i> 年度總覽
         </a>
       </div>
@@ -247,7 +245,7 @@
   <!-- Footer -->
   <footer class="bg-[#122820] text-white/75 py-10 border-t border-white/10 text-xs text-center space-y-2">
     <p class="font-serif font-bold text-white text-sm">荒野保護協會台東分會 ╳ 都蘭共學堂</p>
-    <p>聯絡諮詢：0908-853-322（阿鐘） ｜ 官方網站：<a href="https://dulanway.org" class="text-emerald-300 underline">dulanway.org</a></p>
+    <p>聯絡諮詢：0908-853-322（阿鐘） ｜ 官方網站：<a href="../../courses/index.html" class="text-emerald-300 underline" onclick="if(document.referrer && document.referrer.indexOf(location.host) !== -1){ history.back(); return false; }"><i class="fa-solid fa-arrow-left"></i> 返回上一頁</a></p>
   </footer>
 
   <!-- Toast -->

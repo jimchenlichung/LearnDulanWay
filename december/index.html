@@ -53,8 +53,8 @@
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100">
         <div class="max-w-5xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
             <div class="flex items-center gap-3">
-                <a href="../index.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-dulan-forest bg-dulan-sand hover:bg-gray-200/70 px-3.5 py-2 rounded-full border border-dulan-forest/15 transition">
-                    <i class="fa-solid fa-arrow-left"></i> 返回共學堂首頁
+                <a href="../index.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-medium text-dulan-forest bg-dulan-sand hover:bg-gray-200/70 px-3.5 py-2 rounded-full border border-dulan-forest/15 transition" onclick="if(document.referrer && document.referrer.indexOf(location.host) !== -1){ history.back(); return false; }">
+                    <i class="fa-solid fa-arrow-left"></i> 返回上一頁
                 </a>
                 <a href="#pre-class" class="hidden sm:inline-flex items-center gap-1 text-xs font-bold text-dulan-clay hover:underline px-2 py-1">
                     📘 開學前必讀
@@ -125,7 +125,7 @@
                 </div>
                 <div class="bg-white/10 p-4 rounded-2xl border border-white/15 space-y-2">
                     <h3 class="font-bold text-emerald-300 text-base">🌐 二、最後的總整合：都蘭共學堂網站 dulanway.org</h3>
-                    <p class="text-white/90 leading-relaxed">官網（<a href="https://dulanway.org" class="text-amber-300 underline font-bold">dulanway.org</a>）收集儲存所有張貼資料與活動於 <strong>GitHub 雲端</strong>。每一個在共學堂舉辦的活動皆設計<strong>個別永久性網頁</strong>，詳細介紹活動老師與專長！</p>
+                    <p class="text-white/90 leading-relaxed">官網（<a href="../courses/index.html" class="text-amber-300 underline font-bold" onclick="if(document.referrer && document.referrer.indexOf(location.host) !== -1){ history.back(); return false; }">dulanway.org</a>）收集儲存所有張貼資料與活動於 <strong>GitHub 雲端</strong>。每一個在共學堂舉辦的活動皆設計<strong>個別永久性網頁</strong>，詳細介紹活動老師與專長！</p>
                 </div>
             </div>
             <div class="bg-black/25 p-4 sm:p-5 rounded-2xl border border-white/10 space-y-3">
@@ -889,7 +889,7 @@
                 <div class="pt-6 border-t border-gray-100 text-sm text-gray-600 space-y-2 text-center">
                     <p class="font-bold text-dulan-forest text-base">📍 主辦單位：都蘭共學堂（四季八里自然莊園）</p>
                     <p>地址：台東縣東河鄉都蘭村舊部 14-2 號 ｜ 市區輔導教室：台東市正氣北路 166 巷 90 號</p>
-                    <p>洽詢專線：<a href="tel:0908853322" class="text-dulan-clay font-semibold hover:underline">0908-853322</a>（都蘭阿鐘）｜ 官方網站：<a href="https://dulanway.org" target="_blank" class="text-dulan-forest font-semibold hover:underline">https://dulanway.org</a></p>
+                    <p>洽詢專線：<a href="tel:0908853322" class="text-dulan-clay font-semibold hover:underline">0908-853322</a>（都蘭阿鐘）｜ 官方網站：<a href="../courses/index.html" target="_blank" class="text-dulan-forest font-semibold hover:underline" onclick="if(document.referrer && document.referrer.indexOf(location.host) !== -1){ history.back(); return false; }">https://dulanway.org</a></p>
                 </div>
             </div>
         </div>

@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="zh-TW" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>共學課程總覽館 | 🌿 四季八里都蘭共學堂</title>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=AW-1015765517"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'AW-1015765517');
+  </script>
+  <meta name="description" content="四季八里都蘭共學堂完整課程總覽：AI 與慢活科技、工藝寫作藝術、生態山海實作、身心靈探索與成長。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;600;700;900&family=Noto+Serif+TC:wght@600;700;900&family=Outfit:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css?v=20261201_3layer">
+  <style>
+    /* 核心按鈕保證樣式 (Guaranteed Button Styles) */
+    .course-card {
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      height: 100% !important;
+    }
+    .course-card-content {
+      flex: 1 0 auto;
+      margin-bottom: 1.25rem;
+    }
+    .course-card-footer {
+      margin-top: auto;
+      width: 100%;
+    }
+    .btn-course {
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      gap: 0.5rem !important;
+      width: 100% !important;
+      padding: 0.75rem 1.25rem !important;
+      border-radius: 9999px !important;
+      font-size: 0.92rem !important;
+      font-weight: 700 !important;
+      text-decoration: none !important;
+      cursor: pointer !important;
+      box-sizing: border-box !important;
+      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25) !important;
+      border: 1.5px solid transparent !important;
+    }
+    .btn-course:hover {
+      transform: translateY(-2px) !important;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+    }
+    .btn-course-accent {
+      background: linear-gradient(135deg, #C86D51, #e07a5f) !important;
+      color: #ffffff !important;
+      border-color: #C86D51 !important;
+      box-shadow: 0 4px 16px rgba(200, 109, 81, 0.45) !important;
+    }
+    .btn-course-teal {
+      background: linear-gradient(135deg, #0D7377, #149196) !important;
+      color: #ffffff !important;
+      border-color: #0D7377 !important;
+      box-shadow: 0 4px 16px rgba(13, 115, 119, 0.45) !important;
+    }
+    .btn-course-blue {
+      background: linear-gradient(135deg, #0284C7, #0ea5e9) !important;
+      color: #ffffff !important;
+      border-color: #0284C7 !important;
+      box-shadow: 0 4px 16px rgba(2, 132, 199, 0.45) !important;
+    }
+    .btn-course-amber {
+      background: linear-gradient(135deg, #D97706, #f59e0b) !important;
+      color: #ffffff !important;
+      border-color: #D97706 !important;
+      box-shadow: 0 4px 16px rgba(217, 119, 6, 0.45) !important;
+    }
+    .btn-course-red {
+      background: linear-gradient(135deg, #B93A32, #dc2626) !important;
+      color: #ffffff !important;
+      border-color: #B93A32 !important;
+      box-shadow: 0 4px 16px rgba(185, 58, 50, 0.45) !important;
+    }
+    .btn-course-purple {
+      background: linear-gradient(135deg, #7C3AED, #9333ea) !important;
+      color: #ffffff !important;
+      border-color: #7C3AED !important;
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.45) !important;
+    }
+    .btn-course-secondary {
+      background: rgba(255, 255, 255, 0.12) !important;
+      color: var(--text-primary) !important;
+      border: 1px solid var(--border-color) !important;
+    }
+    .btn-course-secondary:hover {
+      background: rgba(255, 255, 255, 0.22) !important;
+      color: #ffffff !important;
+    }
+    html.light .btn-course-secondary {
+      background: rgba(0, 0, 0, 0.06) !important;
+      color: #1a1a1a !important;
+      border-color: rgba(0, 0, 0, 0.15) !important;
+    }
+    html.light .btn-course-secondary:hover {
+      background: rgba(0, 0, 0, 0.12) !important;
+      color: #000000 !important;
+    }
+
+    /* 最新即時特報（熱門推薦與近期活動）：確保電腦版與手機版每個活動之間都留出一到兩行的明顯空白 */
+    .event-promo-grid {
+      display: grid !important;
+      grid-template-columns: repeat(2, 1fr) !important;
+      column-gap: 2.25rem !important;
+      row-gap: 3.75rem !important;
+    }
+    @media (max-width: 860px) {
+      .event-promo-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0 !important;
+      }
+      .event-promo-grid > .promo-card {
+        margin-bottom: 3.5rem !important;
+      }
+      .event-promo-grid > .promo-card:last-child {
+        margin-bottom: 0 !important;
+      }
+    }
+</style>
+</head>
+<body data-base="../">
+
+  <div class="glow-bg glow-1"></div>
+  <div class="glow-bg glow-2"></div>
+
+  <!-- Global Navigation Bar -->
+  <header class="navbar-header" id="navbar">
+    <div class="navbar-container">
+      <a href="../index.html" class="nav-logo" id="navLogo">
+        <span class="logo-emoji">🌿</span>
+        <span class="logo-text">都蘭共學堂</span>
+      </a>
+      
+      <nav class="nav-menu" id="navMenu">
+        <a href="../index.html" class="nav-link">首頁</a>
+        <a href="../courses/index.html" class="nav-link active">共學課程</a>
+        <a href="../lifestyle/index.html" class="nav-link">山海生活誌</a>
+        <a href="../stores/index.html" class="nav-link">共生商店</a>
+        <a href="../about/index.html" class="nav-link">理念與週曆</a>
+        <a href="../meet/index.html" class="nav-link" style="color: #34d399; font-weight: 700;">🎥 視訊會議室</a>
+        <a href="../register/index.html" class="nav-btn" id="link-register">預約報名</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="theme-toggle" id="themeToggle" aria-label="切換深淺模式" title="切換深淺模式">
+          <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="打開選單">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Subpage Compact Header -->
+  <section class="subpage-hero">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="../index.html">🏠 首頁</a>
+        <span>/</span>
+        <span>共學課程館</span>
+      </div>
+      <div class="badge">📚 第二層總覽 ‧ 四大領域 20+ 門課程</div>
+      <h1 class="subpage-title">共學課程總覽館</h1>
+      <p class="subpage-subtitle">從硬科技到軟實力，從大地工藝到內在靈性，點選任一課程卡片即可進入該課程的專屬獨立網頁。</p>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main>
+
+<section class="courses-section" id="courses">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 1.5rem;">
+        <span class="badge">📚 課程與工坊地圖</span>
+        <h2 class="section-title">共學堂精選課程</h2>
+        <p class="section-subtitle">從硬科技到軟實力，從大地工藝到內在靈性，與導師同頻學習</p>
+      </div>
+
+      <div class="course-filter-bar" id="courseFilterBar" style="position: relative; z-index: 10; margin-bottom: 2.5rem;">
+        <button type="button" class="filter-chip active" data-filter="all" onclick="filterCourses('all', this)">✨ 全部課程與活動</button>
+        <button type="button" class="filter-chip" data-filter="tech" onclick="filterCourses('tech', this)">💻 AI 與慢活科技</button>
+        <button type="button" class="filter-chip" data-filter="craft" onclick="filterCourses('craft', this)">🔨 工藝、寫作與藝術</button>
+        <button type="button" class="filter-chip" data-filter="nature" onclick="filterCourses('nature', this)">🌱 生態與山海實作</button>
+        <button type="button" class="filter-chip" data-filter="soul" onclick="filterCourses('soul', this)">🧘 身心靈探索與成長</button>
+      </div>
+
+      <div class="courses-grid">
+        
+        <!-- Category 1: AI & Tech -->
+        <div class="course-category-group">
+          <div class="category-header-wrap">
+            <h3 class="category-title">💻 AI 與慢活科技</h3>
+            <span class="category-desc">運用最新 AI 工具打造個人生產力與第二人生翻轉</span>
+          </div>
+          <div class="category-grid">
+            
+            <!-- 十二月免費特別企劃：啟動大腦新迴路 -->
+            <div class="course-card glass-card course-featured-card" style="border: 2px solid rgba(16, 185, 129, 0.5);">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge" style="background: rgba(16, 185, 129, 0.18); color: #059669; border: 1px solid rgba(16, 185, 129, 0.4);">🧠 12月免費特別企劃</span>
+                  <h4>啟動大腦新迴路：小習慣 × AI × 快樂學英文 × 線上靜心</h4>
+                </div>
+                <p class="course-teacher">引導：都蘭阿中 × 怡秀＆阿華老師 × 旅居德美兒女海外顧問團</p>
+                <p class="course-desc">結合喬·迪斯彭扎博士心智重塑理論、史丹佛小習慣、AI 隨身家教、每晚 20:55 線上神聖幾何揚升靜心，以及獨家「AI 打卡 × 79 張奧修禪卡祝福」，全免費線上共學！</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="../december/index.html" class="btn btn-course btn-course-teal">
+                  開啟 12 月企劃專屬網頁 ➡️
+                </a>
+              </div>
+            </div>
+
+            <!-- 十月特選活動：如何創造財富 -->
+            <div class="course-card glass-card course-featured-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge badge-hot">🔥 十月主推實踐</span>
+                  <h4>人生 70 才開始：如何創造財富</h4>
+                </div>
+                <p class="course-teacher">講師：阿中 (陳豊鍾) ‧ 30天生命躍遷實踐手冊</p>
+                <p class="course-desc">重新定義「財務自由」，掌握健康、時間、環境、天賦、技能與財務 6 大資產。每日早晨 07:00 YouTube 首播影音 ╳ 3分鐘極簡練習 ╳ LINE 雙偏好社群伴跑！</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="../wealth_index/index.html" class="btn btn-course btn-course-accent">
+                  進入活動與實踐專頁 ➡️
+                </a>
+              </div>
+            </div>
+
+            <!-- 十月實體營隊：民宿經營管理實戰營 -->
+            <div class="course-card glass-card course-featured-card" style="border: 2px solid rgba(45, 122, 95, 0.45);">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge" style="background: rgba(45, 122, 95, 0.2); color: #2D7A5F; border: 1px solid rgba(45, 122, 95, 0.4);">🏡 10/9-10/11 實戰營</span>
+                  <h4>一人開創的理想生活：從零到民宿經營管理實戰營</h4>
+                </div>
+                <p class="course-teacher">導師：都蘭阿中（陳豊鍾）‧ 三天兩夜沈浸式實作</p>
+                <p class="course-desc">解密東台灣三大名宿案例，掌握水電機具、一人營運心法、AI 助理自動化與房務實務。享有零風險微型創業支持機制，由共學堂提供營運虧損補助！</p>
+              </div>
+              <div class="course-card-footer" style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <a href="../homestay/index.html" class="btn btn-course btn-course-teal" style="flex: 1; text-align: center;">
+                  進入專頁 ➡️
+                </a>
+                <a href="https://docs.google.com/forms/d/e/1FAIpQLSfPKSKU0ThH9_ZTl3ikBDJbkMo9la1p9gdq-ZDJEkGfIbJcig/viewform" target="_blank" class="btn btn-course btn-homestay-gform-link" style="background: #10B981; color: #ffffff; flex: 1; text-align: center;">
+                  📋 Google 表單預約
+                </a>
+              </div>
+            </div>
+
+            <!-- 英語會話微練習 App：70歲學英文 -->
+            <div class="course-card glass-card course-featured-card" style="border: 2px solid rgba(2, 132, 199, 0.45); background: linear-gradient(135deg, rgba(2, 132, 199, 0.08) 0%, rgba(255, 255, 255, 0.9) 100%);">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge" style="background: rgba(2, 132, 199, 0.15); color: #0284c7; border: 1px solid rgba(2, 132, 199, 0.35);">💬 70歲自學 ‧ 免費工具</span>
+                  <h4>英語會話微練習 App (AI 時代必備)</h4>
+                </div>
+                <p class="course-teacher">設計／開發：阿鐘 ‧ 為自己與每個想學英文的人打造</p>
+                <p class="course-desc">「70歲去美國看孫子，深刻感受AI時代英文精準溝通的重要性！」阿鐘親自設計的每日微練習 App：情境對話模擬、雙向互轉、真音發音朗讀與生字備份還原，免安裝隨點即練！</p>
+              </div>
+              <div class="course-card-footer" style="display: flex; gap: 8px;">
+                <a href="https://dulanway.org/English/index.html" class="btn btn-course" style="flex: 1.2; text-align: center; background: linear-gradient(135deg, #0284c7, #0ea5e9); color: #fff; font-weight: bold;">
+                  開啟英語 App 💬
+                </a>
+                <a href="https://dulanway.org/English/index.html" class="btn btn-course" style="flex: 1; text-align: center; border: 1px solid #0284c7; color: #0284c7;" title="另開新視窗">
+                  全螢幕體驗 ↗
+                </a>
+              </div>
+            </div>
+
+            <!-- 第二項：阿中翻轉人生 -->
+            <div class="course-card glass-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge badge-teal">🌱 身心重塑</span>
+                  <h4>用 AI 翻轉人生</h4>
+                </div>
+                <p class="course-teacher">講師：阿中 (陳豊鍾)</p>
+                <p class="course-desc">將大腦與 AI 深度連結。不談晦澀程式代碼，手把手引導學員運用 AI 工具提煉健康紅利、創作紅利與時間紅利，實現第二人生認知升級。</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="../azhong/index.html" class="btn btn-course btn-course-teal">
+                  開啟專屬網頁 ➡️
+                </a>
+              </div>
+            </div>
+
+            <!-- 第三項：哈爸 AI 慢活共創營 (成果紀錄) -->
+            <div class="course-card glass-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge badge-teal">✨ 成果紀錄</span>
+                  <h4>哈爸 AI 慢活共創營</h4>
+                </div>
+                <p class="course-teacher">講師：哈爸 (許武龍) ╳ 在地助教群 ‧ 成果回顧紀錄</p>
+                <p class="course-desc">由國家級 AI (TAIDE) 第一代 PM 哈爸親自授課，配合在地助教手把手陪伴。寫書創作、小農進銷存與民宿社群行銷之實戰落地成果與共創回顧。</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="../Hapa/index.html" class="btn btn-course btn-course-teal">
+                  查看共創成果紀錄 ➡️
+                </a>
+              </div>
+            </div>
+
+            <!-- 第四項：九月共學成果紀錄 -->
+            <div class="course-card glass-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge badge-teal">✨ 成果紀錄</span>
+                  <h4>用 AI 翻轉人生九月活動</h4>
+                </div>
+                <p class="course-teacher">阿中教練 ‧ 30 天線上打卡營 (已圓滿完結)</p>
+                <p class="course-desc">史丹佛 Fogg 博士小習慣科學 × AI 翻轉人生 × AI 寫作。線上社群 30 天打卡共學已圓滿結業，全套學習講義、影音與心得回顧皆已完整留存。</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="../ai-september/index.html" class="btn btn-course btn-course-teal">
+                  查看成果紀錄與講義 ➡️
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Category 2: Art & Culture -->
+        <div class="course-category-group">
+          <div class="category-header-wrap">
+            <h3 class="category-title">🔨 工藝、寫作與藝術</h3>
+            <span class="category-desc">用雙手觸摸泥土與墨香，凝鍊個人生命故事</span>
+          </div>
+          <div class="category-grid">
+            
+            <!-- 歌曲創作・山海音樂館 -->
+            <div class="course-card glass-card course-featured-card" style="border: 2px solid rgba(244, 63, 94, 0.5);">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge" style="background: rgba(244, 63, 94, 0.18); color: #fb7185; border: 1px solid rgba(244, 63, 94, 0.4);">🎵 全新上線 ‧ 共創音樂館</span>
+                  <h4>歌曲創作・把心裡的話唱成歌</h4>
+                </div>
+                <p class="course-teacher">創作者：Tina 雅婷（藍雅婷） ╳ 都蘭阿鐘 ╳ 夠夠阿華</p>
+                <p class="course-desc">收錄每一位共學夥伴用真摯情感與 AI 協作譜寫的原創歌曲！首波主打 Tina 雅婷 6 首動人創作（《心頭肉》、《妳的心事我知影》、《後來才看見自己》、〈人間留白〉等），歡迎隨時點聽欣賞！</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="../songs/index.html" class="btn btn-course btn-course-red">
+                  進入歌曲創作音樂館 🎵 ➡️
+                </a>
+              </div>
+            </div>
+
+            <!-- 江冠明人生寫作課 -->
+            <div class="course-card glass-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge badge-amber">✍️ 人文感性</span>
+                  <h4>人生寫作課</h4>
+                </div>
+                <p class="course-teacher">講師：江冠明</p>
+                <p class="course-desc">結合語音錄音與 AI 整理，帶領學員挖掘並撰寫自己的生命故事，將大半輩子累積的人生歷練凝結成精采書籍與永恆篇章。</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="../jianggm/index.html" class="btn btn-course btn-course-amber">
+                  開啟專屬網頁 ➡️
+                </a>
+              </div>
+            </div>
+
+            <!-- 古典吉他與民謠 -->
+            <div class="course-card glass-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge badge-purple">音樂藝術</span>
+                  <h4>古典吉他與民謠</h4>
+                </div>
+                <p class="course-teacher">講師：陽光道</p>
+                <p class="course-desc">學習古典吉他基礎彈撥與樂理。採用阿美族直覺教學法，在都蘭的微風中撥動琴弦，唱出內在最純粹的生命感動。</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="../yangguangdao/index.html" class="btn btn-course btn-course-purple">
+                  開啟專屬網頁 ➡️
+                </a>
+              </div>
+            </div>
+
+            <!-- 用月琴吟恆春古調 -->
+            <div class="course-card glass-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge badge-purple">✨ 10月紀錄已更新</span>
+                  <h4>用月琴吟恆春古調</h4>
+                </div>
+                <p class="course-teacher">講師：美蘭 (每月第一週週二上午 07:30)</p>
+                <p class="course-desc">在莊園晨光中，抱起傳統月琴，吟唱悠揚的恆春民謠與古調。2026年10月晨會現場傳唱與聲音採集直播紀錄已上線！</p>
+              </div>
+              <div class="course-card-footer" style="display: flex; gap: 8px;">
+                <button type="button" onclick="openCourseVideoModal('https://www.youtube.com/embed/2pfci7-o6i0?autoplay=1', '美蘭老師 10月直播紀錄｜用月琴吟恆春古調')" class="btn btn-course btn-course-purple" style="flex: 1.2; text-align: center;">
+                  10月直播紀錄 🪕
+                </button>
+                <a href="../meilan/index.html" class="btn btn-course" style="flex: 1; text-align: center; border: 1px solid var(--border-color); color: var(--text-secondary);" title="美蘭老師專屬網頁">
+                  專屬網頁 ➡️
+                </a>
+              </div>
+            </div>
+
+            <!-- 陶藝創作 -->
+            <div class="course-card glass-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge badge-purple">大地體驗</span>
+                  <h4>陶藝創作</h4>
+                </div>
+                <p class="course-teacher">講師：洋洋</p>
+                <p class="course-desc">雙手觸摸黏土的芬芳，在捏塑與拉坯中體驗土的延展，並透過高溫燒製將個人的心境定格為實體陶藝。</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="../yangyang/index.html" class="btn btn-course btn-course-purple">
+                  開啟專屬網頁 ➡️
+                </a>
+              </div>
+            </div>
+
+            <!-- 手作木工教室 -->
+            <div class="course-card glass-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge badge-amber">小班召開</span>
+                  <h4>手作木工教室</h4>
+                </div>
+                <p class="course-teacher">講師：阿中</p>
+                <p class="course-desc">手持工具進行木工修繕、鋸木實作、舊料與漂流木再生，修復器物也修復內心，重拾手作生活的溫度。</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="../woodworking/index.html" class="btn btn-course btn-course-amber">
+                  開啟專屬網頁 ➡️
+                </a>
+              </div>
+            </div>
+
+            <!-- 自由心靈書法 -->
+            <div class="course-card glass-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge badge-red">心靈書寫</span>
+                  <h4>自由心靈書法</h4>
+                </div>
+                <p class="course-teacher">引導：阿中</p>
+                <p class="course-desc">丟掉永字八法，找回自己；捨棄比較美醜，重建獨特的個人風格。在山海間以墨修心，自由揮灑。</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="../calligraphy/index.html" class="btn btn-course btn-course-red">
+                  開啟專屬網頁 ➡️
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Category 3: Ecology & Sea -->
+        <div class="course-category-group">
+          <div class="category-header-wrap">
+            <h3 class="category-title">🌱 生態與山海實作</h3>
+            <span class="category-desc">走出戶外，走入都蘭山與太平洋的大自然教室</span>
+          </div>
+          <div class="category-grid">
+            
+            <!-- 綠光食物森林學校 -->
+            <div class="course-card glass-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge badge-teal">永續農法</span>
+                  <h4>綠光食物森林學校</h4>
+                </div>
+                <p class="course-teacher">講師：施炳霖</p>
+                <p class="course-desc">基於樸門永續農法（Permaculture），在自然林下建構豐富的可食用生態圈，學習如何與自然合作獲取豐盛食物。</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="../shibinglin/index.html" class="btn btn-course btn-course-teal">
+                  開啟專屬網頁 ➡️
+                </a>
+              </div>
+            </div>
+
+            <!-- 劉佬懶人農場：天下第一美味芭樂 -->
+            <div class="course-card glass-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge" style="background: rgba(63, 104, 68, 0.2); color: #2D6A4F; border: 1px solid rgba(63, 104, 68, 0.4);">🍈 自然農法 ‧ 極致風味</span>
+                  <h4>劉佬懶人農場 ‧ 天下第一美味芭樂</h4>
+                </div>
+                <p class="course-teacher">導師：劉燦勳（前高醫解剖學講師 ‧ 台大動物碩士）</p>
+                <p class="course-desc">綠光食物森林學校模組二主理導師！30年醫學解剖與微生態思維融入農法。「只有猴子吃剩的才輪到我」，要求送禮美觀永遠等不到你，付了訂金也不一定等得到的大地純淨極致甘醇！</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="../liulao-guava/index.html" class="btn btn-course btn-course-teal">
+                  開啟專屬網頁 ➡️
+                </a>
+              </div>
+            </div>
+
+            <!-- 都蘭山定點觀察 -->
+            <div class="course-card glass-card" style="border: 2px solid rgba(16, 185, 129, 0.5);">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge badge-teal">🌸 12/06 迎風稜線 × 金石榴盛開</span>
+                  <h4>都蘭山定點觀察</h4>
+                </div>
+                <p class="course-teacher">主辦：荒野台東分會 ‧ 施炳霖老師（12/06 週日 08:20 郡界福安堂集合）</p>
+                <p class="course-desc">免費用、免報名！<strong>12/06（週日）年度壓軸場將走上迎風稜線（不前往三角點）</strong>，專程探訪現在正值盛開季節的台灣特有種「都蘭山金石榴」！請穿防滑雨鞋並備妥飲水乾糧。</p>
+              </div>
+              <div class="course-card-footer" style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <a href="../dulanshan/20261206/index.html" class="btn btn-course btn-course-teal" style="flex: 1.4; text-align: center;">
+                  🌸 12/6 活動簡章 ➡️
+                </a>
+                <a href="../dulanshan/20261004/index.html" class="btn btn-course" style="flex: 1; text-align: center; border: 1px solid var(--border-color); color: var(--text-secondary);" title="10/4 觀察紀錄">
+                  10/4 紀錄 🌿
+                </a>
+              </div>
+            </div>
+
+            <!-- 衝浪與海洋漂浮 -->
+            <div class="course-card glass-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge badge-blue">每日海灘</span>
+                  <h4>衝浪與海洋漂浮</h4>
+                </div>
+                <p class="course-teacher">引導：阿中 (每日下午 16:00 鉛橋海灘)</p>
+                <p class="course-desc">藍色也是很療癒！與太平洋親密接觸，隨浪漂浮放空自我。落實沙灘每天一個寶特瓶回收，以微行動守護海洋。</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="../surfing/index.html" class="btn btn-course btn-course-blue">
+                  開啟專屬網頁 ➡️
+                </a>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Category 4: Body & Mind -->
+        <div class="course-category-group">
+          <div class="category-header-wrap">
+            <h3 class="category-title">🧘 身心靈探索與成長</h3>
+            <span class="category-desc">傾聽內在聲音，修復疲憊心靈，找回自我平衡</span>
+          </div>
+          <div class="category-grid">
+            
+            <!-- 全方位健康管理諮詢：姜老師 ╳ 嫊媖 -->
+            <div class="course-card glass-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge" style="background: rgba(13, 115, 119, 0.2); color: #0D7377; border: 1px solid rgba(13, 115, 119, 0.4);">🌿 食養與預防醫學</span>
+                  <h4>全方位健康管理諮詢</h4>
+                </div>
+                <p class="course-teacher">導師：姜老師 ╳ 嫊媖健康管理師</p>
+                <p class="course-desc">「人如其食，奪回身體自主權」。自傳《成為自己》第 12 章深度推薦！拆解超加工食品標籤、餵養 120 兆腸道菌群、節省體內消化酵素，守護全家人的健康第一本金。</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="../health-consulting/index.html" class="btn btn-course btn-course-teal">
+                  開啟專屬網頁 ➡️
+                </a>
+              </div>
+            </div>
+
+            <!-- 運動科學與力量再生：郭紘嘉教練 -->
+            <div class="course-card glass-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge" style="background: rgba(217, 119, 6, 0.2); color: #D97706; border: 1px solid rgba(217, 119, 6, 0.4);">🏋️ 運動科學 ‧ 逆齡奇蹟</span>
+                  <h4>運動科學與健康管理諮詢</h4>
+                </div>
+                <p class="course-teacher">導師：郭紘嘉 副教授（文化大學體育系）</p>
+                <p class="course-desc">生理年齡從 69 歲逆轉至 38 歲！自傳《成為自己》第 11 章真摯推薦（官方 YouTube 影音已收錄）。結合握力檢測、骨鬆肌力防護與 VO2 max 心肺調控，量身訂製居家安全運動處方。</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="../coach-guo/index.html" class="btn btn-course btn-course-amber">
+                  開啟專屬網頁 ➡️
+                </a>
+              </div>
+            </div>
+
+            <!-- 氣韻漫舞 -->
+            <div class="course-card glass-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge badge-purple">動態禪修</span>
+                  <h4>氣韻漫舞 ‧ 舞中禪</h4>
+                </div>
+                <p class="course-teacher">導師：林爰言</p>
+                <p class="course-desc">將深厚美學素養融入肢體開發，透過氣韻漫舞與動態禪修相融，引導您修復身心並體驗身心合一的流動藝術。（9/19 舞米山莊演出影音已完整收錄）</p>
+              </div>
+              <div class="course-card-footer" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <a href="../yanyan/index.html" class="btn btn-course btn-course-purple">
+                  開啟專屬網頁 ➡️
+                </a>
+                <div style="display: flex; gap: 0.4rem; justify-content: center; font-size: 0.8rem; flex-wrap: wrap;">
+                  <a href="https://youtu.be/qz-Q1btURwg" target="_blank" style="color: #0D7377; text-decoration: underline;">🎬 氣韻漫舞</a>
+                  <span style="color: var(--text-muted);">|</span>
+                  <a href="https://youtu.be/FQ_S00Ag-FQ" target="_blank" style="color: #7C3AED; text-decoration: underline;">🎬 愉悅漫舞</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 身心靈探索 -->
+            <div class="course-card glass-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge badge-purple">常態內觀</span>
+                  <h4>身心靈探索</h4>
+                </div>
+                <p class="course-teacher">講師：gunja (每週二 10:30)</p>
+                <p class="course-desc">透過呼吸調息、內觀冥想與自我覺察練習，釋放身體經年的緊繃，重整心靈節律以接受生命豐盛的能量。</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="#register" class="btn btn-course btn-course-purple">
+                  📍 莊園現場常態參與 ➡️
+                </a>
+              </div>
+            </div>
+
+            <!-- 靈魂治療 -->
+            <div class="course-card glass-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge badge-purple">能量引導</span>
+                  <h4>靈魂治療</h4>
+                </div>
+                <p class="course-teacher">講師：Rebaca</p>
+                <p class="course-desc">聚焦於內在創傷修復、能量平衡引導，協助學員與潛意識深層對話，化解靈魂深處的糾結與沉重負擔。</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="#register" class="btn btn-course btn-course-purple">
+                  🔮 預約個別諮詢 ➡️
+                </a>
+              </div>
+            </div>
+
+            <!-- 療癒角落 (木沐沐) -->
+            <div class="course-card glass-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge badge-purple">心靈音樂 ‧ 琴笛沙龍</span>
+                  <h4>療癒角落 (木沐沐)</h4>
+                </div>
+                <p class="course-teacher">講師：蕙君 (木沐沐)</p>
+                <p class="course-desc">「自然醒慢活祭」認證空間。白色鋼琴流淌的 438Hz 呢喃琴聲、北美低音笛與原住民直笛，交織自由書寫與午茶沙龍，安撫身心。（9/19 琴音沙龍現場影音已收錄）</p>
+              </div>
+              <div class="course-card-footer" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <a href="../huijun/index.html" class="btn btn-course btn-course-purple">
+                  開啟專屬網頁 ➡️
+                </a>
+                <div style="display: flex; gap: 0.4rem; justify-content: center; font-size: 0.8rem; flex-wrap: wrap;">
+                  <a href="https://youtu.be/WwB8Gez00gU" target="_blank" style="color: #7C3AED; text-decoration: underline;">🎬 北美低音笛</a>
+                  <span style="color: var(--text-muted);">|</span>
+                  <a href="https://youtu.be/Ndj4IlweLwc" target="_blank" style="color: #0D7377; text-decoration: underline;">🎬 原住民直笛</a>
+                </div>
+              </div>
+            </div>
+
+            <!-- 職涯發展規劃 -->
+            <div class="course-card glass-card">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge badge-blue">第二人生</span>
+                  <h4>職涯發展規劃</h4>
+                </div>
+                <p class="course-teacher">講師：林玉鳳</p>
+                <p class="course-desc">針對人生下半場的轉折或職場生涯轉換，引導您釐清內在真實渴望，重新繪製具備熱情與方向的職涯藍圖。</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="../yufeng/index.html" class="btn btn-course btn-course-blue">
+                  開啟專屬網頁 ➡️
+                </a>
+              </div>
+            </div>
+
+            <!-- 奧修禪卡 1-99 心靈靈數 -->
+            <div class="course-card glass-card" style="border: 1.5px solid rgba(168, 85, 247, 0.45);">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge" style="background: rgba(147, 51, 234, 0.2); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.4);">🔮 心靈靈數 ‧ 正向賦能</span>
+                  <h4>奧修禪卡 1-99 心靈靈數</h4>
+                </div>
+                <p class="course-teacher">互動工具 ‧ 79 張經典禪卡 ╳ 每日覺察</p>
+                <p class="course-desc">融合 1-99 心靈靈數運算與 79 張實體奧修禪卡，即開即測！提供直覺翻牌、當下鏡像觀照、智慧解讀與落地微行動，找回身心定靜。</p>
+              </div>
+              <div class="course-card-footer">
+                <a href="../osho/index.html" class="btn btn-course btn-course-purple" style="background: linear-gradient(135deg, #7e22ce, #9333ea); color: #fff;">
+                  啟動線上抽牌測算 🔮
+                </a>
+              </div>
+            </div>
+
+            <!-- 無極園 Serene Guide -->
+            <div class="course-card glass-card" style="border: 1.5px solid rgba(16, 185, 129, 0.5);">
+              <div class="course-card-content">
+                <div class="course-header">
+                  <span class="course-badge badge-teal">🌿 身心靈能量整合 ‧ 免費30分鐘體驗</span>
+                  <h4>無極園 Serene Guide</h4>
+                </div>
+                <p class="course-teacher">療癒師：嚴招弟 Judi Yen ╳ 陳祈君 June Kares</p>
+                <p class="course-desc">「一個引領你看見內在，找回身心靈無疼痛的自在空間」。整合希塔療癒、普拉納療法、情緒密碼、身體密碼、巔峰轉化與靈氣療法，釋放情緒、調整經絡並建立健康的信念。</p>
+              </div>
+              <div class="course-card-footer" style="display: flex; flex-direction: column; gap: 0.5rem;">
+                <a href="../sereneguide/index.html" class="btn btn-course btn-course-teal">
+                  開啟專屬介紹網頁 ➡️
+                </a>
+                <div style="display: flex; gap: 0.5rem; justify-content: center; font-size: 0.8rem; flex-wrap: wrap;">
+                  <a href="https://www.sereneguide.com/" target="_blank" style="color: #34d399; text-decoration: underline; font-weight: 600;">🌐 官方網站 sereneguide.com ↗</a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+<section class="event-promo-section" id="highlights">
+    <div class="container">
+      <div class="section-header">
+        <span class="badge badge-amber">🔥 最新即時特報</span>
+        <h2 class="section-title">熱門推薦與近期活動</h2>
+        <p class="section-subtitle">抓住當季的山海節奏，線上打卡 ╳ 實體慢活營，即刻展開行動</p>
+      </div>
+
+      <div class="event-promo-grid">
+
+        <!-- Promo 00: December Free Special Course (12月免費課程特別企劃) -->
+        <div class="promo-card glass-card promo-card-ai" style="border: 2px solid rgba(52, 211, 153, 0.65); background: linear-gradient(135deg, rgba(16, 185, 129, 0.2) 0%, rgba(30, 63, 51, 0.48) 100%);">
+          <div class="promo-card-glow" style="background: radial-gradient(circle at 50% 0%, rgba(52, 211, 153, 0.35) 0%, transparent 70%);"></div>
+          <div class="promo-card-inner">
+            <div class="promo-badge" style="background: #d1fae5; border: 1px solid #10b981; color: #065f46; font-weight: 700;">
+              <span>🧠</span> 12月免費課程特別企劃 ‧ 線上整合共學
+            </div>
+            <h3 class="promo-title">
+              啟動大腦新迴路：小習慣 × AI × 快樂學英文 × 線上靜心
+            </h3>
+            <p class="promo-desc">
+              70 歲阿鐘赴美探望六個外孫的真實初心！結合喬·迪斯彭扎博士心智重塑理論（三天窗口期＝三天學會開口說英文）、福格博士《設計你的小習慣》（千分之一秒多巴胺獎勵＝七天養成好習慣）、免費 Google Gemini 隨身英語教練 Skill、怡秀＆阿華雙師領航與旅居德美兒女外孫女互動，每晚 20:55 線上靜心自由參加！
+            </p>
+            <div style="margin: 0.75rem 0; padding: 0.85rem 1rem; border-radius: 14px; background: rgba(16, 185, 129, 0.14); border: 1.5px solid rgba(52, 211, 153, 0.45); font-size: 0.88rem; line-height: 1.65;">
+              <div style="font-weight: 800; color: #fde68a; margin-bottom: 0.35rem;">📣 【12月1日正式啟動英語課程學習・重要公告】</div>
+              <div>1️⃣ <strong>打卡歸零重新累計：</strong>12/1 起所有夥伴打卡次數統一歸零重新計算，站在全新起跑點累積 30 天小習慣！</div>
+              <div>2️⃣ <strong>暫停非英文學習的文章：</strong>12 月共學期間暫停非英文學習類的一般文章，全心專注英語學習！</div>
+              <div style="margin-top: 0.35rem; padding-top: 0.35rem; border-top: 1px dashed rgba(255,255,255,0.2);">
+                📲 <strong>LINE 共學堂三大入口：</strong><br>
+                • <strong>1. LINE 官網（都蘭共學堂小習慣）：</strong><a href="https://line.me/R/ti/p/@050qooge" target="_blank" style="color: #6ee7b7; text-decoration: underline;">點此加入 (@050qooge)</a> ── 不喜歡個人資訊公開者可採用：打卡、詢問、禪卡服務。<br>
+                • <strong>2. LINE 群組（打卡共學堂小習慣）：</strong><a href="https://line.me/R/ti/g/vGGfKYgvSw" target="_blank" style="color: #fde68a; text-decoration: underline;">點此加入群組</a> ── 公開資訊、互相交流支持，打卡、詢問、禪卡服務與 LINE 官網相同。<br>
+                • <strong>3. LINE 社群（都蘭共學堂）：</strong><a href="https://line.me/ti/g2/-wQG7m__gxJrrtV59eJYXDmzrJqyyBDYjem91A" target="_blank" style="color: #7dd3fc; text-decoration: underline;">點此加入社群（密碼：Dulan）</a> ── 任何張貼都 OK（違背善良風俗或個資，LINE 公司會自動移除）。<br>
+                🌐 <strong>最後的總整合（<a href="https://dulanway.org" style="color: #6ee7b7; text-decoration: underline;">dulanway.org</a>）：</strong>收集儲存所有張貼資料與活動於 GitHub 雲端，並為每一個共學堂活動設計個別永久性網頁，介紹活動老師與專長！
+              </div>
+            </div>
+            <div class="promo-meta-list">
+              <div class="promo-meta-item">
+                <span class="meta-label">🧘 線上靜心與開會時間：</span>
+                <span class="meta-value">每晚 20:55–21:00 上線 ｜ 21:00–21:20 正式靜心（<a href="https://line.me/R/ti/g/vGGfKYgvSw" target="_blank" style="color: #6ee7b7; text-decoration: underline;">點此加入 LINE 會議群組</a>，自由參加）</span>
+              </div>
+              <div class="promo-meta-item">
+                <span class="meta-label">🤝 陪伴陣容：</span>
+                <span class="meta-value">都蘭阿鐘（引導）× 怡秀老師＆阿華老師（英語雙師）× 旅居德美兒女與外孫女家庭顧問團</span>
+              </div>
+              <div class="promo-meta-item">
+                <span class="meta-label">🎯 即時獎賞：</span>
+                <span class="meta-value">一鍵打卡千分之一秒內抽 79 張奧修禪卡 ＋ LINE 輸入 Day1～Day30 秒查每日 YouTube 影片</span>
+              </div>
+            </div>
+            <div class="promo-actions">
+              <a href="../december/index.html" class="btn btn-primary" style="background: linear-gradient(135deg, #059669, #10b981); border-color: #059669;">
+                📘 查看開學前必讀、Gemini指令與30天影片 ➡️
+              </a>
+              <a href="../meet/index.html" class="btn btn-secondary" style="border-color: #38bdf8; color: #bae6fd; font-weight: 700;">
+                🎥 進入官網即時視訊會議室 ➡️
+              </a>
+              <a href="https://line.me/R/ti/g/vGGfKYgvSw" target="_blank" class="btn btn-secondary" style="border-color: #f59e0b; color: #fde68a;">
+                ✅ 加入 LINE 打卡與會議群組
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Promo: December 6 Dulan Mountain Observation (12/06 都蘭山定點觀察：登上迎風稜線 × 都蘭山金石榴盛開) -->
+        <div class="promo-card glass-card promo-card-ai" style="border: 2px solid rgba(13, 148, 136, 0.65); background: linear-gradient(135deg, rgba(13, 148, 136, 0.22) 0%, rgba(18, 40, 32, 0.48) 100%);">
+          <div class="promo-card-glow" style="background: radial-gradient(circle at 50% 0%, rgba(45, 212, 191, 0.35) 0%, transparent 70%);"></div>
+          <div class="promo-card-inner">
+            <div class="promo-badge" style="background: #ccfbf1; border: 1px solid #14b8a6; color: #115e59; font-weight: 700;">
+              <span>🌸</span> 12月6日(日) 年度壓軸場 ‧ 免費用 ‧ 免事先報名
+            </div>
+            <h3 class="promo-title">
+              都蘭山十二月定點自然觀察｜登上迎風稜線 ╳ 探訪盛開「都蘭山金石榴」
+            </h3>
+            <p class="promo-desc">
+              11 月因山區天氣不佳取消了三角點全程定觀；12/06 年度壓軸場我們恢復常態慢步觀察（<strong>本次只走到迎風稜線，不前往三角點</strong>）！由荒野台東分會「施炳霖老師」領路登上迎風稜線，專程探訪<strong>現在正值盛開季節的台灣特有珍稀植物「都蘭山金石榴」</strong>，親眼見證雲霧稜線上的粉紅寶石！
+            </p>
+            <div class="promo-meta-list">
+              <div class="promo-meta-item">
+                <span class="meta-label">⏰ 集合時間與地點：</span>
+                <span class="meta-value">2026/12/06 (週日) 08:20 郡界福安堂廣場集合（08:30 準時併車上山）</span>
+              </div>
+              <div class="promo-meta-item">
+                <span class="meta-label">🌺 核心觀察路線：</span>
+                <span class="meta-value">慢步登上迎風稜線（不進三角點） ‧ 探訪盛開「都蘭山金石榴」 ‧ 雲霧林空中活水庫</span>
+              </div>
+              <div class="promo-meta-item">
+                <span class="meta-label">🥾 行前必備裝備：</span>
+                <span class="meta-value"><strong>防滑雨鞋（必備！防滑防螞蝗）</strong>、輕便午餐乾糧與 1000ml 飲水、防風外套、雨具</span>
+              </div>
+            </div>
+            <div class="promo-actions">
+              <a href="../dulanshan/20261206/index.html" class="btn btn-primary" style="background: linear-gradient(135deg, #0f766e, #0d9488); border-color: #0d9488;">
+                🌸 查看 12/06 活動簡章與裝備檢核表 ➡️
+              </a>
+              <a href="../dulanshan/20261004/index.html" class="btn btn-secondary" style="border-color: #14b8a6; color: #5eead4; font-weight: 700;">
+                📖 閱讀 10.04 稜線金石榴觀察紀錄 ➡️
+              </a>
+              <a href="../dulanshan/index.html" class="btn btn-secondary" style="border-color: #34d399; color: #a7f3d0;">
+                📅 都蘭山年度日程總覽
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Promo: Songwriting Showcase (歌曲創作・山海音樂館) -->
+        <div class="promo-card glass-card promo-card-ai" style="border: 2px solid rgba(244, 63, 94, 0.65); background: linear-gradient(135deg, rgba(225, 29, 72, 0.22) 0%, rgba(136, 19, 55, 0.45) 100%);">
+          <div class="promo-card-glow" style="background: radial-gradient(circle at 50% 0%, rgba(251, 113, 133, 0.38) 0%, transparent 70%);"></div>
+          <div class="promo-card-inner">
+            <div class="promo-badge" style="background: #ffe4e6; border: 1px solid #fb7185; color: #9f1239; font-weight: 700;">
+              <span>🎵</span> 官網全新音樂展廳 ‧ 收錄每一位夥伴的原創歌聲
+            </div>
+            <h3 class="promo-title">
+              《歌曲創作・山海音樂館》把心裡的話，唱成一首歌！
+            </h3>
+            <p class="promo-desc">
+              在都蘭共學堂，每一個人都是自己生命的詞曲作家！全新上線的「歌曲創作」專頁，專門收錄共學夥伴用真摯情感與 AI 協作譜寫的原創歌曲。第一位登場創作者 <strong>Tina 雅婷（藍雅婷）</strong> 帶來 6 首感人至深的台語與華語原創單曲——寫給媽媽的《心頭肉》、寫給婆婆的《妳的心事我知影》、擁抱自己的《後來才看見自己》與五十有感〈人間留白〉，並同步建置第二位「都蘭阿鐘」、第三位「夠夠阿華」創作展區！
+            </p>
+            <div class="promo-meta-list">
+              <div class="promo-meta-item">
+                <span class="meta-label">🎤 第一位創作者：</span>
+                <span class="meta-value">Tina 雅婷（藍雅婷）── 6 首原創單曲 MV 與〈人間留白〉完整歌詞線上聆賞</span>
+              </div>
+              <div class="promo-meta-item">
+                <span class="meta-label">🌊 共創陣容：</span>
+                <span class="meta-value">1. Tina 雅婷 ｜ 2. 都蘭阿鐘（陳豊鍾） ｜ 3. 夠夠阿華（持續收錄每位夥伴作品）</span>
+              </div>
+            </div>
+            <div class="promo-actions">
+              <a href="../songs/index.html" class="btn btn-primary" style="background: linear-gradient(135deg, #e11d48, #f43f5e); border-color: #e11d48;">
+                🎵 進入《歌曲創作》山海音樂館聆聽 ➡️
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Promo: Official Daily Life & Slow Living Blog (生活小事・都蘭慢活日誌部落格) -->
+        <div class="promo-card glass-card promo-card-ai" style="border: 2px solid rgba(245, 158, 11, 0.65); background: linear-gradient(135deg, rgba(217, 119, 6, 0.22) 0%, rgba(120, 53, 15, 0.42) 100%);">
+          <div class="promo-card-glow" style="background: radial-gradient(circle at 50% 0%, rgba(245, 158, 11, 0.38) 0%, transparent 70%);"></div>
+          <div class="promo-card-inner">
+            <div class="promo-badge badge-amber" style="background: #fef3c7; border: 1px solid #f59e0b; color: #92400e; font-weight: 700;">
+              <span>🌿</span> 官網自建零廣告專欄 ‧ 每日晨間自動更新
+            </div>
+            <h3 class="promo-title">
+              《生活小事・慢活日誌》官網專屬部落格正式上線！
+            </h3>
+            <p class="promo-desc">
+              向林語堂《生活的藝術》致敬！在都蘭的晨露、飛鳥、石縫綠葉與太平洋海風之間，記錄阿鐘每天清晨散步的會心一笑與生命哲思，並同步收錄 12 月英語共學每日 07:00 晨間教材與 YouTube 影音故事。完全零廣告、圖文影音一頁暢讀！
+            </p>
+            <div class="promo-meta-list">
+              <div class="promo-meta-item">
+                <span class="meta-label">🌅 每日 07:00 更新：</span>
+                <span class="meta-value">12月英語學習線上（Day 1～Day 30 教材 ╳ YouTube 影片）</span>
+              </div>
+              <div class="promo-meta-item">
+                <span class="meta-label">🌿 每日 09:00 更新：</span>
+                <span class="meta-value">阿鐘《生活小事》都蘭山海晨間散步圖文隨筆 ╳ 影音故事</span>
+              </div>
+              <div class="promo-meta-item">
+                <span class="meta-label">✨ 閱讀體驗：</span>
+                <span class="meta-value">官網原生零廣告 ‧ 支援關鍵字即時搜尋與文章專屬連結分享</span>
+              </div>
+            </div>
+            <div class="promo-actions">
+              <a href="../blog/index.html" class="btn btn-primary" style="background: linear-gradient(135deg, #D97706, #f59e0b); border-color: #D97706;">
+                📖 進入《生活小事》官網部落格 ➡️
+              </a>
+              <a href="https://www.facebook.com/LongstayTAITUNG" target="_blank" class="btn btn-secondary" style="border-color: #f59e0b; color: #fde68a; font-weight: 700;">
+                👍 追蹤四季八里自然莊園粉專 ↗
+              </a>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Promo: 70-Year-Old Learning English AI Web App (70歲學英文・AI會話微練習) -->
+        <div class="promo-card glass-card promo-card-ai" style="border: 2px solid rgba(2, 132, 199, 0.45); background: linear-gradient(135deg, rgba(2, 132, 199, 0.16) 0%, rgba(12, 74, 110, 0.35) 100%);">
+          <div class="promo-card-glow" style="background: radial-gradient(circle at 50% 0%, rgba(2, 132, 199, 0.35) 0%, transparent 70%);"></div>
+          <div class="promo-card-inner">
+            <div class="promo-badge" style="background: #e0f2fe; border: 1px solid #7dd3fc; color: #0369a1; font-weight: 700;">
+              <span>💬</span> 70歲赴美深刻體悟 ‧ AI 時代必備自學工具
+            </div>
+            <h3 class="promo-title">
+              從美國回來第一件事：70 歲重新學英文！阿鐘自製「英語會話微練習 App」正式上線
+            </h3>
+            <p class="promo-desc">
+              「去美國看六個孫子，只有一個會講中文；就算帶了最新 Pixel 旗艦手機，兩三個人一起說話時即時翻譯還是會亂掉。更重要的是，在 AI 時代如果講中文再翻譯成英文，精準度就會降低；看到女兒直接用英文跟 AI 對話幾乎不用重複，我深刻體會到英文在未來依然非常重要！雖然已經 70 歲，但我用 AI 自己設計了一套 App，每天一點一滴重新再來學英文，也免費分享給每一個想學習的朋友！」
+            </p>
+            <div class="promo-meta-list">
+              <div class="promo-meta-item">
+                <span class="meta-label">💡 開發緣起：</span>
+                <span class="meta-value">跨越代溝與孫子交流 ‧ 精準掌握 AI 國際對話</span>
+              </div>
+              <div class="promo-meta-item">
+                <span class="meta-label">🛠️ App 功能：</span>
+                <span class="meta-value">日常情境會話 ‧ 雙向互轉 ‧ 真音朗讀 ‧ 雲端生字庫</span>
+              </div>
+              <div class="promo-meta-item">
+                <span class="meta-label">🎁 體驗方式：</span>
+                <span class="meta-value">100% 免費開放 ‧ 手機電腦隨點即用免安裝</span>
+              </div>
+            </div>
+            <div class="promo-actions">
+              <a href="https://dulanway.org/English/index.html" class="btn btn-primary" style="background: linear-gradient(135deg, #0284c7, #0ea5e9); border-color: #0284c7;">
+                開啟英語會話微練習 App ➡️
+              </a>
+              <a href="https://dulanway.org/English/index.html" target="_blank" class="btn btn-secondary" style="border-color: #0284c7; color: #7dd3fc;" title="另開專屬視窗">
+                獨立全螢幕開啟 ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer-area">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="logo-emoji">🌿</span>
+          <h4>四季八里都蘭共學堂 ╳ 四季八里自然莊園</h4>
+        </div>
+        <p class="footer-moto">「一手拿滑鼠，一手摸泥土。用 AI 慢活，用愛共創。」</p>
+      </div>
+      <div class="footer-bottom">
+        <p class="copyright">&copy; 2026 四季八里都蘭共學堂. All rights reserved.</p>
+        <p class="location-stamp">服務處：台東縣東河鄉都蘭村舊部 14 之 2 號 ｜ 聯絡電話：0908853322</p>
+        <div class="footer-social-links">
+          <a href="../index.html" class="footer-social-link">🏠 返回精簡首頁</a>
+          <a href="https://www.facebook.com/LongstayTAITUNG" target="_blank" class="footer-social-link">粉絲專頁：四季八里自然莊園</a>
+          <a href="../blog/index.html" class="footer-social-link" style="border-color: #0D7377; color: #5eead4;">🌿 生活小事部落格</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 原頁 YouTube 影片播放彈窗（可隨時一鍵退出） -->
+  <div id="courseVideoModal" onclick="if(event.target === this) closeCourseVideoModal()" style="display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(6px); align-items: center; justify-content: center; padding: 1rem;">
+    <div style="width: 100%; max-width: 900px; background: #111827; border-radius: 1rem; overflow: hidden; border: 1px solid rgba(255,255,255,0.15); box-shadow: 0 25px 50px rgba(0,0,0,0.6);">
+      <div style="display: flex; align-items: center; justify-content: space-between; padding: 0.75rem 1.25rem; background: #030712; border-bottom: 1px solid rgba(255,255,255,0.1);">
+        <span id="courseVideoModalTitle" style="color: #fff; font-weight: 700; font-size: 0.95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 1rem;">影片播放</span>
+        <button type="button" onclick="closeCourseVideoModal()" style="background: #dc2626; color: #fff; border: none; border-radius: 9999px; padding: 0.45rem 1rem; font-size: 0.85rem; font-weight: 700; cursor: pointer; flex-shrink: 0;">
+          ✕ 關閉影片並退出
+        </button>
+      </div>
+      <div style="position: relative; width: 100%; padding-top: 56.25%; background: #000;">
+        <iframe id="courseVideoModalFrame" src="" style="position: absolute; inset: 0; width: 100%; height: 100%; border: 0;" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+    </div>
+  </div>
+
+  <script src="../app.js?v=20261201_3layer"></script>
+  <script>
+    window.filterCourses = function(filterKey, btnEl) {
+      const chips = document.querySelectorAll('.filter-chip');
+      const cats = document.querySelectorAll('.course-category-group');
+      const map = ['tech', 'craft', 'nature', 'soul'];
+      chips.forEach(c => c.classList.remove('active'));
+      if (btnEl) btnEl.classList.add('active');
+      cats.forEach((cat, idx) => {
+        const catKey = cat.dataset.cat || map[idx];
+        cat.style.display = (filterKey === 'all' || catKey === filterKey) ? '' : 'none';
+      });
+    };
+
+    window.openCourseVideoModal = function(src, title) {
+      const modal = document.getElementById('courseVideoModal');
+      const frame = document.getElementById('courseVideoModalFrame');
+      const titleEl = document.getElementById('courseVideoModalTitle');
+      if (!modal || !frame) return;
+      titleEl.textContent = title || '影片播放';
+      frame.src = src;
+      modal.style.display = 'flex';
+    };
+
+    window.closeCourseVideoModal = function() {
+      const modal = document.getElementById('courseVideoModal');
+      const frame = document.getElementById('courseVideoModalFrame');
+      if (!modal || !frame) return;
+      frame.src = '';
+      modal.style.display = 'none';
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeCourseVideoModal();
+    });
+  </script>
+</body>
+</html>
