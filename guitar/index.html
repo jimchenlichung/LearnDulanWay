@@ -1,0 +1,2979 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>古典吉他六線譜互動練習器 (TAB Player)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    .font-mono-tab {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1c1917;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #44403c;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #78716c;
+    }
+  </style>
+</head>
+<body class="bg-stone-950 text-stone-100 min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Top Navigation & Header -->
+  <header class="bg-stone-900/90 backdrop-blur-md border-b border-stone-800 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-orange-700 flex items-center justify-center shadow-lg shadow-amber-900/30">
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg font-bold tracking-tight text-stone-100">古典吉他六線譜互動練習器</h1>
+          <p class="text-xs text-stone-400">邊看邊彈・同步節拍指示・尼龍弦即時試聽</p>
+        </div>
+      </div>
+
+      <!-- Piece Selector Pills -->
+      <div id="piece-selector" class="flex flex-wrap gap-1.5">
+        <!-- Buttons injected by JS -->
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 flex flex-col gap-6">
+
+    <!-- Piece Info Banner -->
+    <section class="bg-stone-900 border border-stone-800 rounded-2xl p-5 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <div class="flex items-center gap-2 mb-1">
+          <span id="piece-day-badge" class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30">第一段</span>
+          <span id="piece-difficulty" class="px-2.5 py-0.5 text-xs font-medium rounded-full bg-stone-800 text-stone-300">抒情旋律</span>
+          <span id="piece-timesig" class="px-2.5 py-0.5 text-xs font-mono-tab rounded-full bg-stone-800 text-stone-400">4/4 拍</span>
+        </div>
+        <h2 id="piece-title" class="text-2xl font-bold text-white mt-1">Adoration (愛慕)</h2>
+        <p id="piece-composer" class="text-sm text-stone-400">作曲：Felix Borowski</p>
+      </div>
+      <div class="bg-stone-950/60 border border-stone-800/80 rounded-xl p-3.5 max-w-md">
+        <h3 class="text-xs font-semibold uppercase tracking-wider text-amber-400 mb-1">練習重點提示</h3>
+        <p id="piece-tip" class="text-sm text-stone-300 leading-relaxed">
+          保持右手撥弦放鬆，突出高音主旋律的歌唱性。
+        </p>
+      </div>
+    </section>
+
+    <!-- Interactive Controls Bar -->
+    <section class="bg-stone-900 border border-stone-800 rounded-2xl p-4 shadow-lg flex flex-wrap items-center justify-between gap-4">
+      <!-- Transport Buttons -->
+      <div class="flex items-center gap-2">
+        <button id="btn-play" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-stone-950 font-bold text-sm flex items-center gap-2 transition shadow-lg shadow-amber-500/20 cursor-pointer">
+          <svg id="icon-play" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          <span id="text-play">開始播放</span>
+        </button>
+        <button id="btn-stop" class="px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 active:scale-95 text-stone-200 font-medium text-sm flex items-center gap-1.5 transition cursor-pointer">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+          <span>重頭開始</span>
+        </button>
+      </div>
+
+      <!-- Tempo Slider -->
+      <div class="flex items-center gap-3 bg-stone-950/70 px-4 py-2 rounded-xl border border-stone-800 flex-1 min-w-[220px] max-w-xs">
+        <span class="text-xs font-medium text-stone-400 whitespace-nowrap">速度 BPM</span>
+        <input id="bpm-slider" type="range" min="40" max="140" value="72" class="w-full accent-amber-500 cursor-pointer" />
+        <span id="bpm-value" class="text-sm font-mono-tab font-bold text-amber-400 w-9 text-right">72</span>
+      </div>
+
+      <!-- Toggles: Loop, Metronome, Sound -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="btn-loop" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-amber-500/20 border-amber-500/50 text-amber-300">
+          循環練習：開
+        </button>
+        <button id="btn-metro" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-stone-800 border-stone-700 text-stone-400">
+          節拍器：關
+        </button>
+        <button id="btn-sound" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-amber-500/20 border-amber-500/50 text-amber-300">
+          吉他音效：開
+        </button>
+      </div>
+    </section>
+
+    <!-- Visual Fretboard / String Indicator -->
+    <section class="bg-stone-900 border border-stone-800 rounded-2xl p-4 shadow-lg">
+      <div class="flex items-center justify-between mb-2">
+        <span class="text-xs font-semibold text-stone-400 uppercase tracking-wider">即時指板與弦位提示（點擊任意音符可單獨試聽該音）</span>
+        <span id="current-chord-display" class="text-sm font-bold text-amber-400 font-mono-tab">和弦：Em</span>
+      </div>
+      <div id="mini-fretboard" class="grid grid-cols-1 gap-1.5 bg-stone-950 p-3 rounded-xl border border-stone-800/80">
+        <!-- 6 strings visual indicator generated via JS -->
+      </div>
+    </section>
+
+    <!-- Interactive Six-Line TAB Canvas / Grid -->
+    <section class="bg-stone-900 border border-stone-800 rounded-2xl p-5 shadow-xl flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <h3 class="text-sm font-bold text-stone-200">六線樂譜視圖 (Standard TAB)</h3>
+        </div>
+        <div class="text-xs text-stone-400">
+          提示：按 <kbd class="px-1.5 py-0.5 bg-stone-800 rounded text-stone-200 border border-stone-700">空白鍵 Space</kbd> 可快速播放/暫停
+        </div>
+      </div>
+
+      <!-- TAB Measures Container -->
+      <div id="tab-container" class="space-y-6 overflow-x-auto pb-2">
+        <!-- Measures rendered dynamically -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-900 py-4 text-center text-xs text-stone-500">
+    標準調弦 (Standard Tuning)：① E4 ・ ② B3 ・ ③ G3 ・ ④ D3 ・ ⑤ A2 ・ ⑥ E2（彈奏《Sons de Carrilhões》時請依譜面標示將第 6 弦降為 D2）
+  </footer>
+
+  <script>
+    const PRACTICE_SECTIONS = [
+      {
+        id: 'romance',
+        dayLabel: '第一段',
+        shortName: '愛的羅曼史 (Romance)',
+        title: '《愛的羅曼史》(Romance Anónimo)',
+        composer: '西班牙傳統名曲 (Traditional / Narciso Yepes 改編)',
+        difficulty: 'Andante 行板・3/4 拍三連音 p-a-m-i 經典練習',
+        timeSig: '3/4 拍',
+        defaultBpm: 76,
+        stepDivision: 3, // 每拍 3 個八分音符三連音，每小節 9 步
+        tip: '第一段《愛的羅曼史》：每拍為一組三連音（p+a - m - i），無名指 (a) 負責第 1 弦主旋律並保持清晰歌唱性，中指 (m) 與食指 (i) 輕柔撥奏第 2、3 弦伴奏，換把時保持左手放鬆。',
+        measures: [
+          {
+            chord: 'Em (7-7-7)',
+            steps: [
+              { strings: [7, null, null, null, null, 0], rh: 'p+a', beat: '1' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i' },
+              { strings: [7, null, null, null, null, null], rh: 'a', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i' },
+              { strings: [7, null, null, null, null, null], rh: 'a', beat: '3' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i' },
+            ]
+          },
+          {
+            chord: 'Em (7-5-3)',
+            steps: [
+              { strings: [7, null, null, null, null, 0], rh: 'p+a', beat: '1' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i' },
+              { strings: [5, null, null, null, null, null], rh: 'a', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i' },
+              { strings: [3, null, null, null, null, null], rh: 'a', beat: '3' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i' },
+            ]
+          },
+          {
+            chord: 'Em (3-2-0)',
+            steps: [
+              { strings: [3, null, null, null, null, 0], rh: 'p+a', beat: '1' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i' },
+              { strings: [2, null, null, null, null, null], rh: 'a', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i' },
+              { strings: [0, null, null, null, null, null], rh: 'a', beat: '3' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i' },
+            ]
+          },
+          {
+            chord: 'Em (0-3-7)',
+            steps: [
+              { strings: [0, null, null, null, null, 0], rh: 'p+a', beat: '1' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i' },
+              { strings: [3, null, null, null, null, null], rh: 'a', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i' },
+              { strings: [7, null, null, null, null, null], rh: 'a', beat: '3' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i' },
+            ]
+          },
+          {
+            chord: 'Em / B (12-12-12)',
+            steps: [
+              { strings: [12, null, null, null, null, 0], rh: 'p+a', beat: '1' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i' },
+              { strings: [12, null, null, null, null, null], rh: 'a', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i' },
+              { strings: [12, null, null, null, null, null], rh: 'a', beat: '3' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i' },
+            ]
+          },
+          {
+            chord: 'Am (12-10-8)',
+            steps: [
+              { strings: [12, null, null, null, 0, null], rh: 'p+a', beat: '1' },
+              { strings: [null, 5, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 5, null, null, null], rh: 'i' },
+              { strings: [10, null, null, null, null, null], rh: 'a', beat: '2' },
+              { strings: [null, 5, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 5, null, null, null], rh: 'i' },
+              { strings: [8, null, null, null, null, null], rh: 'a', beat: '3' },
+              { strings: [null, 5, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 5, null, null, null], rh: 'i' },
+            ]
+          },
+          {
+            chord: 'B7 (8-7-5)',
+            steps: [
+              { strings: [8, null, null, null, null, 7], rh: 'p+a', beat: '1' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 8, null, null, null], rh: 'i' },
+              { strings: [7, null, null, null, null, null], rh: 'a', beat: '2' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 8, null, null, null], rh: 'i' },
+              { strings: [5, null, null, null, null, null], rh: 'a', beat: '3' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 8, null, null, null], rh: 'i' },
+            ]
+          },
+          {
+            chord: 'Em 終止 (0-0-0)',
+            steps: [
+              { strings: [0, null, null, null, null, 0], rh: 'p+a', beat: '1' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i' },
+              { strings: [0, null, null, null, null, null], rh: 'a', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i' },
+              { strings: [0, 0, 0, 2, 2, 0], rh: 'p+ima', beat: '3' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          }
+        ]
+      },
+      {
+        id: 'lagrima',
+        dayLabel: '第二段',
+        shortName: '淚 (Lágrima)',
+        title: '《淚》(Lágrima) — Francisco Tárrega (全 24 小節高清校對版)',
+        composer: 'Francisco Tárrega (Songsterr 高清截圖逐弦逐格校對 / ♩=78)',
+        difficulty: '♩=78・標準調弦 E-B-G-D-A-E・3/4 拍・全 24 小節',
+        timeSig: '3/4 拍',
+        defaultBpm: 78,
+        stepDivision: 2, // 3/4 拍，每拍 2 個八分音符，每小節 6 步
+        tip: '已根據您提供的兩張高清截圖（L1.jpg 與 L2.jpg）完成全曲 24 小節逐弦、逐格校對！速度 ♩=78，第 1–8 小節為 E 大調主題（第 7 小節包含 13(3弦) 與 C#7add11 的 4/2/2 聲部），第 9–16 小節轉為 E 小調（含 8-7、9-10-9 與 10-8-7 圓滑音），第 17–24 小節重返 E 大調並於第 24 小節圓滿終止。',
+        measures: [
+          // m1: 4(1弦)+2(4弦) | 0(2弦) | 5(1弦)+4(4弦) | 0(2弦) | 7(1弦)+6(4弦) | 0(2弦)
+          {
+            chord: 'm1: E - B7 - G#m',
+            steps: [
+              { strings: [4, null, null, 2, null, null], rh: 'p+a', beat: '1' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [5, null, null, 4, null, null], rh: 'p+a', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [7, null, null, 6, null, null], rh: 'p+a', beat: '3' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m2: 2(1弦)+1(4弦) | 0(2弦) | 2(3弦) | 0(2弦) | 2(5弦) | 0(2弦)
+          {
+            chord: 'm2: B7',
+            steps: [
+              { strings: [2, null, null, 1, null, null], rh: 'p+a', beat: '1' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 2, null, null, null], rh: 'i', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, null, null, 2, null], rh: 'p', beat: '3' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m3: 同 m1
+          {
+            chord: 'm3: E - B7 - G#m',
+            steps: [
+              { strings: [4, null, null, 2, null, null], rh: 'p+a', beat: '1' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [5, null, null, 4, null, null], rh: 'p+a', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [7, null, null, 6, null, null], rh: 'p+a', beat: '3' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m4: 同 m2
+          {
+            chord: 'm4: B7',
+            steps: [
+              { strings: [2, null, null, 1, null, null], rh: 'p+a', beat: '1' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 2, null, null, null], rh: 'i', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, null, null, 2, null], rh: 'p', beat: '3' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m5: 12(1弦)+11(4弦) | 9(3弦) | 11(1弦)+9(4弦) | 9(3弦) | 9(1弦)+7(4弦) | 7(2弦)
+          {
+            chord: 'm5: C#m - E7M - D7M',
+            steps: [
+              { strings: [12, null, null, 11, null, null], rh: 'p+a', beat: '1' },
+              { strings: [null, null, 9, null, null, null], rh: 'i' },
+              { strings: [11, null, null, 9, null, null], rh: 'p+a', beat: '2' },
+              { strings: [null, null, 9, null, null, null], rh: 'i' },
+              { strings: [9, null, null, 7, null, null], rh: 'p+a', beat: '3' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m6: 7(1弦)+9(4弦) | 9(2弦) | 11(4弦) | 0(1弦) | 11(3弦) | 10(2弦)
+          {
+            chord: 'm6: G#m - A6',
+            steps: [
+              { strings: [7, null, null, 9, null, null], rh: 'p+a', beat: '1' },
+              { strings: [null, 9, null, null, null, null], rh: 'm' },
+              { strings: [null, null, null, 11, null, null], rh: 'p', beat: '2' },
+              { strings: [0, null, null, null, null, null], rh: 'a' },
+              { strings: [null, null, 11, null, null, null], rh: 'i', beat: '3' },
+              { strings: [null, 10, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m7: 0(2弦)+13(3弦) | 0(1弦) | 2(2弦)+3(3弦) | 2(1弦) | 2(5弦) | 4(2弦)+2(3弦)
+          {
+            chord: 'm7: E6 - F# - C#7add11',
+            steps: [
+              { strings: [null, 0, 13, null, null, null], rh: 'i+m', beat: '1' },
+              { strings: [0, null, null, null, null, null], rh: 'a' },
+              { strings: [null, 2, 3, null, null, null], rh: 'i+m', beat: '2' },
+              { strings: [2, null, null, null, null, null], rh: 'a' },
+              { strings: [null, null, null, null, 2, null], rh: 'p', beat: '3' },
+              { strings: [null, 4, 2, null, null, null], rh: 'i+m' },
+            ]
+          },
+          // m8: 0(1弦)+1(3弦)+2(4弦) | 0(6弦) | 休止
+          {
+            chord: 'm8: E 終止',
+            steps: [
+              { strings: [0, null, 1, 2, null, null], rh: 'p+ia', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, 0], rh: 'p', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '(rest)', beat: '3' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          },
+          // m9: 3(1弦)+0(2弦)+0(6弦) | 8(1弦) | 7(1弦) | 0(1弦) | 2(1弦)+4(2弦)+2(3弦)+2(5弦) | 3(1弦)
+          {
+            chord: 'm9: Em - B7add11',
+            steps: [
+              { strings: [3, 0, null, null, null, 0], rh: 'p+ma', beat: '1' },
+              { strings: [8, null, null, null, null, null], rh: 'a' },
+              { strings: [7, null, null, null, null, null], rh: 'm(sl)', beat: '2' },
+              { strings: [0, null, null, null, null, null], rh: 'a' },
+              { strings: [2, 4, 2, null, 2, null], rh: 'p+ima', beat: '3' },
+              { strings: [3, null, null, null, null, null], rh: 'a' },
+            ]
+          },
+          // m10: 0(1弦)+0(6弦) | 1(2弦)+2(3弦) | 0(2弦)+0(3弦) | 2(3弦)+4(4弦) | 0(3弦)+2(4弦) | 2(3弦)+4(4弦)
+          {
+            chord: 'm10: Em 雙音下行',
+            steps: [
+              { strings: [0, null, null, null, null, 0], rh: 'p+a', beat: '1' },
+              { strings: [null, 1, 2, null, null, null], rh: 'i+m' },
+              { strings: [null, 0, 0, null, null, null], rh: 'i+m', beat: '2' },
+              { strings: [null, null, 2, 4, null, null], rh: 'p+i' },
+              { strings: [null, null, 0, 2, null, null], rh: 'p+i', beat: '3' },
+              { strings: [null, null, 2, 4, null, null], rh: 'p+i' },
+            ]
+          },
+          // m11: 0(2弦)+0(3弦)+0(6弦) | 12(1弦) | 7(4弦) | 8(1弦) | 9(5弦) | 10(2弦)
+          {
+            chord: 'm11: Em - F#m/5-',
+            steps: [
+              { strings: [null, 0, 0, null, null, 0], rh: 'p+im', beat: '1' },
+              { strings: [12, null, null, null, null, null], rh: 'a' },
+              { strings: [null, null, null, 7, null, null], rh: 'p', beat: '2' },
+              { strings: [8, null, null, null, null, null], rh: 'a' },
+              { strings: [null, null, null, null, 9, null], rh: 'p', beat: '3' },
+              { strings: [null, 10, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m12: 7(1弦)+8(2弦)+7(6弦) | 9(3弦) | 10(3弦) | 9(3弦) | 0(2弦) | 2(1弦)
+          {
+            chord: 'm12: Badd11',
+            steps: [
+              { strings: [7, 8, null, null, null, 7], rh: 'p+ma', beat: '1' },
+              { strings: [null, null, 9, null, null, null], rh: 'i' },
+              { strings: [null, null, 10, null, null, null], rh: 'i(sl)', beat: '2' },
+              { strings: [null, null, 9, null, null, null], rh: 'i' },
+              { strings: [null, 0, null, null, null, null], rh: 'm', beat: '3' },
+              { strings: [2, null, null, null, null, null], rh: 'a' },
+            ]
+          },
+          // m13: 3(1弦)+2(4弦) | 0(2弦) | 5(1弦)+4(4弦) | 0(2弦) | 7(1弦)+5(4弦) | 0(2弦)
+          {
+            chord: 'm13: Em - B7 - G',
+            steps: [
+              { strings: [3, null, null, 2, null, null], rh: 'p+a', beat: '1' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [5, null, null, 4, null, null], rh: 'p+a', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [7, null, null, 5, null, null], rh: 'p+a', beat: '3' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m14: 10(1弦)+0(5弦) | 8(1弦) | 7(1弦) | 10(2弦) | 8(2弦) | 7(2弦)
+          {
+            chord: 'm14: Am 高把位下行',
+            steps: [
+              { strings: [10, null, null, null, 0, null], rh: 'p+a', beat: '1' },
+              { strings: [8, null, null, null, null, null], rh: 'm(sl)' },
+              { strings: [7, null, null, null, null, null], rh: 'a', beat: '2' },
+              { strings: [null, 10, null, null, null, null], rh: 'm' },
+              { strings: [null, 8, null, null, null, null], rh: 'm', beat: '3' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m15: 0(1弦) | 0(2弦)+0(3弦) | 2(1弦) | 1(2弦)+2(3弦) | 0(2弦)+2(5弦) | 2(2弦)+1(3弦)
+          {
+            chord: 'm15: F#m/5- - B7',
+            steps: [
+              { strings: [0, null, null, null, null, null], rh: 'a', beat: '1' },
+              { strings: [null, 0, 0, null, null, null], rh: 'i+m' },
+              { strings: [2, null, null, null, null, null], rh: 'a', beat: '2' },
+              { strings: [null, 1, 2, null, null, null], rh: 'i+m' },
+              { strings: [null, 0, null, null, 2, null], rh: 'p+m', beat: '3' },
+              { strings: [null, 2, 1, null, null, null], rh: 'i+m' },
+            ]
+          },
+          // m16: 0(1弦)+0(3弦)+2(4弦) | 0(6弦) | 休止
+          {
+            chord: 'm16: Em 小調段終止',
+            steps: [
+              { strings: [0, null, 0, 2, null, null], rh: 'p+ia', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, 0], rh: 'p', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '(rest)', beat: '3' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          },
+          // m17 - m24 (L2.jpg: Section 1 再現)
+          {
+            chord: 'm17: E - B7 - G#m',
+            steps: [
+              { strings: [4, null, null, 2, null, null], rh: 'p+a', beat: '1' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [5, null, null, 4, null, null], rh: 'p+a', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [7, null, null, 6, null, null], rh: 'p+a', beat: '3' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+            ]
+          },
+          {
+            chord: 'm18: B7',
+            steps: [
+              { strings: [2, null, null, 1, null, null], rh: 'p+a', beat: '1' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 2, null, null, null], rh: 'i', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, null, null, 2, null], rh: 'p', beat: '3' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+            ]
+          },
+          {
+            chord: 'm19: E - B7 - G#m',
+            steps: [
+              { strings: [4, null, null, 2, null, null], rh: 'p+a', beat: '1' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [5, null, null, 4, null, null], rh: 'p+a', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [7, null, null, 6, null, null], rh: 'p+a', beat: '3' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+            ]
+          },
+          {
+            chord: 'm20: B7',
+            steps: [
+              { strings: [2, null, null, 1, null, null], rh: 'p+a', beat: '1' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 2, null, null, null], rh: 'i', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, null, null, 2, null], rh: 'p', beat: '3' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+            ]
+          },
+          {
+            chord: 'm21: C#m - E7M - D7M',
+            steps: [
+              { strings: [12, null, null, 11, null, null], rh: 'p+a', beat: '1' },
+              { strings: [null, null, 9, null, null, null], rh: 'i' },
+              { strings: [11, null, null, 9, null, null], rh: 'p+a', beat: '2' },
+              { strings: [null, null, 9, null, null, null], rh: 'i' },
+              { strings: [9, null, null, 7, null, null], rh: 'p+a', beat: '3' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+            ]
+          },
+          {
+            chord: 'm22: G#m - A6',
+            steps: [
+              { strings: [7, null, null, 9, null, null], rh: 'p+a', beat: '1' },
+              { strings: [null, 9, null, null, null, null], rh: 'm' },
+              { strings: [null, null, null, 11, null, null], rh: 'p', beat: '2' },
+              { strings: [0, null, null, null, null, null], rh: 'a' },
+              { strings: [null, null, 11, null, null, null], rh: 'i', beat: '3' },
+              { strings: [null, 10, null, null, null, null], rh: 'm' },
+            ]
+          },
+          {
+            chord: 'm23: E6 - F# - C#7add11',
+            steps: [
+              { strings: [null, null, 9, 9, null, null], rh: 'p+i', beat: '1' },
+              { strings: [0, null, null, null, null, null], rh: 'a' },
+              { strings: [null, 2, 3, null, null, null], rh: 'i+m', beat: '2' },
+              { strings: [2, null, null, null, null, null], rh: 'a' },
+              { strings: [null, null, null, null, 2, null], rh: 'p', beat: '3' },
+              { strings: [null, 4, 2, null, null, null], rh: 'i+m' },
+            ]
+          },
+          {
+            chord: 'm24: Fine E 大調終止',
+            steps: [
+              { strings: [0, null, 1, 2, null, null], rh: 'p+ia', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, 0], rh: 'p', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '(Fine)', beat: '3' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          }
+        ]
+      },
+      {
+        id: 'raindrops',
+        dayLabel: '第三段',
+        shortName: '雨滴 (Rain Drops)',
+        title: '《雨滴》(Rain Drops) — G. C. Lindsey (全 129 小節高清校對版)',
+        composer: 'G. C. Lindsey (Songsterr 7張高清截圖逐弦逐格校對 / ♩=72)',
+        difficulty: '♩=72・標準調弦 E-B-G-D-A-E・3/4 與 4/4 轉拍・全 129 小節',
+        timeSig: '3/4 & 4/4 拍',
+        defaultBpm: 72,
+        stepDivision: 4, // 每拍 4 個 16 分音符 (附點8分=3步, 16分=1步, 8分=2步, 4分=4步)
+        tip: '已依據您上傳的 7 張高清截圖完成全曲 129 小節逐弦、逐格校對！標準調弦（第6弦為 E2），速度 ♩=72。全曲以附點八分音符＋十六分音符的雨滴律動貫穿，第 96–113 小節進入 4/4 與 3/4 拍交替抒情段，第 114 小節重返主題，第 129 小節以 A 大調終止。',
+        measures: (() => {
+          // 輔助建立 3/4 拍標準雨滴動機 (12步: 0(bass) [3], high [1], mid [3], high [1], mid [2], slide [2])
+          const dropPattern = (label, bassStr, highFret, midFret, slideFret) => {
+            const s0 = [null, null, null, null, null, null];
+            s0[bassStr] = 0;
+            return {
+              chord: label,
+              steps: [
+                { strings: s0, rh: 'p', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [highFret, null, null, null, null, null], rh: 'm' },
+                { strings: [null, null, midFret, null, null, null], rh: 'i', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [highFret, null, null, null, null, null], rh: 'm' },
+                { strings: [null, null, midFret, null, null, null], rh: 'i', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, slideFret, null, null, null], rh: 'i(sl)' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            };
+          };
+
+          // m13, m30, m36, m44, m62 結尾穩拍型 (12步)
+          const steadyPattern = (label, bassStr, highFret, midFret) => {
+            const s0 = [null, null, null, null, null, null];
+            s0[bassStr] = 0;
+            return {
+              chord: label,
+              steps: [
+                { strings: s0, rh: 'p', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [highFret, null, null, null, null, null], rh: 'm' },
+                { strings: [null, null, midFret, null, null, null], rh: 'i', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [highFret, null, null, null, null, null], rh: 'm' },
+                { strings: [null, null, midFret, null, null, null], rh: 'i', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            };
+          };
+
+          // m14, m30, m36, m44, m62 (bass + 4-4-4)
+          const lowFourPattern = (label) => ({
+            chord: label,
+            steps: [
+              { strings: [null, null, null, null, null, 0], rh: 'p', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [4, null, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 4, null, null, null], rh: 'i', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [4, null, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 4, null, null, null], rh: 'i', beat: '3' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          });
+
+          // m15, m31 (double stop 4/4 -> 9/9 - 9/9 - 7/7)
+          const doubleStopRun = (label) => ({
+            chord: label,
+            steps: [
+              { strings: [4, null, 4, null, null, null], rh: 'i+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [9, null, 9, null, null, null], rh: 'i+m' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [9, null, 9, null, null, null], rh: 'i+m', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [9, null, 9, null, null, null], rh: 'i+m' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [7, null, 7, null, null, null], rh: 'i+m', beat: '3' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          });
+
+          // m16, m32 (bass 0 + 10/11 or 5/6)
+          const cadenceTwoNote = (label, highFret, midFret) => ({
+            chord: label,
+            steps: [
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, highFret, null, midFret, null, null], rh: 'i+m', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '', beat: '3' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          });
+
+          // m33-35 & m41-43 高音連擊型
+          const highRepeatSlide = (label, fretA, fretB) => ({
+            chord: label,
+            steps: [
+              { strings: [null, null, null, null, null, 0], rh: 'p', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [fretA, null, null, null, null, null], rh: 'm' },
+              { strings: [fretA, null, null, null, null, null], rh: 'a', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [fretA, null, null, null, null, null], rh: 'm' },
+              { strings: [fretA, null, null, null, null, null], rh: 'a', beat: '3' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [fretB, null, null, null, null, null], rh: 'a(sl)' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          });
+
+          // m37, m45 (4(4弦) -> 5/4/4 -> 5/4/4)
+          const chordPulseE = (label) => ({
+            chord: label,
+            steps: [
+              { strings: [null, null, null, 4, null, null], rh: 'p', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [5, 4, 4, null, null, null], rh: 'ima', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [5, 4, 4, null, null, null], rh: 'ima', beat: '3' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          });
+
+          // m38, m46 (4(4弦) -> 7/4/4 -> 5/4/4)
+          const chordPulseE7 = (label) => ({
+            chord: label,
+            steps: [
+              { strings: [null, null, null, 4, null, null], rh: 'p', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [7, 4, 4, null, null, null], rh: 'ima', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [5, 4, 4, null, null, null], rh: 'ima', beat: '3' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          });
+
+          // m39, m47 (0(5弦) -> 4(5弦) -> 2(4弦))
+          const bassWalkUp = (label) => ({
+            chord: label,
+            steps: [
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, 4, null], rh: 'p', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, 2, null, null], rh: 'p', beat: '3' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          });
+
+          // m65, m66, m82, m83 (bass 0 + 4/5 slide 5/6 -> 5/6)
+          const thirdSlideB = (label) => ({
+            chord: label,
+            steps: [
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 4, 5, null, null, null], rh: 'i+m', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 5, 6, null, null, null], rh: 'i+m(sl)' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 5, 6, null, null, null], rh: 'i+m', beat: '3' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          });
+
+          // m69, m70, m86, m87 (bass 0 + 2/3 slide 3/4 -> 3/4)
+          const thirdSlideC = (label) => ({
+            chord: label,
+            steps: [
+              { strings: [null, null, null, null, null, 0], rh: 'p', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 2, 3, null, null, null], rh: 'i+m', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 3, 4, null, null, null], rh: 'i+m(sl)' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 3, 4, null, null, null], rh: 'i+m', beat: '3' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          });
+
+          // m73-75, m90-92 (0(bass) -> 0(1弦) -> 2(2弦) -> 1/1 slide 2/2)
+          const thirdSlideA = (label) => ({
+            chord: label,
+            steps: [
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [0, null, null, null, null, null], rh: 'a' },
+              { strings: [null, 2, null, null, null, null], rh: 'm', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 1, 1, null, null, null], rh: 'i+m' },
+              { strings: [null, 2, 2, null, null, null], rh: 'i+m(sl)', beat: '3' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          });
+
+          // m77-78, m94-95 (0(bass) -> 3(2弦) -> 4(3弦) -> 2/3 slide 3/4)
+          const thirdSlideD = (label) => ({
+            chord: label,
+            steps: [
+              { strings: [null, null, null, null, null, 0], rh: 'p', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 3, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 4, null, null, null], rh: 'i', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 2, 3, null, null, null], rh: 'i+m' },
+              { strings: [null, 3, 4, null, null, null], rh: 'i+m(sl)', beat: '3' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          });
+
+          // m124-127 結尾持續型
+          const endingHold = (label, bassStr, highFret, midFret) => {
+            const s0 = [null, null, null, null, null, null];
+            s0[bassStr] = 0;
+            return {
+              chord: label,
+              steps: [
+                { strings: s0, rh: 'p', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [highFret, null, null, null, null, null], rh: 'm' },
+                { strings: [null, null, midFret, null, null, null], rh: 'i', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [highFret, null, null, null, null, null], rh: 'm' },
+                { strings: [null, null, midFret, null, null, null], rh: 'i', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            };
+          };
+
+          return [
+            // m1 - m16 (drop1.jpg)
+            dropPattern('m1: A (9→6)', 4, 9, 9, 6),
+            dropPattern('m2: A (6→9)', 4, 5, 6, 9),
+            dropPattern('m3: A (9→6)', 4, 9, 9, 6),
+            dropPattern('m4: A (6→7)', 4, 5, 6, 7),
+            dropPattern('m5: E7 (7→4)', 5, 7, 7, 4),
+            dropPattern('m6: E7 (4→7)', 5, 4, 4, 7),
+            dropPattern('m7: E7 (7→6)', 5, 7, 7, 6),
+            dropPattern('m8: A (6→9)', 4, 5, 6, 9),
+            dropPattern('m9: A (9→6)', 4, 9, 9, 6),
+            dropPattern('m10: A (6→9)', 4, 5, 6, 9),
+            dropPattern('m11: A (9→6)', 4, 9, 9, 6),
+            dropPattern('m12: A (6→7)', 4, 5, 6, 7),
+            steadyPattern('m13: E7 (7-7-7)', 5, 7, 7),
+            lowFourPattern('m14: E7 (4-4-4)'),
+            doubleStopRun('m15: A 雙音上行 4→9-9-9-7'),
+            cadenceTwoNote('m16: A → B7 (10/11)', 10, 11),
+
+            // m17 - m32 (drop2.jpg)
+            dropPattern('m17: A (9→6)', 4, 9, 9, 6),
+            dropPattern('m18: A (6→9)', 4, 5, 6, 9),
+            dropPattern('m19: A (9→6)', 4, 9, 9, 6),
+            dropPattern('m20: A (6→7)', 4, 5, 6, 7),
+            dropPattern('m21: E7 (7→4)', 5, 7, 7, 4),
+            dropPattern('m22: E7 (4→7)', 5, 4, 4, 7),
+            dropPattern('m23: E7 (7→6)', 5, 7, 7, 6),
+            dropPattern('m24: A (6→9)', 4, 5, 6, 9),
+            dropPattern('m25: A (9→6)', 4, 9, 9, 6),
+            dropPattern('m26: A (6→9)', 4, 5, 6, 9),
+            dropPattern('m27: A (9→6)', 4, 9, 9, 6),
+            dropPattern('m28: A (6→7)', 4, 5, 6, 7),
+            steadyPattern('m29: E7 (7-7-7)', 5, 7, 7),
+            lowFourPattern('m30: E7 (4-4-4)'),
+            doubleStopRun('m31: A 雙音上行 4→9-9-9-7'),
+            cadenceTwoNote('m32: A 終止 (5/6)', 5, 6),
+
+            // m33 - m48 (drop3.jpg)
+            highRepeatSlide('m33: E (4→7)', 4, 7),
+            highRepeatSlide('m34: E (7→12)', 7, 12),
+            highRepeatSlide('m35: E (12→4)', 12, 4),
+            lowFourPattern('m36: E (4-4-4)'),
+            chordPulseE('m37: E 和弦 (5/4/4)'),
+            chordPulseE7('m38: E7 和弦 (7/4/4 → 5/4/4)'),
+            bassWalkUp('m39: 低音上行 0-4-2'),
+            {
+              chord: 'm40: 低音下行 4-2-4',
+              steps: [
+                { strings: [null, null, null, 4, null, null], rh: 'p', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, 2, null, null], rh: 'p', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, 4, null], rh: 'p', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            highRepeatSlide('m41: E (4→7)', 4, 7),
+            highRepeatSlide('m42: E (7→12)', 7, 12),
+            highRepeatSlide('m43: E (12→4)', 12, 4),
+            lowFourPattern('m44: E (4-4-4)'),
+            chordPulseE('m45: E 和弦 (5/4/4)'),
+            chordPulseE7('m46: E7 和弦 (7/4/4 → 5/4/4)'),
+            bassWalkUp('m47: 低音上行 0-4-2'),
+            {
+              chord: 'm48: E 大調終止和弦',
+              steps: [
+                { strings: [0, 0, 1, null, null, 0], rh: 'p+ima', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+
+            // m49 - m55 (drop3.jpg 底部) & m56 - m62 (drop4.jpg 頂部)
+            dropPattern('m49: A (9→6)', 4, 9, 9, 6),
+            dropPattern('m50: A (6→9)', 4, 5, 6, 9),
+            dropPattern('m51: A (9→6)', 4, 9, 9, 6),
+            dropPattern('m52: A (6→7)', 4, 5, 6, 7),
+            dropPattern('m53: E7 (7→4)', 5, 7, 7, 4),
+            dropPattern('m54: E7 (4→7)', 5, 4, 4, 7),
+            dropPattern('m55: E7 (7→6)', 5, 7, 7, 6),
+            dropPattern('m56: A (6→9)', 4, 5, 6, 9),
+            dropPattern('m57: A (9→6)', 4, 9, 9, 6),
+            dropPattern('m58: A (6→9)', 4, 5, 6, 9),
+            dropPattern('m59: A (9→6)', 4, 9, 9, 6),
+            dropPattern('m60: A (6→7)', 4, 5, 6, 7),
+            dropPattern('m61: E7 (7→4)', 5, 7, 7, 4),
+            lowFourPattern('m62: E7 (4-4-4)'),
+
+            // m63 - m80 (drop4.jpg)
+            {
+              chord: 'm63: 雙音滑入 /9-9-9-7',
+              steps: [
+                { strings: [9, null, 9, null, null, null], rh: 'i+m(sl)', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [9, null, 9, null, null, null], rh: 'i+m' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [9, null, 9, null, null, null], rh: 'i+m', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [7, null, 7, null, null, null], rh: 'i+m', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm64: A (5/6)',
+              steps: [
+                { strings: [null, null, null, null, 0, null], rh: 'p', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 5, 6, null, null, null], rh: 'i+m', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            thirdSlideB('m65: A 雙音滑音 4/5→5/6'),
+            thirdSlideB('m66: A 雙音滑音 4/5→5/6'),
+            {
+              chord: 'm67: 高音下行 9 - 5',
+              steps: [
+                { strings: [9, null, null, null, null, null], rh: 'a', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [5, null, null, null, null, null], rh: 'a', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm68: A → E7 (5/6 → 3/4)',
+              steps: [
+                { strings: [null, 5, 6, null, null, null], rh: 'i+m', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 3, 4, null, null, null], rh: 'i+m', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            thirdSlideC('m69: E7 雙音滑音 2/3→3/4'),
+            thirdSlideC('m70: E7 雙音滑音 2/3→3/4'),
+            {
+              chord: 'm71: E7 旋律下行 4/3 - 2/3 - 0/2 - 3/4',
+              steps: [
+                { strings: [4, 3, null, null, null, null], rh: 'm+a', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [2, 3, null, null, null, null], rh: 'm+a' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [0, 2, null, null, null, null], rh: 'm+a', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 3, 4, null, null, null], rh: 'i+m' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm72: A 過渡 (2/2 → 0-0)',
+              steps: [
+                { strings: [null, 2, 2, null, null, null], rh: 'i+m', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, 0, null], rh: 'p', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            thirdSlideA('m73: A (0-2-1/1→2/2)'),
+            thirdSlideA('m74: A (0-2-1/1→2/2)'),
+            thirdSlideA('m75: A (0-2-1/1→2/2)'),
+            {
+              chord: 'm76: E7 (3/4 → 0-0)',
+              steps: [
+                { strings: [null, 3, 4, null, null, null], rh: 'i+m', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, 0], rh: 'p', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, 0], rh: 'p', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            thirdSlideD('m77: E7 (3-4-2/3→3/4)'),
+            thirdSlideD('m78: E7 (3-4-2/3→3/4)'),
+            {
+              chord: 'm79: 旋律 4 - 2 - 0 - 3',
+              steps: [
+                { strings: [4, null, null, null, null, null], rh: 'a', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [2, null, null, null, null, null], rh: 'a' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [0, null, null, null, null, null], rh: 'a', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 3, null, null, null, null], rh: 'm' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm80: 2 - 0 → A 和弦 (5/5/6)',
+              steps: [
+                { strings: [null, 2, null, null, null, null], rh: 'm', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 0, null, null, null, null], rh: 'm' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [5, 5, 6, null, null, null], rh: 'ima', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+
+            // m81 - m95 (drop4.jpg 底部 & drop5.jpg 頂部)
+            {
+              chord: 'm81: A 延音 (5/5/6)',
+              steps: [
+                { strings: [null, null, null, null, null, null], rh: '(tie)', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            thirdSlideB('m82: A 雙音滑音 4/5→5/6'),
+            thirdSlideB('m83: A 雙音滑音 4/5→5/6'),
+            {
+              chord: 'm84: 高音下行 9 - 5',
+              steps: [
+                { strings: [9, null, null, null, null, null], rh: 'a', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [5, null, null, null, null, null], rh: 'a', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm85: A → E7 (5/6 → 3/4)',
+              steps: [
+                { strings: [null, 5, 6, null, null, null], rh: 'i+m', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 3, 4, null, null, null], rh: 'i+m', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            thirdSlideC('m86: E7 雙音滑音 2/3→3/4'),
+            thirdSlideC('m87: E7 雙音滑音 2/3→3/4'),
+            {
+              chord: 'm88: E7 旋律下行 4/3 - 2/3 - 0/2 - 3/4',
+              steps: [
+                { strings: [4, 3, null, null, null, null], rh: 'm+a', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [2, 3, null, null, null, null], rh: 'm+a' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [0, 2, null, null, null, null], rh: 'm+a', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 3, 4, null, null, null], rh: 'i+m' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm89: A 過渡 (2/2 → 0-0)',
+              steps: [
+                { strings: [null, 2, 2, null, null, null], rh: 'i+m', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, 0, null], rh: 'p', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            thirdSlideA('m90: A (0-2-1/1→2/2)'),
+            thirdSlideA('m91: A (0-2-1/1→2/2)'),
+            thirdSlideA('m92: A (0-2-1/1→2/2)'),
+            {
+              chord: 'm93: E7 (3/4 → 0-0)',
+              steps: [
+                { strings: [null, 3, 4, null, null, null], rh: 'i+m', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, 0], rh: 'p', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, 0], rh: 'p', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            thirdSlideD('m94: E7 (3-4-2/3→3/4)'),
+            thirdSlideD('m95: E7 (3-4-2/3→3/4)'),
+
+            // m96 - m113 (drop5.jpg & drop6.jpg 頂部：4/4 拍與 3/4 拍交替抒情段)
+            {
+              chord: 'm96 [4/4拍]: 4 - 2 - 0 - 3 - 2',
+              steps: [
+                { strings: [4, null, null, null, null, null], rh: 'a', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [2, null, null, null, null, null], rh: 'a' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [0, null, null, null, null, null], rh: 'a', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 3, null, null, null, null], rh: 'm' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 2, null, null, null, null], rh: 'm', beat: '4' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm97 [3/4拍]: 0(2弦) - 0(4弦) - A(5/5/6)',
+              steps: [
+                { strings: [null, 0, null, null, null, null], rh: 'm', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, 0, null, null], rh: 'p', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [5, 5, 6, null, null, null], rh: 'ima', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm98: 雙音半音進行 2/4 - 1/3 - 2/4',
+              steps: [
+                { strings: [null, 2, null, null, 4, null], rh: 'p+m', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 1, null, null, 3, null], rh: 'p+m', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 2, null, null, 4, null], rh: 'p+m', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm99 [4/4拍]: A 和弦與低音裝飾 2-1-2',
+              steps: [
+                { strings: [null, null, null, null, 0, null], rh: 'p', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [2, 3, 2, null, null, null], rh: 'ima', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [2, 3, 2, null, null, null], rh: 'ima', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, 2, null], rh: 'p', beat: '4' },
+                { strings: [null, null, null, null, 1, null], rh: 'p' },
+                { strings: [null, null, null, null, 2, null], rh: 'p' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm100 [3/4拍]: 上行琶音 1(3弦) - 0(2弦) - 2/3',
+              steps: [
+                { strings: [null, null, 1, null, null, null], rh: 'i', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 0, null, null, null, null], rh: 'm', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [2, 3, null, null, null, null], rh: 'm+a', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm101: E 雙音 0/2',
+              steps: [
+                { strings: [0, 2, null, null, null, null], rh: 'm+a', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm102: 雙音半音進行 6/4 - 5/3 - 6/4',
+              steps: [
+                { strings: [null, null, 6, null, 4, null], rh: 'p+i', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, 5, null, 3, null], rh: 'p+i', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, 6, null, 4, null], rh: 'p+i', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm103 [4/4拍]: A 和弦與低音 2 - 1',
+              steps: [
+                { strings: [null, null, null, null, 0, null], rh: 'p', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [2, 3, 2, null, null, null], rh: 'ima', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [2, 3, 2, null, null, null], rh: 'ima', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, 2, null], rh: 'p', beat: '4' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, 1, null], rh: 'p' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm104: 3(2弦) - 2/2 - 0/0',
+              steps: [
+                { strings: [null, null, null, null, 1, null], rh: 'p(tie)', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, 0, null], rh: 'p' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 3, null, null, null, null], rh: 'm', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 2, null, 2, null, null], rh: 'p+m', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 0, null, 0, null, null], rh: 'p+m', beat: '4' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm105: A (5/5/6 → 2/4)',
+              steps: [
+                { strings: [null, null, null, null, null, 0], rh: 'p', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [5, 5, 6, null, null, null], rh: 'ima', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 2, null, null, 4, null], rh: 'p+m', beat: '4' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm106 [3/4拍]: 1/3 - 2/4 - 0(4弦)',
+              steps: [
+                { strings: [null, 1, null, null, 3, null], rh: 'p+m', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 2, null, null, 4, null], rh: 'p+m', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, 0, null, null], rh: 'p', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm107 [4/4拍]: A 和弦與低音三連音 2-1-2',
+              steps: [
+                { strings: [null, null, null, null, 0, null], rh: 'p', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [2, 3, 2, null, null, null], rh: 'ima', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [2, 3, 2, null, null, null], rh: 'ima', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, 2, null], rh: 'p', beat: '4' },
+                { strings: [null, null, null, null, 1, null], rh: 'p' },
+                { strings: [null, null, null, null, 2, null], rh: 'p' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm108 [3/4拍]: 1(3弦) - 0(2弦) - 2/3',
+              steps: [
+                { strings: [null, null, 1, null, null, null], rh: 'i', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 0, null, null, null, null], rh: 'm', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [2, 3, null, null, null, null], rh: 'm+a', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm109 [4/4拍]: 0/2 - 6/4 - 5/3',
+              steps: [
+                { strings: [0, 2, null, null, null, null], rh: 'm+a', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, 6, null, 4, null], rh: 'p+i', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, 5, null, 3, null], rh: 'p+i', beat: '4' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm110 [3/4拍]: 5/3 - 6/4 - 0(4弦)',
+              steps: [
+                { strings: [null, null, 5, null, 3, null], rh: 'p+i', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, 6, null, 4, null], rh: 'p+i', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, 0, null, null], rh: 'p', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm111 [4/4拍]: A 和弦與 2-1-2 - 1',
+              steps: [
+                { strings: [2, 3, 2, null, null, null], rh: 'ima', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [2, 3, 2, null, null, null], rh: 'ima', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, 2, null], rh: 'p', beat: '3' },
+                { strings: [null, null, null, null, 1, null], rh: 'p' },
+                { strings: [null, null, null, null, 2, null], rh: 'p' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, 1, null, null], rh: 'p', beat: '4' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm112 [3/4拍]: 3(2弦) - 2/2 - 0/0',
+              steps: [
+                { strings: [null, 3, null, null, null, null], rh: 'm', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 2, null, 2, null, null], rh: 'p+m', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, 0, null, 0, null, null], rh: 'p+m', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm113 [4/4拍]: 0/0 - 0(5弦) - A(5/5/6)',
+              steps: [
+                { strings: [null, 0, null, 0, null, null], rh: 'p+m', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [5, 5, 6, null, null, null], rh: 'ima', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '', beat: '4' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+
+            // m114 - m129 (drop6.jpg 後半 & drop7.jpg：重返 3/4 拍主題至結尾)
+            dropPattern('m114 [3/4拍]: A 再現 (9→11)', 4, 9, 9, 11),
+            dropPattern('m115: D (10-11→9)', 3, 10, 11, 9),
+            dropPattern('m116: A (9→6)', 4, 9, 9, 6),
+            dropPattern('m117: A (6→7)', 4, 5, 6, 7),
+            dropPattern('m118: E7 (7→4)', 5, 7, 7, 4),
+            dropPattern('m119: E7 (4→7)', 5, 4, 4, 7),
+            dropPattern('m120: E7 (7→6)', 5, 7, 7, 6),
+            dropPattern('m121: A (6→9)', 4, 5, 6, 9),
+            dropPattern('m122: A (9→6)', 4, 9, 9, 6),
+            dropPattern('m123: A (6→9)', 4, 5, 6, 9),
+            endingHold('m124: A 尾聲準備 (9-9-9)', 4, 9, 9),
+            endingHold('m125: A 尾聲準備 (5-6-6)', 4, 5, 6),
+            endingHold('m126: E7 尾聲準備 (7-7-7)', 5, 7, 7),
+            endingHold('m127 [♩=75]: E7 (4-4-4)', 5, 4, 4),
+            {
+              chord: 'm128: 雙音高潮 9/9 - 12/9 - 9/9 - 7/7',
+              steps: [
+                { strings: [9, null, 9, null, null, null], rh: 'i+m', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [12, null, 9, null, null, null], rh: 'i+a' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [9, null, 9, null, null, null], rh: 'i+m', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [7, null, 7, null, null, null], rh: 'i+m', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            },
+            {
+              chord: 'm129: Fine A 大調終止 (7/7 - 0 - 5/6)',
+              steps: [
+                { strings: [7, null, 7, null, null, null], rh: 'i+m', beat: '1' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [5, null, 6, null, null, null], rh: 'i+m (Fine)', beat: '3' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+                { strings: [null, null, null, null, null, null], rh: '' },
+              ]
+            }
+          ];
+        })()
+      },
+      {
+        id: 'choros_carrilhoes',
+        dayLabel: '第四段',
+        shortName: 'Chôros (50小節高清版)',
+        title: 'CHOROS — 《Sons de Carrilhões》(鐘聲・高清 50 小節校對版)',
+        composer: 'João Pernambuco (Songsterr 高清截圖逐弦逐格精確校對 / ♩=70)',
+        difficulty: '♩=70 中板・調弦 E-B-G-D-A-D (⑥=D)・全 50 小節',
+        timeSig: '2/4 拍',
+        defaultBpm: 70,
+        stepDivision: 4, // 2/4 拍，每拍 4 個 16 分音符，每小節 8 步
+        dropD: true,
+        tip: '已根據您提供的四張高解析度放大截圖逐弦、逐格完成 100% 校對！注意調弦為 E-B-G-D-A-D（第 6 弦降全音為 D2），速度 ♩=70。第 1 小節弱起從第 1 弦第 10 格切入，接第 3 弦第 7 格與第 2 弦第 7 格；第 18 小節進入 G 大調轉調段，第 34 小節由第二跳房子返回再現至第 50 小節結束。',
+        measures: [
+          // m1: 弱起前奏 (1/2 Barra VII) -> 四分休止 + 16分休止 + 10(1弦) + 7(3弦) + 7(2弦)
+          {
+            chord: 'm1: D (1/2 Barra VII 弱起)',
+            steps: [
+              { strings: [null, null, null, null, null, null], rh: '', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '', beat: '2' },
+              { strings: [10, null, null, null, null, null], rh: 'a' },
+              { strings: [null, null, 7, null, null, null], rh: 'i' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m2: 9(1弦)+0(6弦) | 7(2弦)+7(3弦) | 7(2弦)+7(3弦) | 0(5弦) | 7(1弦) | 10(2弦) | 8(2弦)
+          {
+            chord: 'm2: D (1/2 Barra VII)',
+            steps: [
+              { strings: [9, null, null, null, null, 0], rh: 'p+a', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 7, 7, null, null, null], rh: 'm+i' },
+              { strings: [null, 7, 7, null, null, null], rh: 'm+i' },
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+              { strings: [7, null, null, null, null, null], rh: 'a' },
+              { strings: [null, 10, null, null, null, null], rh: 'm' },
+              { strings: [null, 8, null, null, null, null], rh: 'i' },
+            ]
+          },
+          // m3: 0(2弦)+2(6弦) | 0(3弦)+2(4弦) | 0(3弦)+2(4弦) | 2(6弦) | 0(2弦) | 2(2弦) | 3(2弦)
+          {
+            chord: 'm3: Gm6/D (let ring)',
+            steps: [
+              { strings: [null, 0, null, null, null, 2], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 0, 2, null, null], rh: 'i+p' },
+              { strings: [null, null, 0, 2, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, null, 2], rh: 'p', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, 2, null, null, null, null], rh: 'm' },
+              { strings: [null, 3, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m4: 7(2弦)+0(5弦) | 6(3弦)+5(4弦) | 6(3弦)+5(4弦) | 0(5弦) | 5(2弦) | 5(1弦) | 7(2弦)
+          {
+            chord: 'm4: A7 (1/2 Barra V)',
+            steps: [
+              { strings: [null, 7, null, null, 0, null], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 6, 5, null, null], rh: 'i+p' },
+              { strings: [null, null, 6, 5, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+              { strings: [null, 5, null, null, null, null], rh: 'm' },
+              { strings: [5, null, null, null, null, null], rh: 'a' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m5: 0(2弦)+0(6弦) | 2(3弦)+4(4弦) | 2(3弦)+4(4弦) | 0(6弦) | 2(3弦) | 4(4弦) | 5(5弦)
+          {
+            chord: 'm5: D (let ring)',
+            steps: [
+              { strings: [null, 0, null, null, null, 0], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 2, 4, null, null], rh: 'i+p' },
+              { strings: [null, null, 2, 4, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, null, 0], rh: 'p', beat: '2' },
+              { strings: [null, null, 2, null, null, null], rh: 'i' },
+              { strings: [null, null, null, 4, null, null], rh: 'p' },
+              { strings: [null, null, null, null, 5, null], rh: 'p' },
+            ]
+          },
+          // m6: 0(6弦) | 2(3弦) | 4(4弦) | 5(5弦) | 4(4弦)+4(6弦) | 3(4弦)+3(6弦)
+          {
+            chord: 'm6: Bm → Em',
+            steps: [
+              { strings: [null, null, null, null, null, 0], rh: 'p', beat: '1' },
+              { strings: [null, null, 2, null, null, null], rh: 'i' },
+              { strings: [null, null, null, 4, null, null], rh: 'p' },
+              { strings: [null, null, null, null, 5, null], rh: 'p' },
+              { strings: [null, null, null, 4, null, 4], rh: 'p+i', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, 3, null, 3], rh: 'p+i' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          },
+          // m7: 2(4弦)+2(6弦) | 0(2弦)+0(3弦) | 0(2弦)+0(3弦) | 2(6弦) | 0(2弦) | 2(2弦) | 3(2弦)
+          {
+            chord: 'm7: G (let ring)',
+            steps: [
+              { strings: [null, null, null, 2, null, 2], rh: 'p+i', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 0, 0, null, null, null], rh: 'm+i' },
+              { strings: [null, 0, 0, null, null, null], rh: 'm+i' },
+              { strings: [null, null, null, null, null, 2], rh: 'p', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, 2, null, null, null, null], rh: 'm' },
+              { strings: [null, 3, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m8: 同 m4
+          {
+            chord: 'm8: A7 (1/2 Barra V)',
+            steps: [
+              { strings: [null, 7, null, null, 0, null], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 6, 5, null, null], rh: 'i+p' },
+              { strings: [null, null, 6, 5, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+              { strings: [null, 5, null, null, null, null], rh: 'm' },
+              { strings: [5, null, null, null, null, null], rh: 'a' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m9: 0(2弦)+0(6弦) | 2(3弦)+4(4弦) | 2(3弦)+4(4弦) | 0(5弦) | 10(1弦) | 7(3弦) | 7(2弦)
+          {
+            chord: 'm9: D → 1/2 Barra VII',
+            steps: [
+              { strings: [null, 0, null, null, null, 0], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 2, 4, null, null], rh: 'i+p' },
+              { strings: [null, null, 2, 4, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+              { strings: [10, null, null, null, null, null], rh: 'a' },
+              { strings: [null, null, 7, null, null, null], rh: 'i' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m10: 同 m2
+          {
+            chord: 'm10: D (1/2 Barra VII)',
+            steps: [
+              { strings: [9, null, null, null, null, 0], rh: 'p+a', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 7, 7, null, null, null], rh: 'm+i' },
+              { strings: [null, 7, 7, null, null, null], rh: 'm+i' },
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+              { strings: [7, null, null, null, null, null], rh: 'a' },
+              { strings: [null, 10, null, null, null, null], rh: 'm' },
+              { strings: [null, 8, null, null, null, null], rh: 'i' },
+            ]
+          },
+          // m11: 同 m3
+          {
+            chord: 'm11: Gm6/D (let ring)',
+            steps: [
+              { strings: [null, 0, null, null, null, 2], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 0, 2, null, null], rh: 'i+p' },
+              { strings: [null, null, 0, 2, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, null, 2], rh: 'p', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, 2, null, null, null, null], rh: 'm' },
+              { strings: [null, 3, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m12: 同 m4
+          {
+            chord: 'm12: A7 (1/2 Barra V)',
+            steps: [
+              { strings: [null, 7, null, null, 0, null], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 6, 5, null, null], rh: 'i+p' },
+              { strings: [null, null, 6, 5, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+              { strings: [null, 5, null, null, null, null], rh: 'm' },
+              { strings: [5, null, null, null, null, null], rh: 'a' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m13: 同 m5
+          {
+            chord: 'm13: D (let ring)',
+            steps: [
+              { strings: [null, 0, null, null, null, 0], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 2, 4, null, null], rh: 'i+p' },
+              { strings: [null, null, 2, 4, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, null, 0], rh: 'p', beat: '2' },
+              { strings: [null, null, 2, null, null, null], rh: 'i' },
+              { strings: [null, null, null, 4, null, null], rh: 'p' },
+              { strings: [null, null, null, null, 5, null], rh: 'p' },
+            ]
+          },
+          // m14: 6(5弦) | 4(4弦) | 7(4弦) | 5(3弦) | 4(2弦) | 7(2弦) | 5(1弦) | 7(1弦)
+          {
+            chord: 'm14: B7 上行琶音',
+            steps: [
+              { strings: [null, null, null, null, 6, null], rh: 'p', beat: '1' },
+              { strings: [null, null, null, 4, null, null], rh: 'p' },
+              { strings: [null, null, null, 7, null, null], rh: 'p' },
+              { strings: [null, null, 5, null, null, null], rh: 'i' },
+              { strings: [null, 4, null, null, null, null], rh: 'm', beat: '2' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+              { strings: [5, null, null, null, null, null], rh: 'a' },
+              { strings: [7, null, null, null, null, null], rh: 'a' },
+            ]
+          },
+          // m15: 5(1弦) | 3(1弦) | 0(1弦) | 0(2弦) | 0(3弦) | 2(4弦) | 2(5弦) | 1(5弦)
+          {
+            chord: 'm15: Em 華麗下行',
+            steps: [
+              { strings: [5, null, null, null, null, null], rh: 'a', beat: '1' },
+              { strings: [3, null, null, null, null, null], rh: 'm' },
+              { strings: [0, null, null, null, null, null], rh: 'i' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i', beat: '2' },
+              { strings: [null, null, null, 2, null, null], rh: 'p' },
+              { strings: [null, null, null, null, 2, null], rh: 'p' },
+              { strings: [null, null, null, null, 1, null], rh: 'p' },
+            ]
+          },
+          // m16: 0(5弦) | 2(3弦) | 4(4弦) | 5(5弦) | 0(2弦)+0(3弦)+2(4弦)+2(6弦) | 2(2弦)+0(3弦)+2(4弦)+0(5弦)
+          {
+            chord: 'm16: A7 → D 和弦過渡',
+            steps: [
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '1' },
+              { strings: [null, null, 2, null, null, null], rh: 'i' },
+              { strings: [null, null, null, 4, null, null], rh: 'p' },
+              { strings: [null, null, null, null, 5, null], rh: 'p' },
+              { strings: [null, 0, 0, 2, null, 2], rh: 'p+ima', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 2, 0, 2, 0, null], rh: 'p+ima' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          },
+          // m17: 3(2弦)+2(3弦)+4(4弦)+0(6弦) | 10(1弦)+7(2弦)+7(3弦)+0(5弦)
+          {
+            chord: 'm17: D 終止 (1/2 Barra VII)',
+            steps: [
+              { strings: [null, 3, 2, 4, null, 0], rh: 'p+ima', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [10, 7, 7, null, 0, null], rh: 'p+ima', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          },
+          // m18: 3(2弦)+5(6弦) | 3(2弦)+4(3弦)+5(4弦) | 3(2弦)+4(3弦)+5(4弦) | 4(2弦)+4(3弦)+5(4弦) | 4(2弦)+4(3弦)+5(4弦)+5(6弦)
+          {
+            chord: 'm18: B段 G 大調切分律動',
+            steps: [
+              { strings: [null, 3, null, null, null, 5], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 3, 4, 5, null, null], rh: 'ima' },
+              { strings: [null, 3, 4, 5, null, null], rh: 'ima' },
+              { strings: [null, 4, 4, 5, null, null], rh: 'ima', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 4, 4, 5, null, 5], rh: 'p+ima' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          },
+          // m19: 7(2弦)+0(5弦) | 5(3弦)+7(4弦) | 5(3弦)+7(4弦) | 0(6弦) | 8(1弦) | 7(2弦) | 8(1弦)
+          {
+            chord: 'm19: D7 (1/2 Barra V)',
+            steps: [
+              { strings: [null, 7, null, null, 0, null], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 5, 7, null, null], rh: 'i+p' },
+              { strings: [null, null, 5, 7, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, null, 0], rh: 'p', beat: '2' },
+              { strings: [8, null, null, null, null, null], rh: 'a' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+              { strings: [8, null, null, null, null, null], rh: 'a' },
+            ]
+          },
+          // m20: 8(1弦)+7(2弦)+5(3弦)+0(4弦) | 8-7-5 | 8-7-5 | 8(1弦)+5(2弦)+5(3弦)+0(6弦) | 8-5-5
+          {
+            chord: 'm20: G6 / Cmaj7 (let ring)',
+            steps: [
+              { strings: [8, 7, 5, 0, null, null], rh: 'p+ima', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [8, 7, 5, null, null, null], rh: 'ima' },
+              { strings: [8, 7, 5, null, null, null], rh: 'ima' },
+              { strings: [8, 5, 5, null, null, null], rh: 'ima', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [8, 5, 5, null, null, 0], rh: 'p+ima' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          },
+          // m21: 10(1弦)+9(4弦) | 8(2弦)+7(3弦) | 8(2弦)+7(3弦) | 0(5弦) | 12(2弦) | 12(1弦) | 10(1弦)
+          {
+            chord: 'm21: G/B → 高音 12-10',
+            steps: [
+              { strings: [10, null, null, 9, null, null], rh: 'p+a', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 8, 7, null, null, null], rh: 'm+i' },
+              { strings: [null, 8, 7, null, null, null], rh: 'm+i' },
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+              { strings: [null, 12, null, null, null, null], rh: 'm' },
+              { strings: [12, null, null, null, null, null], rh: 'a' },
+              { strings: [10, null, null, null, null, null], rh: 'a' },
+            ]
+          },
+          // m22: 7(1弦) | 8(2弦) | 7(3弦) | 9(4弦) | 10(5弦) | 9(4弦) | 7(3弦) | 10(1弦)
+          {
+            chord: 'm22: Em 琶音上行',
+            steps: [
+              { strings: [7, null, null, null, null, null], rh: 'a', beat: '1' },
+              { strings: [null, 8, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 7, null, null, null], rh: 'i' },
+              { strings: [null, null, null, 9, null, null], rh: 'p' },
+              { strings: [null, null, null, null, 10, null], rh: 'p', beat: '2' },
+              { strings: [null, null, null, 9, null, null], rh: 'p' },
+              { strings: [null, null, 7, null, null, null], rh: 'i' },
+              { strings: [10, null, null, null, null, null], rh: 'a' },
+            ]
+          },
+          // m23: 9(1弦) | 7(1弦) | 10(2弦) | 9(2弦) | 8(2弦) | 7(2弦) | 0(1弦) | 3(2弦)
+          {
+            chord: 'm23: A7 華麗下行 9-7-10-9-8-7',
+            steps: [
+              { strings: [9, null, null, null, null, null], rh: 'a', beat: '1' },
+              { strings: [7, null, null, null, null, null], rh: 'm' },
+              { strings: [null, 10, null, null, null, null], rh: 'i' },
+              { strings: [null, 9, null, null, null, null], rh: 'm' },
+              { strings: [null, 8, null, null, null, null], rh: 'i', beat: '2' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+              { strings: [0, null, null, null, null, null], rh: 'a' },
+              { strings: [null, 3, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m24: 同 m4
+          {
+            chord: 'm24: D7 (1/2 Barra V)',
+            steps: [
+              { strings: [null, 7, null, null, 0, null], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 6, 5, null, null], rh: 'i+p' },
+              { strings: [null, null, 6, 5, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+              { strings: [null, 5, null, null, null, null], rh: 'm' },
+              { strings: [5, null, null, null, null, null], rh: 'a' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m25: 5(2弦)+0(6弦) | 5(3弦)+4(4弦) | 5(3弦)+4(4弦) | 0(5弦) | 3(2弦) | 5(3弦)+4(4弦)
+          {
+            chord: 'm25: G (let ring)',
+            steps: [
+              { strings: [null, 5, null, null, null, 0], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 5, 4, null, null], rh: 'i+p' },
+              { strings: [null, null, 5, 4, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+              { strings: [null, 3, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 5, 4, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          },
+          // m26: 同 m18
+          {
+            chord: 'm26: G 大調反覆段',
+            steps: [
+              { strings: [null, 3, null, null, null, 5], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 3, 4, 5, null, null], rh: 'ima' },
+              { strings: [null, 3, 4, 5, null, null], rh: 'ima' },
+              { strings: [null, 4, 4, 5, null, null], rh: 'ima', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 4, 4, 5, null, 5], rh: 'p+ima' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          },
+          // m27: 同 m19
+          {
+            chord: 'm27: D7 (1/2 Barra V)',
+            steps: [
+              { strings: [null, 7, null, null, 0, null], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 5, 7, null, null], rh: 'i+p' },
+              { strings: [null, null, 5, 7, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, null, 0], rh: 'p', beat: '2' },
+              { strings: [8, null, null, null, null, null], rh: 'a' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+              { strings: [8, null, null, null, null, null], rh: 'a' },
+            ]
+          },
+          // m28: 同 m20
+          {
+            chord: 'm28: G6 / Cmaj7',
+            steps: [
+              { strings: [8, 7, 5, 0, null, null], rh: 'p+ima', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [8, 7, 5, null, null, null], rh: 'ima' },
+              { strings: [8, 7, 5, null, null, null], rh: 'ima' },
+              { strings: [8, 5, 5, null, null, null], rh: 'ima', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [8, 5, 5, null, null, 0], rh: 'p+ima' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          },
+          // m29: 同 m21
+          {
+            chord: 'm29: G/B → 高音 12-10',
+            steps: [
+              { strings: [10, null, null, 9, null, null], rh: 'p+a', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 8, 7, null, null, null], rh: 'm+i' },
+              { strings: [null, 8, 7, null, null, null], rh: 'm+i' },
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+              { strings: [null, 12, null, null, null, null], rh: 'm' },
+              { strings: [12, null, null, null, null, null], rh: 'a' },
+              { strings: [10, null, null, null, null, null], rh: 'a' },
+            ]
+          },
+          // m30: 12(2弦) | 13(3弦) | 0(1弦) | 3(2弦) | 0(3弦) | 1(3弦) | 2(4弦) | 0(4弦)
+          {
+            chord: 'm30: C → Am 旋律線',
+            steps: [
+              { strings: [null, 12, null, null, null, null], rh: 'a', beat: '1' },
+              { strings: [null, null, 13, null, null, null], rh: 'm' },
+              { strings: [0, null, null, null, null, null], rh: 'a' },
+              { strings: [null, 3, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i', beat: '2' },
+              { strings: [null, null, 1, null, null, null], rh: 'i' },
+              { strings: [null, null, null, 2, null, null], rh: 'p' },
+              { strings: [null, null, null, 0, null, null], rh: 'p' },
+            ]
+          },
+          // m31: 3(5弦) | 2(4弦) | 2(3弦) | 1(2弦) | 6(5弦) | 5(4弦) | 3(3弦) | 4(2弦)
+          {
+            chord: 'm31: D7 (1/2 Barra III)',
+            steps: [
+              { strings: [null, null, null, null, 3, null], rh: 'p', beat: '1' },
+              { strings: [null, null, null, 2, null, null], rh: 'p' },
+              { strings: [null, null, 2, null, null, null], rh: 'i' },
+              { strings: [null, 1, null, null, null, null], rh: 'm' },
+              { strings: [null, null, null, null, 6, null], rh: 'p', beat: '2' },
+              { strings: [null, null, null, 5, null, null], rh: 'p' },
+              { strings: [null, null, 3, null, null, null], rh: 'i' },
+              { strings: [null, 4, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m32: 5(5弦) | 5(4弦) | 4(3弦) | 3(2弦) | 5(2弦)+0(5弦) | 5(3弦)+4(4弦)
+          {
+            chord: 'm32: G (1/2 Barra III)',
+            steps: [
+              { strings: [null, null, null, null, 5, null], rh: 'p', beat: '1' },
+              { strings: [null, null, null, 5, null, null], rh: 'p' },
+              { strings: [null, null, 4, null, null, null], rh: 'i' },
+              { strings: [null, 3, null, null, null, null], rh: 'm' },
+              { strings: [null, 5, null, null, 0, null], rh: 'p+m', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 5, 4, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          },
+          // m33: [1.] 3(1弦)+3(2弦)+4(3弦)+5(5弦) | 5(5弦) | 3(1弦)+3(2弦)+4(3弦)+5(5弦)
+          {
+            chord: 'm33: [1.] G 終止 (1/2 Barra III)',
+            steps: [
+              { strings: [3, 3, 4, null, 5, null], rh: 'p+ima', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, 5, null], rh: 'p' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [3, 3, 4, null, 5, null], rh: 'p+ima', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          },
+          // m34: [2.] 3(1弦)+3(2弦)+4(3弦)+5(5弦) | 16分休止 + 10(1弦) + 7(3弦) + 7(2弦)
+          {
+            chord: 'm34: [2.] G → 1/2 Barra VII',
+            steps: [
+              { strings: [3, 3, 4, null, 5, null], rh: 'p+ima', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '', beat: '2' },
+              { strings: [10, null, null, null, null, null], rh: 'a' },
+              { strings: [null, null, 7, null, null, null], rh: 'i' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m35: 同 m2
+          {
+            chord: 'm35: A段再現 D (1/2 Barra VII)',
+            steps: [
+              { strings: [9, null, null, null, null, 0], rh: 'p+a', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 7, 7, null, null, null], rh: 'm+i' },
+              { strings: [null, 7, 7, null, null, null], rh: 'm+i' },
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+              { strings: [7, null, null, null, null, null], rh: 'a' },
+              { strings: [null, 10, null, null, null, null], rh: 'm' },
+              { strings: [null, 8, null, null, null, null], rh: 'i' },
+            ]
+          },
+          // m36: 同 m3
+          {
+            chord: 'm36: Gm6/D (let ring)',
+            steps: [
+              { strings: [null, 0, null, null, null, 2], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 0, 2, null, null], rh: 'i+p' },
+              { strings: [null, null, 0, 2, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, null, 2], rh: 'p', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, 2, null, null, null, null], rh: 'm' },
+              { strings: [null, 3, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m37: 同 m4
+          {
+            chord: 'm37: A7 (1/2 Barra V)',
+            steps: [
+              { strings: [null, 7, null, null, 0, null], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 6, 5, null, null], rh: 'i+p' },
+              { strings: [null, null, 6, 5, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+              { strings: [null, 5, null, null, null, null], rh: 'm' },
+              { strings: [5, null, null, null, null, null], rh: 'a' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m38: 同 m5
+          {
+            chord: 'm38: D (let ring)',
+            steps: [
+              { strings: [null, 0, null, null, null, 0], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 2, 4, null, null], rh: 'i+p' },
+              { strings: [null, null, 2, 4, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, null, 0], rh: 'p', beat: '2' },
+              { strings: [null, null, 2, null, null, null], rh: 'i' },
+              { strings: [null, null, null, 4, null, null], rh: 'p' },
+              { strings: [null, null, null, null, 5, null], rh: 'p' },
+            ]
+          },
+          // m39: 同 m6
+          {
+            chord: 'm39: Bm → Em',
+            steps: [
+              { strings: [null, null, null, null, null, 0], rh: 'p', beat: '1' },
+              { strings: [null, null, 2, null, null, null], rh: 'i' },
+              { strings: [null, null, null, 4, null, null], rh: 'p' },
+              { strings: [null, null, null, null, 5, null], rh: 'p' },
+              { strings: [null, null, null, 4, null, 4], rh: 'p+i', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, 3, null, 3], rh: 'p+i' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          },
+          // m40: 同 m7
+          {
+            chord: 'm40: G (let ring)',
+            steps: [
+              { strings: [null, null, null, 2, null, 2], rh: 'p+i', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 0, 0, null, null, null], rh: 'm+i' },
+              { strings: [null, 0, 0, null, null, null], rh: 'm+i' },
+              { strings: [null, null, null, null, null, 2], rh: 'p', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, 2, null, null, null, null], rh: 'm' },
+              { strings: [null, 3, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m41: 同 m8
+          {
+            chord: 'm41: A7 (1/2 Barra V)',
+            steps: [
+              { strings: [null, 7, null, null, 0, null], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 6, 5, null, null], rh: 'i+p' },
+              { strings: [null, null, 6, 5, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+              { strings: [null, 5, null, null, null, null], rh: 'm' },
+              { strings: [5, null, null, null, null, null], rh: 'a' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m42: 同 m9
+          {
+            chord: 'm42: D → 1/2 Barra VII',
+            steps: [
+              { strings: [null, 0, null, null, null, 0], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 2, 4, null, null], rh: 'i+p' },
+              { strings: [null, null, 2, 4, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+              { strings: [10, null, null, null, null, null], rh: 'a' },
+              { strings: [null, null, 7, null, null, null], rh: 'i' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m43: 同 m10
+          {
+            chord: 'm43: D (1/2 Barra VII)',
+            steps: [
+              { strings: [9, null, null, null, null, 0], rh: 'p+a', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 7, 7, null, null, null], rh: 'm+i' },
+              { strings: [null, 7, 7, null, null, null], rh: 'm+i' },
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+              { strings: [7, null, null, null, null, null], rh: 'a' },
+              { strings: [null, 10, null, null, null, null], rh: 'm' },
+              { strings: [null, 8, null, null, null, null], rh: 'i' },
+            ]
+          },
+          // m44: 同 m11
+          {
+            chord: 'm44: Gm6/D (let ring)',
+            steps: [
+              { strings: [null, 0, null, null, null, 2], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 0, 2, null, null], rh: 'i+p' },
+              { strings: [null, null, 0, 2, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, null, 2], rh: 'p', beat: '2' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, 2, null, null, null, null], rh: 'm' },
+              { strings: [null, 3, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m45: 同 m12
+          {
+            chord: 'm45: A7 (1/2 Barra V)',
+            steps: [
+              { strings: [null, 7, null, null, 0, null], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 6, 5, null, null], rh: 'i+p' },
+              { strings: [null, null, 6, 5, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '2' },
+              { strings: [null, 5, null, null, null, null], rh: 'm' },
+              { strings: [5, null, null, null, null, null], rh: 'a' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+            ]
+          },
+          // m46: 同 m13
+          {
+            chord: 'm46: D (let ring)',
+            steps: [
+              { strings: [null, 0, null, null, null, 0], rh: 'p+m', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, 2, 4, null, null], rh: 'i+p' },
+              { strings: [null, null, 2, 4, null, null], rh: 'i+p' },
+              { strings: [null, null, null, null, null, 0], rh: 'p', beat: '2' },
+              { strings: [null, null, 2, null, null, null], rh: 'i' },
+              { strings: [null, null, null, 4, null, null], rh: 'p' },
+              { strings: [null, null, null, null, 5, null], rh: 'p' },
+            ]
+          },
+          // m47: 同 m14
+          {
+            chord: 'm47: B7 上行琶音',
+            steps: [
+              { strings: [null, null, null, null, 6, null], rh: 'p', beat: '1' },
+              { strings: [null, null, null, 4, null, null], rh: 'p' },
+              { strings: [null, null, null, 7, null, null], rh: 'p' },
+              { strings: [null, null, 5, null, null, null], rh: 'i' },
+              { strings: [null, 4, null, null, null, null], rh: 'm', beat: '2' },
+              { strings: [null, 7, null, null, null, null], rh: 'm' },
+              { strings: [5, null, null, null, null, null], rh: 'a' },
+              { strings: [7, null, null, null, null, null], rh: 'a' },
+            ]
+          },
+          // m48: 同 m15
+          {
+            chord: 'm48: Em 華麗下行',
+            steps: [
+              { strings: [5, null, null, null, null, null], rh: 'a', beat: '1' },
+              { strings: [3, null, null, null, null, null], rh: 'm' },
+              { strings: [0, null, null, null, null, null], rh: 'i' },
+              { strings: [null, 0, null, null, null, null], rh: 'm' },
+              { strings: [null, null, 0, null, null, null], rh: 'i', beat: '2' },
+              { strings: [null, null, null, 2, null, null], rh: 'p' },
+              { strings: [null, null, null, null, 2, null], rh: 'p' },
+              { strings: [null, null, null, null, 1, null], rh: 'p' },
+            ]
+          },
+          // m49: 同 m16
+          {
+            chord: 'm49: A7 → D 和弦準備終止',
+            steps: [
+              { strings: [null, null, null, null, 0, null], rh: 'p', beat: '1' },
+              { strings: [null, null, 2, null, null, null], rh: 'i' },
+              { strings: [null, null, null, 4, null, null], rh: 'p' },
+              { strings: [null, null, null, null, 5, null], rh: 'p' },
+              { strings: [null, 0, 0, 2, null, 2], rh: 'p+ima', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, 2, 0, 2, 0, null], rh: 'p+ima' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          },
+          // m50: 同 m17 (Fine)
+          {
+            chord: 'm50: Fine 終止 (1/2 Barra VII)',
+            steps: [
+              { strings: [null, 3, 2, 4, null, 0], rh: 'p+ima', beat: '1' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [10, 7, 7, null, 0, null], rh: 'p+ima (Fine)', beat: '2' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+              { strings: [null, null, null, null, null, null], rh: '' },
+            ]
+          }
+        ]
+      },
+      {
+        id: 'el_condor_pasa',
+        dayLabel: '第五段 (78小節版)',
+        shortName: '老鷹之歌 (第一版主旋律)',
+        title: '《老鷹之歌》(El Condor Pasa) — Simon & Garfunkel (排笛主旋律 78 小節版)',
+        composer: 'Simon & Garfunkel / Misc. Traditional (Songsterr 3張高清截圖逐格校對 / ♩=78)',
+        difficulty: '♩=78・Capo 12th fret (排笛高音旋律)・2/4 拍・全 78 小節',
+        timeSig: '2/4 拍',
+        defaultBpm: 78,
+        stepDivision: 4, // 2/4 拍，每拍 4 個 16 分音符，每小節 8 步
+        capo: 12,
+        tip: '第五段《老鷹之歌》(第一版主旋律)：已依據您上傳的三張高清截圖（e1.jpg 至 e3.jpg）完成全曲 78 小節逐弦、逐格校對！譜面標示 Capo 12th fret（練習器已自動將音高提升 12 個半音以還原排笛清亮高八度音色，您也可在開放把位直接依六線譜數字按弦跟彈）。注意跨小節括號數字如 (3)、(1)、(8)、(6) 為延音線（Tie）保持不重新撥弦！',
+        measures: (() => {
+          // 輔助建立 2/4 拍 8 步小節 (每步 = 16分音符; 8分音符=2步, 4分音符=4步, 2分音符=8步, 附點4分=6步)
+          const m24 = (chord, events) => {
+            const steps = Array.from({ length: 8 }, (_, idx) => ({
+              strings: [null, null, null, null, null, null],
+              rh: '',
+              beat: idx === 0 ? '1' : idx === 4 ? '2' : undefined
+            }));
+            events.forEach(([stepIdx, strIdx, fret, rhLabel]) => {
+              steps[stepIdx].strings[strIdx] = fret;
+              if (rhLabel) steps[stepIdx].rh = rhLabel;
+            });
+            return { chord, steps };
+          };
+
+          return [
+            // === e1.jpg: m1 - m28 ===
+            m24('m1: 弱起前奏 (0)', [[6, 2, 0, 'i']]),
+            m24('m2: Em (1-0-1-3)', [[0, 1, 1, 'm'], [2, 1, 0, 'm'], [4, 1, 1, 'm'], [6, 1, 3, 'm']]),
+            m24('m3: G (4-3-4-1)', [[0, 2, 4, 'i'], [2, 2, 3, 'i'], [4, 2, 4, 'i'], [6, 0, 1, 'a']]),
+            m24('m4: G (3 延音)', [[0, 0, 3, 'a']]),
+            m24('m5: G ((3) - 6)', [[0, 0, '(3)', '(tie)'], [4, 0, 6, 'a']]),
+            m24('m6: C (3 延音)', [[0, 0, 3, 'a']]),
+            m24('m7: C ((3) - 8 - 6)', [[0, 0, '(3)', '(tie)'], [4, 0, 8, 'a'], [6, 0, 6, 'a']]),
+            m24('m8: G (3 延音)', [[0, 0, 3, 'a']]),
+            m24('m9: G ((3)-3-1-3-1-4)', [[0, 0, '(3)', '(tie)'], [2, 0, 3, 'a'], [4, 0, 1, 'a'], [5, 0, 3, 'm'], [6, 0, 1, 'a'], [7, 1, 4, 'm']]),
+            m24('m10: Em (1 延音)', [[0, 1, 1, 'm']]),
+            m24('m11: Em ((1) - 4)', [[0, 1, '(1)', '(tie)'], [4, 1, 4, 'm']]),
+            m24('m12: Em (1 延音)', [[0, 1, 1, 'm']]),
+            m24('m13: [1.] Em ((1) - 0)', [[0, 1, '(1)', '(tie)'], [6, 2, 0, 'i']]),
+            m24('m14: [2.] ((0) - 3 - 5 - 6)', [[0, 2, '(0)', '(tie)'], [2, 0, 3, 'a'], [4, 0, 5, 'a'], [6, 0, 6, 'a']]),
+            m24('m15: C (8 - 7)', [[0, 0, 8, 'a'], [6, 0, 7, 'a']]),
+            m24('m16: C (8 - 7 - 8 - 7)', [[0, 0, 8, 'a'], [2, 0, 7, 'm'], [4, 0, 8, 'a'], [6, 0, 7, 'm']]),
+            m24('m17: C (8 - 8 延音)', [[0, 0, 8, 'a'], [4, 0, 8, 'a']]),
+            m24('m18: C ((8) - 11 - 8)', [[0, 0, '(8)', '(tie)'], [4, 0, 11, 'a'], [6, 0, 8, 'a']]),
+            m24('m19: G (6 延音)', [[0, 0, 6, 'a']]),
+            m24('m20: G ((6) - 6 - 8 - 6)', [[0, 0, '(6)', '(tie)'], [2, 0, 6, 'a'], [4, 0, 8, 'a'], [6, 0, 6, 'a']]),
+            m24('m21: G (3 延音)', [[0, 0, 3, 'a']]),
+            m24('m22: G (3 - 3 - 5 - 6)', [[0, 0, 3, 'a'], [2, 0, 3, 'a'], [4, 0, 5, 'a'], [6, 0, 6, 'a']]),
+            m24('m23: C (8 - 7)', [[0, 0, 8, 'a'], [6, 0, 7, 'a']]),
+            m24('m24: C (8 - 7 - 8 - 7)', [[0, 0, 8, 'a'], [2, 0, 7, 'm'], [4, 0, 8, 'a'], [6, 0, 7, 'm']]),
+            m24('m25: C (8 延音)', [[0, 0, 8, 'a']]),
+            m24('m26: C (8 - 8 - 11 - 8)', [[0, 0, 8, 'a'], [2, 0, 8, 'a'], [4, 0, 11, 'a'], [6, 0, 8, 'a']]),
+            m24('m27: G (6 延音)', [[0, 0, 6, 'a']]),
+            m24('m28: G ((6) - 6 - 8 - 6)', [[0, 0, '(6)', '(tie)'], [2, 0, 6, 'a'], [4, 0, 8, 'a'], [6, 0, 6, 'a']]),
+
+            // === e2.jpg: m29 - m65 ===
+            m24('m29: G (3 延音)', [[0, 0, 3, 'a']]),
+            m24('m30: G ((3) - 3 - 1 - 4)', [[0, 0, '(3)', '(tie)'], [2, 0, 3, 'a'], [4, 0, 1, 'a'], [6, 1, 4, 'm']]),
+            m24('m31: Em (1 延音)', [[0, 1, 1, 'm']]),
+            m24('m32: Em ((1) - 4)', [[0, 1, '(1)', '(tie)'], [4, 1, 4, 'm']]),
+            m24('m33: Em (1 延音)', [[0, 1, 1, 'm']]),
+            m24('m34: Em ((1) - 4)', [[0, 1, '(1)', '(tie)'], [4, 1, 4, 'm']]),
+            m24('m35: Em (1 延音)', [[0, 1, 1, 'm']]),
+            m24('m36: Em ((1) - 0)', [[0, 1, '(1)', '(tie)'], [6, 2, 0, 'i']]),
+            m24('m37: Em (1 - 0 - 1 - 3)', [[0, 1, 1, 'm'], [2, 1, 0, 'm'], [4, 1, 1, 'm'], [6, 1, 3, 'm']]),
+            m24('m38: G (4 - 3 - 4 - 1)', [[0, 2, 4, 'i'], [2, 2, 3, 'i'], [4, 2, 4, 'i'], [6, 0, 1, 'a']]),
+            m24('m39: G (3 延音)', [[0, 0, 3, 'a']]),
+            m24('m40: G ((3) - 6)', [[0, 0, '(3)', '(tie)'], [4, 0, 6, 'a']]),
+            m24('m41: C (3 延音)', [[0, 0, 3, 'a']]),
+            m24('m42: C ((3) - 8 - 6)', [[0, 0, '(3)', '(tie)'], [4, 0, 8, 'a'], [6, 0, 6, 'a']]),
+            m24('m43: G (3 延音)', [[0, 0, 3, 'a']]),
+            m24('m44: G ((3)-3-1-3-1-4)', [[0, 0, '(3)', '(tie)'], [2, 0, 3, 'a'], [4, 0, 1, 'a'], [5, 0, 3, 'm'], [6, 0, 1, 'a'], [7, 1, 4, 'm']]),
+            m24('m45: Em (1 延音)', [[0, 1, 1, 'm']]),
+            m24('m46: Em ((1) - 4)', [[0, 1, '(1)', '(tie)'], [4, 1, 4, 'm']]),
+            m24('m47: Em (1 - 0 - 1 - 3)', [[0, 1, 1, 'm'], [2, 1, 0, 'm'], [4, 1, 1, 'm'], [6, 1, 3, 'm']]),
+            m24('m48: G (4 - 3 - 4 - 1)', [[0, 2, 4, 'i'], [2, 2, 3, 'i'], [4, 2, 4, 'i'], [6, 0, 1, 'a']]),
+            m24('m49: G (3 延音)', [[0, 0, 3, 'a']]),
+            m24('m50: G ((3) - 6)', [[0, 0, '(3)', '(tie)'], [4, 0, 6, 'a']]),
+            m24('m51: C (3 延音)', [[0, 0, 3, 'a']]),
+            m24('m52: C ((3) - 8 - 6)', [[0, 0, '(3)', '(tie)'], [4, 0, 8, 'a'], [6, 0, 6, 'a']]),
+            m24('m53: G (3 延音)', [[0, 0, 3, 'a']]),
+            m24('m54: G ((3)-3-1-3-1-4)', [[0, 0, '(3)', '(tie)'], [2, 0, 3, 'a'], [4, 0, 1, 'a'], [5, 0, 3, 'm'], [6, 0, 1, 'a'], [7, 1, 4, 'm']]),
+            m24('m55: Em (1 延音)', [[0, 1, 1, 'm']]),
+            m24('m56: Em ((1) - 3 - 5 - 6)', [[0, 1, '(1)', '(tie)'], [2, 0, 3, 'a'], [4, 0, 5, 'a'], [6, 0, 6, 'a']]),
+            m24('m57: C (8 - 7)', [[0, 0, 8, 'a'], [6, 0, 7, 'a']]),
+            m24('m58: C (8 - 7 - 8 - 7)', [[0, 0, 8, 'a'], [2, 0, 7, 'm'], [4, 0, 8, 'a'], [6, 0, 7, 'm']]),
+            m24('m59: C (8 - 8 延音)', [[0, 0, 8, 'a'], [4, 0, 8, 'a']]),
+            m24('m60: C ((8) - 11 - 8)', [[0, 0, '(8)', '(tie)'], [4, 0, 11, 'a'], [6, 0, 8, 'a']]),
+            m24('m61: G (6 延音)', [[0, 0, 6, 'a']]),
+            m24('m62: G ((6) - 6 - 8 - 6)', [[0, 0, '(6)', '(tie)'], [2, 0, 6, 'a'], [4, 0, 8, 'a'], [6, 0, 6, 'a']]),
+            m24('m63: G (3 延音)', [[0, 0, 3, 'a']]),
+            m24('m64: G (3 - 3 - 5 - 6)', [[0, 0, 3, 'a'], [2, 0, 3, 'a'], [4, 0, 5, 'a'], [6, 0, 6, 'a']]),
+            m24('m65: C (8 - 7)', [[0, 0, 8, 'a'], [6, 0, 7, 'a']]),
+
+            // === e3.jpg: m66 - m78 ===
+            m24('m66: C (8 - 7 - 8 - 7)', [[0, 0, 8, 'a'], [2, 0, 7, 'm'], [4, 0, 8, 'a'], [6, 0, 7, 'm']]),
+            m24('m67: C (8 延音)', [[0, 0, 8, 'a']]),
+            m24('m68: C (8 - 8 - 11 - 8)', [[0, 0, 8, 'a'], [2, 0, 8, 'a'], [4, 0, 11, 'a'], [6, 0, 8, 'a']]),
+            m24('m69: G (6 延音)', [[0, 0, 6, 'a']]),
+            m24('m70: G ((6) - 6 - 8 - 6)', [[0, 0, '(6)', '(tie)'], [2, 0, 6, 'a'], [4, 0, 8, 'a'], [6, 0, 6, 'a']]),
+            m24('m71: G (3 延音)', [[0, 0, 3, 'a']]),
+            m24('m72: G ((3) - 3 - 1 - 4)', [[0, 0, '(3)', '(tie)'], [2, 0, 3, 'a'], [4, 0, 1, 'a'], [6, 1, 4, 'm']]),
+            m24('m73: Em (1 延音)', [[0, 1, 1, 'm']]),
+            m24('m74: Em ((1) - 4)', [[0, 1, '(1)', '(tie)'], [4, 1, 4, 'm']]),
+            m24('m75: Em (1 延音)', [[0, 1, 1, 'm']]),
+            m24('m76: Em ((1) - 4)', [[0, 1, '(1)', '(tie)'], [4, 1, 4, 'm']]),
+            m24('m77: Em (1 延音)', [[0, 1, 1, 'm']]),
+            m24('m78: Fine 終止 ((1))', [[0, 1, '(1)', '(Fine)']])
+          ];
+        })()
+      }
+    ];
+
+    // 預設標準調弦 MIDI: ①E4(64), ②B3(59), ③G3(55), ④D3(50), ⑤A2(45), ⑥E2(40)
+    const STANDARD_STRING_MIDI = [64, 59, 55, 50, 45, 40];
+    const DROP_D_STRING_MIDI = [64, 59, 55, 50, 45, 38]; // ⑥=D2 (38)
+    const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
+
+    function getActiveStringMidi() {
+      const piece = PRACTICE_SECTIONS[currentDayIndex];
+      const base = piece && piece.dropD ? DROP_D_STRING_MIDI : STANDARD_STRING_MIDI;
+      const capoOffset = (piece && piece.capo) ? piece.capo : 0;
+      return base.map(m => m + capoOffset);
+    }
+
+    function parseFretNumber(fretVal) {
+      if (fretVal === null || fretVal === undefined) return null;
+      if (typeof fretVal === 'number') return fretVal;
+      if (String(fretVal).toUpperCase().includes('X')) return 'X';
+      const num = parseInt(String(fretVal).replace(/[^\d]/g, ''), 10);
+      return Number.isNaN(num) ? null : num;
+    }
+
+    function playMutedNote() {
+      if (!isSoundOn) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(140, now);
+      osc.frequency.exponentialRampToValueAtTime(55, now + 0.045);
+      gain.gain.setValueAtTime(0.16, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    }
+
+    function isTieNote(fretVal) {
+      return typeof fretVal === 'string' && fretVal.includes('(');
+    }
+
+    function getStringLabels() {
+      const piece = PRACTICE_SECTIONS[currentDayIndex];
+      return piece && piece.dropD
+        ? ['e (1弦)', 'B (2弦)', 'G (3弦)', 'D (4弦)', 'A (5弦)', 'D (6弦降D)']
+        : ['e (1弦)', 'B (2弦)', 'G (3弦)', 'D (4弦)', 'A (5弦)', 'E (6弦)'];
+    }
+
+    // 預設載入第一首：您圖片中的 CHOROS - Sons de Carrilhões (Moderato)
+    let currentDayIndex = 0;
+    let isPlaying = false;
+    let isLoop = true;
+    let isMetronome = false;
+    let isSoundOn = true;
+    let bpm = 72;
+    let timerId = null;
+
+    let flatSteps = [];
+    let currentStepIdx = -1;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function midiToFreq(midi) {
+      return 440 * Math.pow(2, (midi - 69) / 12);
+    }
+
+    function midiToNoteName(midi) {
+      const octave = Math.floor(midi / 12) - 1;
+      return NOTE_NAMES[midi % 12] + octave;
+    }
+
+    function playGuitarNote(stringIdx, fret, durationSec = 1.6) {
+      if (!isSoundOn) return;
+      initAudio();
+
+      const now = audioCtx.currentTime;
+      const activeMidi = getActiveStringMidi();
+      const midi = activeMidi[stringIdx] + fret;
+      const freq = midiToFreq(midi);
+
+      const osc1 = audioCtx.createOscillator();
+      const osc2 = audioCtx.createOscillator();
+      const filter = audioCtx.createBiquadFilter();
+      const gainNode = audioCtx.createGain();
+
+      osc1.type = 'triangle';
+      osc1.frequency.setValueAtTime(freq, now);
+
+      osc2.type = 'sine';
+      osc2.frequency.setValueAtTime(freq * 2, now);
+
+      const osc2Gain = audioCtx.createGain();
+      osc2Gain.gain.setValueAtTime(0.18, now);
+      osc2Gain.gain.exponentialRampToValueAtTime(0.001, now + 0.4);
+
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(Math.min(freq * 6, 3200), now);
+      filter.frequency.exponentialRampToValueAtTime(Math.max(freq * 1.5, 350), now + 0.8);
+
+      gainNode.gain.setValueAtTime(0.001, now);
+      gainNode.gain.linearRampToValueAtTime(0.28, now + 0.015);
+      gainNode.gain.exponentialRampToValueAtTime(0.0008, now + durationSec);
+
+      osc1.connect(filter);
+      osc2.connect(osc2Gain);
+      osc2Gain.connect(filter);
+      filter.connect(gainNode);
+      gainNode.connect(audioCtx.destination);
+
+      osc1.start(now);
+      osc2.start(now);
+      osc1.stop(now + durationSec);
+      osc2.stop(now + durationSec);
+    }
+
+    function playMetronomeClick(isDownbeat) {
+      if (!isMetronome) return;
+      initAudio();
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(isDownbeat ? 1100 : 780, now);
+
+      gain.gain.setValueAtTime(0.12, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.06);
+    }
+
+    const pieceSelectorEl = document.getElementById('piece-selector');
+    const tabContainerEl = document.getElementById('tab-container');
+    const miniFretboardEl = document.getElementById('mini-fretboard');
+    const bpmSlider = document.getElementById('bpm-slider');
+    const bpmValueEl = document.getElementById('bpm-value');
+    const btnPlay = document.getElementById('btn-play');
+    const textPlay = document.getElementById('text-play');
+    const iconPlay = document.getElementById('icon-play');
+    const btnStop = document.getElementById('btn-stop');
+    const btnLoop = document.getElementById('btn-loop');
+    const btnMetro = document.getElementById('btn-metro');
+    const btnSound = document.getElementById('btn-sound');
+
+    function renderSelectorButtons() {
+      pieceSelectorEl.innerHTML = '';
+      PRACTICE_SECTIONS.forEach((item, index) => {
+        const btn = document.createElement('button');
+        const active = index === currentDayIndex;
+        btn.className = active
+          ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-stone-950 shadow-md transition cursor-pointer'
+          : 'px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-800 hover:bg-stone-700 text-stone-300 transition cursor-pointer';
+        btn.textContent = `${item.dayLabel}：${item.shortName}`;
+        btn.addEventListener('click', () => {
+          stopPlayback();
+          loadPiece(index);
+        });
+        pieceSelectorEl.appendChild(btn);
+      });
+    }
+
+    function renderMiniFretboard(activeStrings = [null, null, null, null, null, null]) {
+      miniFretboardEl.innerHTML = '';
+      const activeMidi = getActiveStringMidi();
+      const stringLabels = getStringLabels();
+
+      for (let s = 0; s < 6; s++) {
+        const fret = activeStrings[s];
+        const isActive = fret !== null && fret !== undefined;
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-3 text-xs';
+
+        const label = document.createElement('span');
+        label.className = 'w-20 font-mono-tab text-stone-400 shrink-0';
+        label.textContent = stringLabels[s];
+
+        const stringLine = document.createElement('div');
+        stringLine.className = `flex-1 h-6 rounded-lg flex items-center px-3 transition-all duration-150 ${
+          isActive
+            ? 'bg-amber-500/20 border border-amber-500/50 text-amber-200 shadow-inner'
+            : 'bg-stone-900/80 border border-stone-800/60 text-stone-500'
+        }`;
+
+        if (isActive) {
+          const parsedFret = parseFretNumber(fret);
+          if (parsedFret === 'X') {
+            stringLine.innerHTML = `
+              <span class="font-bold text-amber-400 mr-2">制音 / 悶音 (Mute X)</span>
+              <span class="text-xs px-1.5 py-0.5 rounded bg-amber-500/30 text-amber-100 font-mono-tab">Percussive</span>
+            `;
+          } else {
+            const midi = activeMidi[s] + (parsedFret ?? 0);
+            stringLine.innerHTML = `
+              <span class="font-bold text-amber-400 mr-2">第 ${fret} 格 (Fret ${fret})</span>
+              <span class="text-xs px-1.5 py-0.5 rounded bg-amber-500/30 text-amber-100 font-mono-tab">${midiToNoteName(midi)}</span>
+            `;
+          }
+        } else {
+          stringLine.innerHTML = `<div class="w-full h-[1px] bg-stone-700/70"></div>`;
+        }
+
+        row.appendChild(label);
+        row.appendChild(stringLine);
+        miniFretboardEl.appendChild(row);
+      }
+    }
+
+    function loadPiece(index) {
+      currentDayIndex = index;
+      const piece = PRACTICE_SECTIONS[index];
+
+      document.getElementById('piece-day-badge').textContent = piece.dayLabel;
+      document.getElementById('piece-difficulty').textContent = piece.difficulty;
+      document.getElementById('piece-timesig').textContent = piece.timeSig;
+      document.getElementById('piece-title').textContent = piece.title;
+      document.getElementById('piece-composer').textContent = `作曲：${piece.composer}`;
+      document.getElementById('piece-tip').textContent = piece.tip;
+
+      bpm = piece.defaultBpm;
+      bpmSlider.value = bpm;
+      bpmValueEl.textContent = bpm;
+
+      renderSelectorButtons();
+      renderMiniFretboard();
+
+      flatSteps = [];
+      tabContainerEl.innerHTML = '';
+
+      for (let m = 0; m < piece.measures.length; m += 2) {
+        const rowWrapper = document.createElement('div');
+        rowWrapper.className = 'grid grid-cols-1 lg:grid-cols-2 gap-4';
+
+        for (let offset = 0; offset < 2; offset++) {
+          const measureIdx = m + offset;
+          if (measureIdx >= piece.measures.length) break;
+
+          const measure = piece.measures[measureIdx];
+          const measureCard = document.createElement('div');
+          measureCard.className = 'bg-stone-950/90 border border-stone-800 rounded-xl p-3.5 transition-colors duration-200';
+          measureCard.id = `measure-card-${measureIdx}`;
+
+          const header = document.createElement('div');
+          header.className = 'flex items-center justify-between mb-2 pb-1.5 border-b border-stone-800/80';
+          header.innerHTML = `
+            <span class="text-xs font-mono-tab font-semibold text-stone-400">第 ${measureIdx + 1} 小節</span>
+            <span class="text-xs font-mono-tab font-bold px-2 py-0.5 rounded bg-stone-800 text-amber-400">${measure.chord}</span>
+          `;
+          measureCard.appendChild(header);
+
+          const grid = document.createElement('div');
+          grid.className = 'flex flex-col gap-1 font-mono-tab select-none';
+
+          const measureStartFlatIdx = flatSteps.length;
+          measure.steps.forEach((step) => {
+            flatSteps.push({
+              ...step,
+              measureIdx,
+              chord: measure.chord
+            });
+          });
+
+          for (let s = 0; s < 6; s++) {
+            const stringRow = document.createElement('div');
+            stringRow.className = 'flex items-center relative h-6';
+
+            const sLabel = document.createElement('span');
+            sLabel.className = 'w-6 text-xs font-bold text-stone-500 shrink-0';
+            sLabel.textContent = piece.dropD ? ['e', 'B', 'G', 'D', 'A', 'D'][s] : ['e', 'B', 'G', 'D', 'A', 'E'][s];
+            stringRow.appendChild(sLabel);
+
+            const lineTrack = document.createElement('div');
+            lineTrack.className = 'flex-1 grid items-center relative';
+            lineTrack.style.gridTemplateColumns = `repeat(${measure.steps.length}, minmax(0, 1fr))`;
+
+            const bgLine = document.createElement('div');
+            bgLine.className = 'absolute inset-x-0 top-1/2 -translate-y-1/2 h-[1px] bg-stone-800 pointer-events-none';
+            lineTrack.appendChild(bgLine);
+
+            measure.steps.forEach((step, stepLocalIdx) => {
+              const globalStepIdx = measureStartFlatIdx + stepLocalIdx;
+              const fretVal = step.strings[s];
+              const cell = document.createElement('div');
+              cell.dataset.stepIdx = globalStepIdx;
+              cell.className = `tab-cell-${globalStepIdx} relative z-10 flex items-center justify-center h-6 rounded transition-all duration-100`;
+
+              if (fretVal !== null && fretVal !== undefined) {
+                const badge = document.createElement('button');
+                badge.type = 'button';
+                badge.className = `tab-note-${globalStepIdx} px-1.5 py-0.2 rounded text-xs font-bold bg-stone-900 text-stone-100 border border-stone-700 hover:border-amber-400 hover:text-amber-300 cursor-pointer transition`;
+                badge.textContent = fretVal;
+                badge.title = `點擊試聽：${getStringLabels()[s]} 第 ${fretVal} 格`;
+                badge.addEventListener('click', (e) => {
+                  e.stopPropagation();
+                  const numFret = parseFretNumber(fretVal);
+                  if (numFret === 'X') {
+                    playMutedNote();
+                  } else if (numFret !== null) {
+                    playGuitarNote(s, numFret, 1.4);
+                  }
+                  highlightStep(globalStepIdx, false);
+                });
+                cell.appendChild(badge);
+              } else {
+                const dash = document.createElement('span');
+                dash.className = 'text-stone-700 text-xs pointer-events-none';
+                dash.textContent = '-';
+                cell.appendChild(dash);
+              }
+              lineTrack.appendChild(cell);
+            });
+
+            stringRow.appendChild(lineTrack);
+            grid.appendChild(stringRow);
+          }
+
+          const rhRow = document.createElement('div');
+          rhRow.className = 'flex items-center mt-1 pt-1 border-t border-stone-900';
+          const rhSpacer = document.createElement('span');
+          rhSpacer.className = 'w-6 text-[10px] text-stone-500 shrink-0';
+          rhSpacer.textContent = 'RH';
+          rhRow.appendChild(rhSpacer);
+
+          const rhGrid = document.createElement('div');
+          rhGrid.className = 'flex-1 grid text-center';
+          rhGrid.style.gridTemplateColumns = `repeat(${measure.steps.length}, minmax(0, 1fr))`;
+
+          measure.steps.forEach((step, stepLocalIdx) => {
+            const globalStepIdx = measureStartFlatIdx + stepLocalIdx;
+            const rhCell = document.createElement('span');
+            rhCell.className = `tab-rh-${globalStepIdx} text-[10px] font-semibold text-amber-500/80`;
+            rhCell.textContent = step.rh || '';
+            rhGrid.appendChild(rhCell);
+          });
+          rhRow.appendChild(rhGrid);
+          grid.appendChild(rhRow);
+
+          measureCard.appendChild(grid);
+          rowWrapper.appendChild(measureCard);
+        }
+
+        tabContainerEl.appendChild(rowWrapper);
+      }
+    }
+
+    function highlightStep(idx, autoScroll = true) {
+      document.querySelectorAll('.ring-amber-400').forEach((el) => {
+        el.classList.remove('bg-amber-500/15', 'ring-1', 'ring-amber-400');
+      });
+      document.querySelectorAll('.note-active').forEach((el) => {
+        el.classList.remove('note-active', 'bg-amber-500', 'text-stone-950', 'border-amber-300', 'scale-110');
+        el.classList.add('bg-stone-900', 'text-stone-100', 'border-stone-700');
+      });
+
+      if (idx < 0 || idx >= flatSteps.length) {
+        renderMiniFretboard();
+        return;
+      }
+
+      const stepData = flatSteps[idx];
+      document.getElementById('current-chord-display').textContent = `和弦：${stepData.chord}`;
+      renderMiniFretboard(stepData.strings);
+
+      document.querySelectorAll(`.tab-cell-${idx}`).forEach((cell) => {
+        cell.classList.add('bg-amber-500/15', 'ring-1', 'ring-amber-400');
+      });
+
+      document.querySelectorAll(`.tab-note-${idx}`).forEach((badge) => {
+        badge.classList.remove('bg-stone-900', 'text-stone-100', 'border-stone-700');
+        badge.classList.add('note-active', 'bg-amber-500', 'text-stone-950', 'border-amber-300', 'scale-110');
+      });
+
+      if (autoScroll) {
+        const card = document.getElementById(`measure-card-${stepData.measureIdx}`);
+        if (card) {
+          card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+      }
+    }
+
+    function startPlayback() {
+      if (isPlaying) return;
+      initAudio();
+      isPlaying = true;
+      textPlay.textContent = '暫停練習';
+      iconPlay.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+
+      const piece = PRACTICE_SECTIONS[currentDayIndex];
+      const stepIntervalMs = (60 / bpm / piece.stepDivision) * 1000;
+
+      const tick = () => {
+        currentStepIdx++;
+        if (currentStepIdx >= flatSteps.length) {
+          if (isLoop) {
+            currentStepIdx = 0;
+          } else {
+            stopPlayback();
+            return;
+          }
+        }
+
+        const stepData = flatSteps[currentStepIdx];
+        highlightStep(currentStepIdx, true);
+
+        if (stepData.beat) {
+          playMetronomeClick(stepData.beat === '1');
+        }
+
+        stepData.strings.forEach((fret, stringIdx) => {
+          if (fret !== null && fret !== undefined && !isTieNote(fret)) {
+            const numFret = parseFretNumber(fret);
+            if (numFret === 'X') {
+              playMutedNote();
+            } else if (numFret !== null) {
+              playGuitarNote(stringIdx, numFret, 1.8);
+            }
+          }
+        });
+      };
+
+      tick();
+      timerId = setInterval(tick, stepIntervalMs);
+    }
+
+    function pausePlayback() {
+      isPlaying = false;
+      clearInterval(timerId);
+      timerId = null;
+      textPlay.textContent = '繼續播放';
+      iconPlay.innerHTML = '<path d="M8 5v14l11-7z"/>';
+    }
+
+    function stopPlayback() {
+      isPlaying = false;
+      clearInterval(timerId);
+      timerId = null;
+      currentStepIdx = -1;
+      textPlay.textContent = '開始播放';
+      iconPlay.innerHTML = '<path d="M8 5v14l11-7z"/>';
+      highlightStep(-1, false);
+    }
+
+    btnPlay.addEventListener('click', () => {
+      if (isPlaying) {
+        pausePlayback();
+      } else {
+        startPlayback();
+      }
+    });
+
+    btnStop.addEventListener('click', stopPlayback);
+
+    bpmSlider.addEventListener('input', (e) => {
+      bpm = parseInt(e.target.value, 10);
+      bpmValueEl.textContent = bpm;
+      if (isPlaying) {
+        clearInterval(timerId);
+        isPlaying = false;
+        startPlayback();
+      }
+    });
+
+    btnLoop.addEventListener('click', () => {
+      isLoop = !isLoop;
+      btnLoop.textContent = isLoop ? '循環練習：開' : '循環練習：關';
+      btnLoop.className = isLoop
+        ? 'px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-amber-500/20 border-amber-500/50 text-amber-300'
+        : 'px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-stone-800 border-stone-700 text-stone-400';
+    });
+
+    btnMetro.addEventListener('click', () => {
+      isMetronome = !isMetronome;
+      btnMetro.textContent = isMetronome ? '節拍器：開' : '節拍器：關';
+      btnMetro.className = isMetronome
+        ? 'px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-amber-500/20 border-amber-500/50 text-amber-300'
+        : 'px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-stone-800 border-stone-700 text-stone-400';
+    });
+
+    btnSound.addEventListener('click', () => {
+      isSoundOn = !isSoundOn;
+      btnSound.textContent = isSoundOn ? '吉他音效：開' : '吉他音效：關';
+      btnSound.className = isSoundOn
+        ? 'px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-amber-500/20 border-amber-500/50 text-amber-300'
+        : 'px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-stone-800 border-stone-700 text-stone-400';
+    });
+
+    window.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && document.activeElement.tagName !== 'BUTTON' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        if (isPlaying) pausePlayback();
+        else startPlayback();
+      }
+    });
+
+    window.onload = () => {
+      loadPiece(0);
+    };
+  </script>
+</body>
+</html>
