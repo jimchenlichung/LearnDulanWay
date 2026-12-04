@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>200 English Chunks 每日高頻語塊練習器</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Google Fonts: Noto Sans TC & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <!-- Load Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans TC', 'sans-serif'],
+          },
+          colors: {
+            cream: {
+              50: '#FAF8F5',
+              100: '#F4F0E8',
+              200: '#E8E0D2',
+            },
+            forest: {
+              50: '#F0F5F2',
+              100: '#DAE7DF',
+              200: '#B5CFC0',
+              500: '#3D7A5D',
+              600: '#2E6149',
+              700: '#234B38',
+              800: '#1B3A2C',
+              900: '#132920',
+            },
+            amberwarm: {
+              100: '#FEF3C7',
+              200: '#FDE68A',
+              500: '#D97706',
+              600: '#B45309',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1F2937;
+      font-family: 'Inter', 'Noto Sans TC', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Custom Scrollbar for smooth category pill scrolling */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Speaking Ripple Animation */
+    @keyframes pulse-ring {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(61, 122, 93, 0.7); }
+      70% { transform: scale(1.05); box-shadow: 0 0 0 10px rgba(61, 122, 93, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(61, 122, 93, 0); }
+    }
+    .speaking-active {
+      animation: pulse-ring 1.5s infinite;
+      background-color: #2E6149 !important;
+      color: #ffffff !important;
+    }
+
+    /* Dynamic Font Sizes */
+    .font-scale-normal { --chunk-size: 1.5rem; --ex-en-size: 1.05rem; --ex-zh-size: 0.95rem; }
+    .font-scale-large  { --chunk-size: 1.85rem; --ex-en-size: 1.25rem; --ex-zh-size: 1.1rem; }
+    .font-scale-xlarge { --chunk-size: 2.2rem; --ex-en-size: 1.45rem; --ex-zh-size: 1.25rem; }
+
+    .text-chunk-dynamic { font-size: var(--chunk-size); line-height: 1.3; }
+    .text-ex-en-dynamic { font-size: var(--ex-en-size); line-height: 1.55; }
+    .text-ex-zh-dynamic { font-size: var(--ex-zh-size); line-height: 1.5; }
+
+    /* Highlighted Chunk inside examples */
+    .chunk-highlight {
+      background-color: #FEF3C7;
+      color: #92400E;
+      font-weight: 700;
+      padding: 0.1rem 0.35rem;
+      border-radius: 0.375rem;
+      border-bottom: 2px solid #F59E0B;
+    }
+
+    /* Masked Blur for Self-Testing */
+    .masked-blur {
+      filter: blur(7px);
+      user-select: none;
+      cursor: pointer;
+      transition: filter 0.25s ease;
+    }
+    .masked-blur:hover {
+      filter: blur(4px);
+    }
+
+    /* Active line highlight during Continuous Auto-Play */
+    .active-reading-line {
+      border-color: #2E6149 !important;
+      background-color: #F0F5F2 !important;
+      box-shadow: 0 0 0 2px rgba(61, 122, 93, 0.25);
+    }
+  </style>
+</head>
+<body class="font-scale-large min-h-screen flex flex-col">
+
+  <!-- Top Header Bar -->
+  <header class="sticky top-0 z-30 bg-cream-50/95 backdrop-blur border-b border-cream-200 shadow-sm">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+      <!-- App Title -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-forest-600 text-white flex items-center justify-center shadow-sm">
+          <i data-lucide="leaf" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-forest-900 leading-tight">200 English Chunks</h1>
+          <p class="text-xs text-forest-600 font-medium">每日高頻美語語塊練習器 · 雙引擎清晰發音</p>
+        </div>
+      </div>
+
+      <!-- Progress Badge & Font Scale Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Mastery Counter -->
+        <button id="btn-stats-modal" class="flex items-center gap-1.5 bg-forest-50 hover:bg-forest-100 text-forest-800 border border-forest-200 px-3 py-1.5 rounded-full text-sm font-semibold transition">
+          <i data-lucide="award" class="w-4 h-4 text-amberwarm-600"></i>
+          <span>已熟練 <strong id="mastered-count">0</strong>/200</span>
+        </button>
+
+        <!-- Font Size Toggle -->
+        <div class="flex items-center bg-cream-100 rounded-xl p-1 border border-cream-200" title="切換字體大小">
+          <button onclick="setFontSize('normal')" id="font-btn-normal" class="px-2 py-1 text-xs font-bold rounded-lg transition text-gray-600">標準</button>
+          <button onclick="setFontSize('large')" id="font-btn-large" class="px-2 py-1 text-xs font-bold rounded-lg transition bg-forest-600 text-white shadow-sm">大字</button>
+          <button onclick="setFontSize('xlarge')" id="font-btn-xlarge" class="px-2 py-1 text-xs font-bold rounded-lg transition text-gray-600">特大</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dual-Engine Audio Quick Bar (Guarantees Sound in All Browsers & WebViews) -->
+    <div class="bg-forest-50/90 border-t border-b border-forest-100">
+      <div class="max-w-5xl mx-auto px-4 py-1.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex items-center gap-1.5">
+          <span class="font-bold text-forest-800 hidden sm:inline">發音引擎：</span>
+          <button onclick="setAudioEngine('cloud')" id="engine-btn-cloud" class="px-2.5 py-1 rounded-lg font-bold bg-forest-600 text-white shadow-2xs transition flex items-center gap-1">
+            <span>🔊 雲端清晰語音 (推薦)</span>
+          </button>
+          <button onclick="setAudioEngine('local')" id="engine-btn-local" class="px-2.5 py-1 rounded-lg font-bold bg-white text-forest-800 border border-forest-200 hover:bg-forest-100 transition flex items-center gap-1">
+            <span>📱 本機語音引擎</span>
+          </button>
+        </div>
+
+        <button onclick="testAudioPlayback()" id="btn-test-audio" class="px-3 py-1 rounded-lg font-bold bg-amberwarm-100 hover:bg-amberwarm-200 text-amberwarm-600 border border-amberwarm-200 transition flex items-center gap-1 active:scale-95">
+          <i data-lucide="volume-2" class="w-3.5 h-3.5"></i>
+          <span>測試聲音</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Overall Progress Bar -->
+    <div class="w-full bg-cream-200 h-1.5">
+      <div id="overall-progress-bar" class="bg-forest-500 h-1.5 transition-all duration-500" style="width: 0%"></div>
+    </div>
+
+    <!-- Mode Navigation Tabs -->
+    <nav class="max-w-5xl mx-auto px-3 py-2 grid grid-cols-3 gap-2">
+      <button onclick="switchMode('category')" id="tab-category" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl font-bold text-sm sm:text-base transition bg-forest-600 text-white shadow-sm">
+        <i data-lucide="layers" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        <span>分類學習</span>
+      </button>
+      <button onclick="switchMode('random')" id="tab-random" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl font-bold text-sm sm:text-base transition bg-cream-100 text-forest-800 hover:bg-cream-200">
+        <i data-lucide="shuffle" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        <span>隨機抽卡</span>
+      </button>
+      <button onclick="switchMode('autoplay')" id="tab-autoplay" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl font-bold text-sm sm:text-base transition bg-cream-100 text-forest-800 hover:bg-cream-200">
+        <i data-lucide="headphones" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        <span>連續朗讀</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-4xl w-full mx-auto px-4 py-5 pb-24">
+
+    <!-- ========================================== -->
+    <!-- MODE 1: CATEGORY LEARNING MODE             -->
+    <!-- ========================================== -->
+    <section id="view-category" class="space-y-4">
+      <!-- Category Selector & View Switcher -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-cream-200 space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <label for="category-select" class="text-sm font-bold text-forest-800 flex items-center gap-1.5">
+            <i data-lucide="folder-open" class="w-4 h-4 text-forest-600"></i>
+            選擇學習分類（20 大核心主題）：
+          </label>
+          <!-- Card vs List View Toggle -->
+          <div class="flex items-center bg-cream-100 p-1 rounded-xl self-start sm:self-auto">
+            <button onclick="setCategoryViewType('card')" id="cat-view-card" class="flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-bold bg-forest-600 text-white shadow-sm transition">
+              <i data-lucide="square" class="w-4 h-4"></i> 單卡精讀
+            </button>
+            <button onclick="setCategoryViewType('list')" id="cat-view-list" class="flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-bold text-gray-600 hover:text-forest-800 transition">
+              <i data-lucide="list" class="w-4 h-4"></i> 清單總覽
+            </button>
+          </div>
+        </div>
+
+        <select id="category-select" onchange="onCategoryChange()" class="w-full bg-cream-50 border-2 border-forest-200 text-forest-900 font-bold rounded-xl px-4 py-3 text-base focus:outline-none focus:border-forest-600 transition">
+          <!-- Options populated by JS -->
+        </select>
+      </div>
+
+      <!-- Single Card Sub-view -->
+      <div id="category-card-container" class="space-y-4">
+        <!-- Card injected here -->
+        <div id="cat-active-card"></div>
+
+        <!-- Prev / Next Navigation -->
+        <div class="flex items-center justify-between gap-3 pt-1">
+          <button onclick="prevCategoryCard()" class="flex-1 flex items-center justify-center gap-2 bg-white hover:bg-cream-100 active:scale-95 text-forest-800 font-bold py-3.5 px-4 rounded-2xl border border-cream-200 shadow-sm transition">
+            <i data-lucide="chevron-left" class="w-5 h-5"></i>
+            <span>上一句</span>
+          </button>
+          <div class="px-4 py-2 bg-forest-50 text-forest-800 font-bold rounded-xl border border-forest-100 text-sm sm:text-base">
+            <span id="cat-card-index">1</span> / <span id="cat-card-total">10</span>
+          </div>
+          <button onclick="nextCategoryCard()" class="flex-1 flex items-center justify-center gap-2 bg-forest-600 hover:bg-forest-700 active:scale-95 text-white font-bold py-3.5 px-4 rounded-2xl shadow-sm transition">
+            <span>下一句</span>
+            <i data-lucide="chevron-right" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- List Overview Sub-view -->
+      <div id="category-list-container" class="hidden space-y-3">
+        <!-- List items injected here -->
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- MODE 2: RANDOM / SHUFFLE MODE              -->
+    <!-- ========================================== -->
+    <section id="view-random" class="hidden space-y-4">
+      <!-- Filter & Self-Test Controls -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-cream-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-sm font-bold text-forest-800">抽題範圍：</span>
+            <select id="random-scope-select" onchange="rebuildRandomDeck()" class="bg-cream-50 border border-forest-200 text-forest-900 font-bold rounded-xl px-3 py-2 text-sm focus:outline-none focus:border-forest-600">
+              <option value="all">全部 200 句大亂鬥</option>
+              <option value="unmastered">僅抽「尚未熟練」的語塊</option>
+              <option value="starred">僅抽「星號收藏」的語塊</option>
+              <option value="custom">自訂勾選分類...</option>
+            </select>
+          </div>
+
+          <button onclick="rebuildRandomDeck(true)" class="flex items-center gap-1.5 bg-amberwarm-100 hover:bg-amberwarm-200 text-amberwarm-600 font-bold px-3.5 py-2 rounded-xl text-sm transition">
+            <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            <span>重新洗牌</span>
+          </button>
+        </div>
+
+        <!-- Custom Category Multi-select Drawer -->
+        <div id="custom-categories-box" class="hidden bg-cream-50 p-3 rounded-xl border border-cream-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-forest-800">勾選要混合抽考的分類：</span>
+            <div class="space-x-2 text-xs">
+              <button onclick="toggleAllCustomCats(true)" class="text-forest-600 font-bold underline">全選</button>
+              <button onclick="toggleAllCustomCats(false)" class="text-gray-500 font-bold underline">全不選</button>
+            </div>
+          </div>
+          <div id="custom-cats-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 max-h-40 overflow-y-auto p-1">
+            <!-- Checkboxes generated by JS -->
+          </div>
+        </div>
+
+        <!-- Self-Test Mask Toggles -->
+        <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-cream-100">
+          <span class="text-xs font-bold text-gray-500 flex items-center gap-1">
+            <i data-lucide="eye-off" class="w-3.5 h-3.5"></i> 自我測驗遮罩：
+          </span>
+          <button onclick="toggleMask('zh')" id="mask-btn-zh" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-cream-200 bg-cream-50 text-gray-700 hover:bg-cream-100 transition">
+            隱藏中文翻譯
+          </button>
+          <button onclick="toggleMask('en')" id="mask-btn-en" class="px-3 py-1.5 rounded-lg text-xs font-bold border border-cream-200 bg-cream-50 text-gray-700 hover:bg-cream-100 transition">
+            隱藏英文語塊
+          </button>
+          <span class="text-xs text-gray-400 ml-auto hidden sm:inline">（點擊模糊文字可暫時偷看）</span>
+        </div>
+      </div>
+
+      <!-- Random Active Card -->
+      <div id="random-active-card"></div>
+
+      <!-- Next Random Card Action Bar -->
+      <div class="flex items-center gap-3">
+        <button onclick="prevRandomCard()" class="flex-1 flex items-center justify-center gap-2 bg-white hover:bg-cream-100 active:scale-95 text-forest-800 font-bold py-4 px-4 rounded-2xl border border-cream-200 shadow-sm transition">
+          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          <span>上一張</span>
+        </button>
+        <button onclick="nextRandomCard()" class="flex-[2] flex items-center justify-center gap-2 bg-forest-600 hover:bg-forest-700 active:scale-95 text-white font-bold py-4 px-6 rounded-2xl shadow-md transition text-lg">
+          <i data-lucide="shuffle" class="w-5 h-5"></i>
+          <span>隨機下一題 (<span id="random-deck-counter">1/200</span>)</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- MODE 3: CONTINUOUS AUTO-PLAY (PODCAST)     -->
+    <!-- ========================================== -->
+    <section id="view-autoplay" class="hidden space-y-4">
+      <!-- Auto-play Control Panel -->
+      <div class="bg-white rounded-2xl p-5 shadow-sm border border-cream-200 space-y-4">
+        <div class="flex items-center justify-between border-b border-cream-100 pb-3">
+          <div class="flex items-center gap-2">
+            <div class="w-9 h-9 rounded-xl bg-forest-100 text-forest-700 flex items-center justify-center">
+              <i data-lucide="radio" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <h2 class="font-bold text-forest-900 text-base sm:text-lg">隨身聽連續朗讀模式</h2>
+              <p class="text-xs text-gray-500">免手持自動循環播放，適合通勤、散步與跟讀訓練</p>
+            </div>
+          </div>
+          <span id="autoplay-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-gray-100 text-gray-600">已停止</span>
+        </div>
+
+        <!-- Settings Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <!-- Scope -->
+          <div class="bg-cream-50 p-3 rounded-xl border border-cream-200">
+            <label class="block text-xs font-bold text-forest-800 mb-1">1. 播放範圍</label>
+            <select id="ap-scope" onchange="resetAutoPlayQueue()" class="w-full bg-white border border-cream-200 rounded-lg px-3 py-2 text-sm font-bold text-gray-800">
+              <option value="all">全部 200 個語塊</option>
+              <option value="unmastered">僅播放「尚未熟練」</option>
+              <option value="starred">僅播放「星號收藏」</option>
+              <!-- Categories 1-20 added by JS -->
+            </select>
+          </div>
+
+          <!-- Pattern -->
+          <div class="bg-cream-50 p-3 rounded-xl border border-cream-200">
+            <label class="block text-xs font-bold text-forest-800 mb-1">2. 單句朗讀內容循環</label>
+            <select id="ap-pattern" class="w-full bg-white border border-cream-200 rounded-lg px-3 py-2 text-sm font-bold text-gray-800">
+              <option value="chunk_ex1_ex2">英文語塊 → 例句 1 → 例句 2</option>
+              <option value="chunk_zh_ex1_ex2">英文語塊 → 中文意思 → 例句 1 → 例句 2</option>
+              <option value="chunk_twice">只讀英文語塊（連續 2 遍）</option>
+              <option value="chunk_zh_chunk">英文語塊 → 中文意思 → 英文語塊</option>
+            </select>
+          </div>
+
+          <!-- Speech Rate -->
+          <div class="bg-cream-50 p-3 rounded-xl border border-cream-200">
+            <label class="block text-xs font-bold text-forest-800 mb-1">3. 美式英語語速</label>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="setApRate(0.75)" id="ap-rate-0.75" class="py-1.5 rounded-lg text-xs font-bold bg-white border border-cream-200 text-gray-700">0.75x 慢速</button>
+              <button onclick="setApRate(0.85)" id="ap-rate-0.85" class="py-1.5 rounded-lg text-xs font-bold bg-forest-600 text-white shadow-sm">0.85x 適中</button>
+              <button onclick="setApRate(1.0)" id="ap-rate-1.0" class="py-1.5 rounded-lg text-xs font-bold bg-white border border-cream-200 text-gray-700">1.0x 正常</button>
+            </div>
+          </div>
+
+          <!-- Pause Interval, Repeat & Order -->
+          <div class="bg-cream-50 p-3 rounded-xl border border-cream-200 flex flex-col justify-between gap-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-bold text-forest-800">4. 每句重複：</span>
+                <select id="ap-repeat" class="bg-white border border-cream-200 rounded-md px-1.5 py-0.5 text-xs font-bold text-forest-800">
+                  <option value="1">1 遍</option>
+                  <option value="2">2 遍 (跟讀)</option>
+                </select>
+              </div>
+              <label class="flex items-center gap-1.5 text-xs font-bold text-forest-700 cursor-pointer">
+                <input type="checkbox" id="ap-shuffle" onchange="resetAutoPlayQueue()" class="w-4 h-4 accent-forest-600 rounded" />
+                <span>隨機不規則播放</span>
+              </label>
+            </div>
+            <div class="grid grid-cols-3 gap-1.5">
+              <button onclick="setApPause(1000)" id="ap-pause-1000" class="py-1.5 rounded-lg text-xs font-bold bg-white border border-cream-200 text-gray-700">停頓 1 秒</button>
+              <button onclick="setApPause(2000)" id="ap-pause-2000" class="py-1.5 rounded-lg text-xs font-bold bg-forest-600 text-white shadow-sm">停頓 2 秒</button>
+              <button onclick="setApPause(3000)" id="ap-pause-3000" class="py-1.5 rounded-lg text-xs font-bold bg-white border border-cream-200 text-gray-700">停頓 3 秒</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Big Play / Pause / Skip Buttons -->
+        <div class="flex items-center justify-center gap-3 pt-2">
+          <button onclick="prevAutoPlayItem()" class="p-4 rounded-2xl bg-cream-100 hover:bg-cream-200 text-forest-800 transition" title="上一句">
+            <i data-lucide="skip-back" class="w-6 h-6"></i>
+          </button>
+          <button onclick="toggleAutoPlay()" id="btn-ap-main" class="flex-1 max-w-xs flex items-center justify-center gap-2.5 bg-forest-600 hover:bg-forest-700 active:scale-95 text-white font-bold py-4 px-6 rounded-2xl shadow-md transition text-lg">
+            <i data-lucide="play" id="ap-main-icon" class="w-6 h-6"></i>
+            <span id="ap-main-text">開始連續朗讀</span>
+          </button>
+          <button onclick="nextAutoPlayItem()" class="p-4 rounded-2xl bg-cream-100 hover:bg-cream-200 text-forest-800 transition" title="下一句">
+            <i data-lucide="skip-forward" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Current Playing Card Preview -->
+      <div class="text-center text-xs font-bold text-forest-700">
+        目前播放進度：第 <span id="ap-current-num">1</span> 首 / 共 <span id="ap-total-num">200</span> 首
+        <span id="ap-step-indicator" class="ml-2 text-amberwarm-600"></span>
+      </div>
+      <div id="autoplay-active-card"></div>
+    </section>
+
+  </main>
+
+  <!-- Stats & Progress Management Modal -->
+  <div id="stats-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-cream-200 space-y-5">
+      <div class="flex items-center justify-between border-b border-cream-100 pb-3">
+        <h3 class="text-xl font-bold text-forest-900 flex items-center gap-2">
+          <i data-lucide="bar-chart-3" class="w-6 h-6 text-forest-600"></i>
+          學習進度與語音設定
+        </h3>
+        <button onclick="closeStatsModal()" class="p-1.5 rounded-full hover:bg-cream-100 text-gray-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 text-center">
+        <div class="bg-forest-50 p-4 rounded-2xl border border-forest-100">
+          <div class="text-2xl font-black text-forest-700" id="modal-mastered-num">0</div>
+          <div class="text-xs font-bold text-forest-800 mt-1">已熟練語塊 (綠勾)</div>
+        </div>
+        <div class="bg-amberwarm-100/60 p-4 rounded-2xl border border-amberwarm-200">
+          <div class="text-2xl font-black text-amberwarm-600" id="modal-starred-num">0</div>
+          <div class="text-xs font-bold text-amberwarm-600 mt-1">重點星號收藏</div>
+        </div>
+      </div>
+
+      <!-- Voice Selection -->
+      <div class="space-y-1.5">
+        <label class="block text-sm font-bold text-forest-800">語音引擎與發音設定：</label>
+        <div class="grid grid-cols-2 gap-2 mb-2">
+          <button onclick="setAudioEngine('cloud')" id="modal-engine-cloud" class="py-2 px-3 rounded-xl text-xs font-bold bg-forest-600 text-white shadow-xs">
+            🔊 雲端清晰語音 (推薦)
+          </button>
+          <button onclick="setAudioEngine('local')" id="modal-engine-local" class="py-2 px-3 rounded-xl text-xs font-bold bg-cream-100 text-forest-800 border border-cream-200">
+            📱 本機語音引擎
+          </button>
+        </div>
+        <select id="voice-select" onchange="onVoiceChange()" class="w-full bg-cream-50 border border-cream-200 rounded-xl px-3 py-2.5 text-sm font-medium text-gray-800">
+          <option value="">本機語音：自動選擇最佳美式英語 (en-US)</option>
+        </select>
+        <p class="text-xs text-gray-500">預設使用「雲端清晰語音」，在預覽視窗、LINE 內建瀏覽器或手機 Chrome 皆可直接發聲。</p>
+      </div>
+
+      <!-- Reset Confirmation Area -->
+      <div class="pt-2 border-t border-cream-100 flex items-center justify-between">
+        <button onclick="askResetProgress()" id="btn-reset-ask" class="text-xs font-bold text-red-600 hover:underline">
+          清除所有學習紀錄
+        </button>
+        <div id="reset-confirm-box" class="hidden flex items-center gap-2">
+          <span class="text-xs text-red-600 font-bold">確定重置？</span>
+          <button onclick="confirmResetProgress()" class="px-2.5 py-1 bg-red-600 text-white text-xs font-bold rounded-lg">確定</button>
+          <button onclick="cancelResetProgress()" class="px-2.5 py-1 bg-gray-200 text-gray-700 text-xs font-bold rounded-lg">取消</button>
+        </div>
+        <button onclick="closeStatsModal()" class="px-5 py-2.5 bg-forest-600 text-white font-bold rounded-xl text-sm shadow-sm">
+          完成
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-msg" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-forest-900 text-white px-5 py-2.5 rounded-full text-sm font-bold shadow-lg opacity-0 pointer-events-none transition-opacity duration-300">
+    提示訊息
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. COMPLETE DATASET: 20 CATEGORIES x 10 CHUNKS = 200 CHUNKS + 400 EXAMPLES
+    // =========================================================================
+    const CATEGORIES = [
+      { id: 1, zh: "問候與回應", en: "Greetings and Responses" },
+      { id: 2, zh: "同意與反對", en: "Agreement and Disagreement Chunks" },
+      { id: 3, zh: "請求與尋求協助", en: "Asking for Things" },
+      { id: 4, zh: "表達觀點", en: "Giving Opinions" },
+      { id: 5, zh: "對話銜接與轉換", en: "Conversation Flow Chunks" },
+      { id: 6, zh: "時間表達", en: "Time Expressions" },
+      { id: 7, zh: "頻率表達", en: "Frequency Chunks" },
+      { id: 8, zh: "情緒與反應", en: "Reaction Chunks" },
+      { id: 9, zh: "決策與偏好", en: "Decision and Preference Chunks" },
+      { id: 10, zh: "釐清與確認", en: "Clarification Chunks" },
+      { id: 11, zh: "給予建議", en: "Giving Suggestions" },
+      { id: 12, zh: "因果關聯", en: "Cause and Effect Chunks" },
+      { id: 13, zh: "確定與懷疑", en: "Expressing Certainty and Doubt" },
+      { id: 14, zh: "道歉與藉口", en: "Apologizing and Excusing" },
+      { id: 15, zh: "感謝與感激", en: "Thanking and Appreciating" },
+      { id: 16, zh: "描述情況與換句話說", en: "Describing Situations" },
+      { id: 17, zh: "補充資訊", en: "Adding Information" },
+      { id: 18, zh: "轉折與對比", en: "Contrasting Ideas" },
+      { id: 19, zh: "結束對話與道別", en: "Ending Conversations" },
+      { id: 20, zh: "核心萬用語塊", en: "Final Power Chunks" }
+    ];
+
+    // Full 200 Chunks Database
+    // Format: [id, catId, chunk, zhMeaning, ex1En, ex1Zh, ex2En, ex2Zh]
+    const RAW_CHUNKS = [
+      // === Category 1: 問候與回應 ===
+      [1, 1, "How's it going", "最近過得如何", "Hey Alex! How's it going with your new guesthouse project?", "嘿 Alex！你的新民宿計畫最近進行得如何？", "Hi there, how's it going? Enjoying the coastal breeze today?", "嗨你好，最近過得如何？今天有好好享受海岸微風嗎？"],
+      [2, 1, "What's up", "近來怎樣／怎麼啦", "Hey, what's up? You look like you just got back from a morning walk.", "嘿，近來怎樣？你看起來像是剛晨間散步回來。", "What's up? Need any fresh towels or local coffee recommendations?", "怎麼啦？需要乾淨毛巾或在地咖啡廳推薦嗎？"],
+      [3, 1, "Not bad", "還不錯", "How was your train ride down the east coast? — Not bad at all, the ocean view was amazing.", "你沿著東海岸搭火車的旅程如何？— 還不錯喔，海景超棒的。", "How's your portfolio doing this month? — Not bad, steady growth so far.", "這個月你的投資組合表現如何？— 還不錯，目前都穩健成長。"],
+      [4, 1, "Pretty good", "蠻好的", "I'm feeling pretty good after sleeping for nine hours straight.", "連續睡了九個小時後，我現在感覺蠻好的。", "The weather forecast looks pretty good for hiking this weekend.", "這週末健行的天氣預報看起來蠻好的。"],
+      [5, 1, "Can't complain", "沒什麼好抱怨的／挺好的", "Living near the mountains and the sea, I really can't complain.", "住在山海之間，我真的沒什麼好抱怨的。", "How's retirement treating you? — Can't complain, every day feels like a vacation.", "退休生活過得如何？— 挺好的，每天都像在度假。"],
+      [6, 1, "Same old, same old", "老樣子", "Anything exciting happening at the office? — Nah, just same old, same old.", "辦公室有發生什麼新鮮事嗎？— 沒啊，就老樣子。", "How's life in the city? — Same old, same old, always rushing around.", "城市生活過得怎樣？— 老樣子，總是忙忙碌碌的。"],
+      [7, 1, "Just hanging out", "就隨便混混／閒晃打發時間", "We're just hanging out on the porch, sipping tea and watching the clouds.", "我們就只是在門廊隨便閒晃，喝著茶看雲朵飄過。", "What are your plans for Sunday? — Nothing special, just hanging out at home.", "你週日有什麼計畫？— 沒什麼特別的，就在家隨便待著。"],
+      [8, 1, "Been busy", "最近一直很忙", "Sorry I haven't called; I've been busy preparing the rooms for holiday guests.", "抱歉一直沒打給你；我最近一直很忙著幫連假房客準備房間。", "You look tired. — Yeah, I've been busy studying English every evening.", "你看起來很累。— 是啊，我最近每天晚上都忙著學英文。"],
+      [9, 1, "Long time no see", "好久不見", "Long time no see! When did you get back from your trip to Japan?", "好久不見！你什麼時候從日本旅行回來的？", "Oh, Sarah! Long time no see! Let's grab a cup of coffee and catch up.", "噢，Sarah！好久不見！我們去喝杯咖啡敘敘舊吧。"],
+      [10, 1, "Good to see you", "很高興見到你", "Welcome to Taitung! It's so good to see you again after all these years.", "歡迎來到台東！過了這麼多年再次見到你真高興。", "Good to see you! Thanks for stopping by our little shop.", "很高興見到你！謝謝你順道來我們的小店逛逛。"],
+
+      // === Category 2: 同意與反對 ===
+      [11, 2, "I totally agree", "我完全同意", "Slowing down is the best way to enjoy travel. — I totally agree with you.", "放慢腳步是享受旅行最好的方式。— 我完全同意你的看法。", "I totally agree that health is much more important than chasing money.", "我完全同意健康比追逐金錢重要得多。"],
+      [12, 2, "You're absolutely right", "你說得完全沒錯", "You're absolutely right; we should double-check the booking dates before confirming.", "你說得完全沒錯；我們在確認前應該再核對一次訂房日期。", "You're absolutely right about saving an emergency fund first.", "關於先存一筆緊急預備金，你說得完全沒錯。"],
+      [13, 2, "That makes sense", "那很有道理／說得通", "Taking the early train avoids the afternoon traffic. — Oh, that makes sense.", "搭早班火車可以避開下午的車潮。— 噢，那很有道理。", "Buying index funds for the long term? Yeah, that makes sense to me.", "長期買進指數型基金嗎？嗯，對我來說那很說得通。"],
+      [14, 2, "Fair enough", "說得也是／可以接受", "I prefer staying in today since it's raining outside. — Fair enough, let's watch a movie.", "因為外面在下雨，我今天比較想待在室內。— 說得也是，我們來看部電影吧。", "You want to split the bill evenly? Fair enough, that's the easiest way.", "你想平均分攤帳單嗎？可以接受，那是最簡單的方式。"],
+      [15, 2, "I see your point", "我懂你的觀點", "I see your point, though I still think living in the countryside is more peaceful.", "我懂你的觀點，不過我還是覺得住在鄉下比較寧靜。", "I see your point about the higher cost, but the quality is worth it.", "我理解你提到成本較高的觀點，但這個品質很值得。"],
+      [16, 2, "I'm not so sure", "我不太確定", "Will the typhoon affect our ferry tomorrow? — I'm not so sure, let's check the news.", "颱風明天會影響我們的渡輪嗎？— 我不太確定，我們來看一下新聞。", "I'm not so sure if this restaurant is open on Mondays.", "我不太確定這家餐廳週一有沒有營業。"],
+      [17, 2, "I don't think so", "我不這麼認為", "Is this the last bus to the train station? — I don't think so, there's another one at eight.", "這是往火車站的末班車嗎？— 我不這麼認為，八點還有一班。", "Do you think interest rates will drop next week? — Honestly, I don't think so.", "你覺得下週利率會調降嗎？— 老實說，我不這麼認為。"],
+      [18, 2, "That's not quite right", "那不太準確／不太對", "Actually, that's not quite right; check-in starts at three, not two.", "其實那不太對喔；入住時間是三點開始，不是兩點。", "That's not quite right—the Pacific Ocean is to the east of Taiwan.", "那不太準確——太平洋是在台灣的東邊。"],
+      [19, 2, "I hear you, but...", "我理解你的意思，但……", "I hear you, but we really need to stick to our travel budget this time.", "我理解你的意思，但我們這次真的需要守住旅遊預算。", "I hear you, but learning a language takes daily practice, not just weekend study.", "我懂你的意思，但學語言需要每天練習，不能只靠週末讀書。"],
+      [20, 2, "Let me think about it", "讓我考慮一下", "That's an interesting investment offer. Let me think about it and get back to you.", "那是個蠻有趣的投資提議。讓我考慮一下再回覆你。", "Do you want to join our sunrise tour tomorrow? — Let me think about it tonight.", "你明天想參加我們的日出導覽嗎？— 今晚讓我考慮一下。"],
+
+      // === Category 3: 請求與尋求協助 ===
+      [21, 3, "Could you help me", "你能幫我嗎", "Excuse me, could you help me carry this luggage up to the second floor?", "不好意思，你能幫我把這件行李搬上二樓嗎？", "Could you help me translate this sentence into natural English?", "你能幫我把這句話翻譯成道地的英文嗎？"],
+      [22, 3, "Would you mind if...", "你是否介意……", "Would you mind if I opened the window to let some fresh mountain air in?", "你是否介意我把窗戶打開，讓新鮮的山間空氣進來？", "Would you mind if we parked our scooters right next to the garden?", "你是否介意我們把機車停在花園旁邊？"],
+      [23, 3, "Can I get...", "我能否要／買……", "Can I get an iced Americano and a slice of banana cake, please?", "麻煩給我一杯冰美式和一塊香蕉蛋糕，謝謝。", "Can I get a receipt for my stay at the guesthouse?", "我能拿一張這次住宿的收據嗎？"],
+      [24, 3, "I'd like to...", "我想要……", "I'd like to book a quiet room with an ocean view for two nights.", "我想要預訂一間安靜的海景房，住兩個晚上。", "I'd like to practice speaking English for twenty minutes every morning.", "我想要每天早上練習說二十分鐘的英文。"],
+      [25, 3, "Is it possible to...", "有沒有可能……", "Is it possible to check in an hour early if the room is ready?", "如果房間準備好了，有沒有可能提早一小時入住？", "Is it possible to rent a bicycle near the station?", "在車站附近有沒有可能租到腳踏車？"],
+      [26, 3, "Do you happen to know...", "你剛好知道……嗎", "Do you happen to know what time the local night market opens?", "你剛好知道當地的夜市幾點開始營業嗎？", "Do you happen to know a good place to watch the stars tonight?", "你剛好知道今晚有什麼適合看星星的好地方嗎？"],
+      [27, 3, "Any chance you could...", "你有可能……嗎", "Any chance you could give me a ride to the bus stop tomorrow morning?", "明天早上你有可能順道載我一程去公車站嗎？", "Any chance you could send me the photos we took at the beach?", "你有可能把我們在海邊拍的照片傳給我嗎？"],
+      [28, 3, "I was wondering if...", "我不知道是否可以……", "I was wondering if you could recommend some hidden trails around here.", "我不知道你是否可以推薦這附近一些私房步道。", "I was wondering if we could extend our stay for one more night.", "我不知道我們是否可以再多續住一晚。"],
+      [29, 3, "Would it be okay if...", "如果……可以嗎", "Would it be okay if I left my bags here after checkout?", "如果退房後我把行李寄放在這裡，可以嗎？", "Would it be okay if I recorded our conversation to review my pronunciation?", "如果我把我們的對話錄下來複習發音，可以嗎？"],
+      [30, 3, "Could I possibly...", "我是否能……", "Could I possibly borrow your phone charger for a little while?", "我是否能借用你的手機充電器一下下？", "Could I possibly get a glass of warm water with lemon?", "我是否能要一杯溫檸檬水？"],
+
+      // === Category 4: 表達觀點 ===
+      [31, 4, "In my opinion", "依我看來／在我看來", "In my opinion, autumn is the best season to visit the east coast.", "依我看來，秋天是造訪東海岸最棒的季節。", "In my opinion, consistency beats intensity when learning English.", "在我看來，學英文時「持之以恆」勝過「一時猛衝」。"],
+      [32, 4, "I think that...", "我認為……", "I think that living simply brings a lot more happiness.", "我認為簡單生活能帶來更多的快樂。", "I think that we should leave early to catch the morning light.", "我認為我們應該早點出發去捕捉晨光。"],
+      [33, 4, "If you ask me", "如果要我說／依我看", "If you ask me, that little noodle shop down the street is better than fancy restaurants.", "依我看，街角那家小麵店比高級餐廳還好吃。", "If you ask me, you've made huge progress in your speaking skills.", "如果要我說，你的口說能力已經進步非常多了。"],
+      [34, 4, "The way I see it", "照我看來", "The way I see it, a good guesthouse should feel just like a warm home.", "照我看來，一間好的民宿應該讓人感覺就像溫暖的家。", "The way I see it, diversifying your assets helps you sleep well at night.", "照我看來，分散資產配置能讓你晚上睡得安穩。"],
+      [35, 4, "As far as I'm concerned", "就我而言", "As far as I'm concerned, peace of mind is the true definition of wealth.", "就我而言，內心的平靜才是財富的真正定義。", "As far as I'm concerned, you can take all the time you need to relax.", "就我而言，你想放鬆多久都可以，完全不用趕。"],
+      [36, 4, "From my point of view", "從我的角度來看", "From my point of view, hosting travelers is a wonderful way to meet the world.", "從我的角度來看，接待旅人是認識世界的美好方式。", "From my point of view, this plan has very low risk and steady rewards.", "從我的角度來看，這個計畫風險很低且回報穩定。"],
+      [37, 4, "I'd say that...", "我會說……", "I'd say that about eighty percent of daily conversation uses common chunks.", "我會說日常對話中大約百分之八十都使用常見語塊。", "I'd say that this is the clearest starry sky I've seen all year.", "我會說這是我今年看過最清澈的星空。"],
+      [38, 4, "It seems to me...", "依我看來似乎……", "It seems to me that people are happier when they spend time in nature.", "依我看來，人們花時間親近大自然時似乎更快樂。", "It seems to me that the rain is finally starting to clear up.", "依我看來，雨勢似乎終於開始放晴了。"],
+      [39, 4, "I feel like...", "我覺得／我有種感覺……", "I feel like having some fresh tropical fruit after our hike.", "健行完之後，我覺得很想吃點新鮮的熱帶水果。", "I feel like my listening comprehension is getting sharper every week.", "我覺得我的英語聽力每週都變得更敏銳了。"],
+      [40, 4, "I believe that...", "我相信／我確信……", "I believe that small daily habits can completely transform your life.", "我相信每天的小習慣能徹底改變你的人生。", "I believe that every guest remembers genuine hospitality.", "我相信每位房客都會記得真誠的款待。"],
+
+      // === Category 5: 對話銜接與轉換 ===
+      [41, 5, "By the way", "順帶一提", "Breakfast is served at eight. By the way, let me know if you're vegetarian.", "早餐八點供應。順帶一提，如果你吃素請告訴我。", "By the way, did you remember to bring your sunglasses?", "順帶一提，你有記得帶太陽眼鏡嗎？"],
+      [42, 5, "Speaking of which", "說到這個", "We need to buy groceries. Speaking of which, we're completely out of coffee beans.", "我們得去買些日用品。說到這個，我們的咖啡豆完全沒了。", "I love coastal drives. Speaking of which, have you ever driven along Highway 11?", "我超愛海岸公路自駕。說到這個，你開過台11線嗎？"],
+      [43, 5, "That reminds me", "那讓我想起……", "You're going to Hualien? That reminds me, I need to call my friend who lives there.", "你要去花蓮嗎？那讓我想起我得打電話給住在那裡的朋友。", "That reminds me—I forgot to water the plants on the balcony this morning!", "那讓我想起——我今天早上忘記幫陽台的植物澆水了！"],
+      [44, 5, "Anyway", "無論如何／總之", "The traffic was awful, and we missed the ferry. Anyway, we're safely here now.", "交通糟透了，我們也錯過了渡輪。總之，我們現在平安抵達了。", "Anyway, let's get back to practicing our English phrases.", "無論如何，我們回到練習英文片語吧。"],
+      [45, 5, "To be honest", "說實話", "To be honest, I used to be nervous speaking English with foreigners.", "說實話，我以前跟外國人說英文時都會很緊張。", "To be honest, I prefer quiet beaches over crowded tourist spots.", "說實話，比起擁擠的觀光景點，我更喜歡安靜的海灘。"],
+      [46, 5, "Actually", "實際上／其實", "Actually, the walk to the beach only takes about five minutes from here.", "其實，從這裡走路到海邊只需要大約五分鐘。", "I thought I lost my keys, but actually they were in my jacket pocket.", "我以為我弄丟了鑰匙，但其實它們就在我的外套口袋裡。"],
+      [47, 5, "You know what", "你知道嗎／我跟你說", "You know what? Let's skip cooking tonight and try that new seafood place.", "我跟你說！我們今晚別煮飯了，去試試那家新開的海鮮餐廳吧。", "You know what? You sound much more natural when you use these chunks!", "你知道嗎？當你用這些語塊時，聽起來道地多了！"],
+      [48, 5, "Come to think of it", "仔細想想／回想起來", "Come to think of it, I haven't checked my email all weekend, and it feels great.", "仔細想想，我整個週末都沒看電子郵件，感覺真棒。", "Come to think of it, we met at that exact same cafe last year.", "回想起來，我們去年就是在同一家咖啡館遇見的。"],
+      [49, 5, "Now that you mention it", "既然你提到了", "Now that you mention it, the ocean does look much bluer today than yesterday.", "既然你提到了，今天的大海看起來確實比昨天藍得多。", "Now that you mention it, I should probably renew my passport soon.", "既然你提到了，我大概應該快點去換發新護照了。"],
+      [50, 5, "On second thought", "轉念一想／重新考慮後", "I'll have an iced tea—actually, on second thought, make it a hot latte.", "我要一杯冰茶——其實，轉念一想，幫我換成熱拿鐵好了。", "On second thought, let's stay indoors until the afternoon thunderstorm passes.", "重新考慮後，我們還是待在室內直到午後雷陣雨過去吧。"],
+
+      // === Category 6: 時間表達 ===
+      [51, 6, "Right now", "立刻／現在", "The sunset over the mountains is breathtaking right now—come take a look!", "現在山頭上的夕陽美得令人屏息——快來看看！", "I'm focusing on building passive income right now so I can retire comfortably.", "我現在正專注於建立被動收入，這樣就能舒適地退休。"],
+      [52, 6, "In a bit", "待會兒／稍微過一下", "I'm finishing up some cleaning, and I'll join you for tea in a bit.", "我正在做最後的打掃，待會兒就過去跟你喝茶。", "Dinner will be ready in a bit, so feel free to wash up first.", "晚餐待會兒就好了，你們可以先去洗洗手。"],
+      [53, 6, "In a while", "過一陣子", "The tide is still high, but we can walk on the sand in a while.", "現在還是漲潮，但過一陣子我們就可以在沙灘上散步了。", "Let's rest our legs here and continue hiking in a while.", "我們在這裡讓雙腳休息一下，過一陣子再繼續健行。"],
+      [54, 6, "The other day", "前幾天", "I ran into an old friend from Taipei at the farmers' market the other day.", "前幾天我在農夫市集巧遇一位來自台北的老朋友。", "The other day, a guest from Canada taught me a great pancake recipe.", "前幾天，一位來自加拿大的房客教了我一道超棒的鬆餅食譜。"],
+      [55, 6, "A while back", "一陣子以前", "We renovated the wooden deck a while back to make it more spacious.", "我們一陣子以前翻修了木棧板露台，讓它變得更寬敞。", "I read a fascinating book about mindful living a while back.", "我一陣子以前讀了一本關於正念生活的精彩好書。"],
+      [56, 6, "These days", "這陣子／近來", "More and more people are choosing slow travel these days.", "這陣子越來越多人選擇慢活旅行。", "I've been waking up naturally without an alarm clock these days.", "我近來不用鬧鐘就能自然醒了。"],
+      [57, 6, "Sooner or later", "遲早", "If you practice aloud every day, you'll become fluent sooner or later.", "如果你每天大聲練習，遲早會說得很流利。", "Sooner or later, all your patient investing will pay off.", "遲早，你所有耐心的投資都會獲得回報。"],
+      [58, 6, "From time to time", "有時／偶爾", "We like to drive down to the harbor from time to time to buy fresh fish.", "我們喜歡偶爾開車去漁港買新鮮的魚。", "Even native speakers pause to think of the right word from time to time.", "就連母語人士有時也會停頓下來想一下恰當的用字。"],
+      [59, 6, "Once in a while", "偶爾／間或", "I usually eat healthy, but I enjoy a sweet dessert once in a while.", "我平常吃得很健康，但偶爾也會享受一下甜點。", "Once in a while, it's nice to turn off your phone for an entire day.", "偶爾把手機關機一整天感覺真的很棒。"],
+      [60, 6, "Every now and then", "時不時", "Every now and then, we spot dolphins swimming off the coast.", "我們時不時會看到海豚在近海游泳。", "I review my old vocabulary notes every now and then to keep them fresh.", "我時不時會複習舊的單字筆記，讓記憶保持鮮明。"],
+
+      // === Category 7: 頻率表達 ===
+      [61, 7, "All the time", "總是／無時無刻", "Travelers ask me about the best local breakfast spots all the time.", "旅客總是問我當地最棒的早餐店在哪裡。", "You don't need to worry about making grammar mistakes all the time.", "你不需要無時無刻擔心犯文法錯誤。"],
+      [62, 7, "Most of the time", "大部分時間", "Most of the time, the weather here is sunny and pleasant.", "大部分時間，這裡的天氣都是晴朗宜人的。", "I work from home most of the time, which saves me hours of commuting.", "我大部分時間都在家工作，這幫我省下了好幾小時的通勤時間。"],
+      [63, 7, "Once in a blue moon", "千載難逢／極為罕見", "It snows on the high peaks only once in a blue moon.", "高山頂峰極為罕見地才會下雪。", "He rarely eats fast food—maybe once in a blue moon when he's traveling.", "他幾乎不吃速食——大概只有旅行時千載難逢才會吃一次。"],
+      [64, 7, "Every single day", "每一天", "I listen to English podcasts for fifteen minutes every single day.", "我每一天都會聽十五分鐘的英文播客。", "Hearing the ocean waves every single day never gets old.", "每一天聽著海浪聲永遠不會膩。"],
+      [65, 7, "More often than not", "往往／多半", "More often than not, the simplest solution is the best one.", "往往最簡單的解決方案就是最好的。", "When you smile at strangers, more often than not they'll smile right back.", "當你對陌生人微笑時，他們多半也會報以微笑。"],
+      [66, 7, "Hardly ever", "幾乎從不", "Since moving to the countryside, I hardly ever get stuck in traffic.", "自從搬到鄉下後，我幾乎從不塞車。", "She hardly ever watches TV; she prefers reading or gardening.", "她幾乎從不看電視；她更喜歡閱讀或做園藝。"],
+      [67, 7, "On a regular basis", "定期地／經常性地", "We check and clean the air conditioners on a regular basis.", "我們會定期檢查並清潔冷氣機。", "Reviewing your financial goals on a regular basis keeps you on track.", "定期檢視你的財務目標能讓你保持在正軌上。"],
+      [68, 7, "Now and then", "偶爾", "We host small acoustic music nights on the lawn now and then.", "我們偶爾會在草地上舉辦小型不插電音樂夜。", "It's totally fine to treat yourself to a nice dinner now and then.", "偶爾犒賞自己吃頓大餐完全沒問題。"],
+      [69, 7, "Day in day out", "日復一日", "Practicing a little bit day in day out builds true confidence.", "日復一日練習一點點，就能建立真正的自信。", "He worked hard day in day out for years before achieving financial freedom.", "他在實現財務自由之前，日復一日努力工作了好幾年。"],
+      [70, 7, "Around the clock", "晝夜不息／全天候", "Convenience stores in Taiwan are open around the clock.", "台灣的便利商店是全天候二十四小時營業的。", "The hospital staff works around the clock to take care of patients.", "醫院工作人員晝夜不息地照顧病患。"],
+
+      // === Category 8: 情緒與反應 ===
+      [71, 8, "No way", "絕不可能／不會吧", "You hiked all the way up that mountain in two hours? No way!", "你只花兩小時就一路爬上那座山頂了？不會吧！", "No way! I can't believe we both graduated from the same university.", "不會吧！真不敢相信我們竟然同一所大學畢業。"],
+      [72, 8, "Are you serious", "你是認真的嗎", "Are you serious? You found front-row concert tickets at half price?", "你是認真的嗎？你用半價買到了演唱會第一排的門票？", "You're planning to cycle around the entire island next week? Are you serious?", "你下週打算騎單車環島一圈？你是認真的嗎？"],
+      [73, 8, "You're kidding", "你在開玩笑吧", "You're kidding! It's already five o'clock? Time really flies when we're chatting.", "你在開玩笑吧！已經五點了？我們聊天的時候時間過得真快。", "You're kidding—you built all this wooden furniture by yourself?", "你在開玩笑吧——這些木頭家具全都是你自己做的？"],
+      [74, 8, "I can't believe it", "真不敢相信", "I can't believe it—I actually understood the entire English movie without subtitles!", "真不敢相信——我竟然不用字幕就看懂整部英文電影了！", "Look at that double rainbow over the valley! I can't believe it!", "看山谷上方的雙彩虹！真不敢相信！"],
+      [75, 8, "That's crazy", "太瘋狂了／不可思議", "Three hundred people signed up for the marathon in ten minutes? That's crazy!", "十分鐘內有三百人報名馬拉松？太不可思議了！", "That's crazy how fast the weather changes in the mountains.", "山上的天氣變化之快真是不可思議。"],
+      [76, 8, "That's awesome", "太棒了", "You finally booked your dream trip to New Zealand? That's awesome!", "你終於訂好夢想中的紐西蘭之旅了？太棒了！", "That's awesome that you're teaching yourself English every day.", "你每天自學英文真是太棒了。"],
+      [77, 8, "That's terrible", "太糟糕了", "Your flight got delayed by six hours? Oh no, that's terrible!", "你的班機延誤了六個小時？噢不，那太糟糕了！", "That's terrible that it rained during your entire beach vacation.", "你整個海灘假期都在下雨，真是太糟糕了。"],
+      [78, 8, "Poor thing", "真可憐／好心疼", "The stray puppy was shivering in the rain. Poor thing, let's dry him off.", "那隻流浪小狗在雨中發抖。真可憐，我們幫牠擦乾吧。", "You caught a cold right before the long weekend? Poor thing, get plenty of rest.", "你在連假前夕感冒了？好心疼，多休息喔。"],
+      [79, 8, "Good for you", "真為你高興／替你高興", "You reached your savings goal six months ahead of schedule? Good for you!", "你比預定時間提早六個月達成儲蓄目標了？真為你高興！", "Good for you for taking time off to focus on your health.", "你請假專注於照顧健康，真替你高興。"],
+      [80, 8, "I'm so sorry to hear that", "聽到這消息真替你難過", "I'm so sorry to hear that your grandmother is in the hospital.", "聽到你奶奶住院的消息，真替你難過。", "You lost your wallet on the train? I'm so sorry to hear that—did you report it?", "你在火車上弄丟錢包了？聽到這消息真替你難過——你掛失了嗎？"],
+
+      // === Category 9: 決策與偏好 ===
+      [81, 9, "I'd rather", "我寧可／我寧願", "I'd rather wake up early to see the sunrise than sleep in.", "我寧願早起看日出，也不想睡懶覺。", "If you don't mind, I'd rather walk along the coast than take a taxi.", "如果你不介意，我寧可沿著海岸散步，也不想搭計程車。"],
+      [82, 9, "I'd prefer to", "我更偏好……", "I'd prefer to stay in a quiet local B&B rather than a big chain hotel.", "我更偏好住在安靜的當地民宿，而不是大型連鎖飯店。", "I'd prefer to pay in cash if that works better for you.", "如果對你比較方便的話，我更偏好用現金付款。"],
+      [83, 9, "I'm not really into...", "我其實對……不太感興趣", "I'm not really into crowded shopping malls; I prefer quiet bookstores.", "我其實對擁擠的購物中心不太感興趣；我更喜歡安靜的書店。", "To be honest, I'm not really into risky short-term stock trading.", "老實說，我其實對高風險的短線股票交易不太感興趣。"],
+      [84, 9, "I'm more of a...", "我比較偏向是……類型的人", "I'm more of a morning person—my energy is highest right after dawn.", "我比較偏向是早起型的人——黎明剛過時我的精力最充沛。", "When it comes to drinks, I'm more of a tea drinker than a coffee lover.", "說到飲料，我比較偏向是愛喝茶的人，而不是咖啡控。"],
+      [85, 9, "It's up to you", "由你決定／隨你", "We can have dinner at six or seven—it's completely up to you.", "我們可以六點或七點吃晚餐——完全由你決定。", "Which trail should we take today? — It's up to you, you're the tour guide!", "我們今天要走哪條步道？— 隨你決定，你是導遊！"],
+      [86, 9, "Whatever works for you", "看你怎麼方便都行", "Morning or afternoon for our English chat? — Whatever works for you!", "我們的英文聊天約早上還是下午？— 看你怎麼方便都行！", "We can check out at ten or eleven, whatever works for you.", "我們十點或十一點退房都可以，看你怎麼方便都行。"],
+      [87, 9, "I'm fine with that", "那樣我可以接受", "There's only a twin room left instead of a double. — No problem, I'm fine with that.", "只剩雙床房，沒有雙人床房了。— 沒問題，那樣我可以接受。", "If we need to reschedule due to rain, I'm fine with that.", "如果因為下雨需要改期，那樣我可以接受。"],
+      [88, 9, "I don't mind", "我不介意", "Do you mind sitting near the kitchen? — Not at all, I don't mind.", "你介意坐在靠近廚房的位置嗎？— 一點也不，我不介意。", "I don't mind driving if you're feeling tired.", "如果你覺得累的話，我不介意由我來開車。"],
+      [89, 9, "Sounds good to me", "我覺得聽起來很棒", "How about grabbing local dumplings and walking by the harbor? — Sounds good to me!", "去買點在地水餃然後在港口邊散步如何？— 我覺得聽起來很棒！", "Let's practice ten new chunks every morning. — Sounds good to me!", "我們每天早上練習十個新語塊吧。— 我覺得聽起來很棒！"],
+      [90, 9, "I'm okay with either", "兩個我都行", "Do you want pasta or fried rice for lunch? — I'm okay with either, both sound delicious.", "午餐你想吃義大利麵還是炒飯？— 兩個我都行，聽起來都很好吃。", "Window seat or aisle seat? — I'm okay with either on a short flight.", "靠窗座位還是走道座位？— 短程班機的話兩個我都行。"],
+
+      // === Category 10: 釐清與確認 ===
+      [91, 10, "What do you mean", "你的意思是？", "What do you mean by 'house rules'? Could you give me an example?", "你說的「住宿公約」是什麼意思？你能舉個例子嗎？", "You say this stock is undervalued—what do you mean exactly?", "你說這支股票被低估了——你的確切意思是？"],
+      [92, 10, "Could you say that again", "你能再說一次嗎", "Sorry, the wind was blowing—could you say that again a bit slower?", "抱歉，剛剛風太大了——你能稍微慢一點再說一次嗎？", "Could you say that again? I want to make sure I got the Wi-Fi password right.", "你能再說一次嗎？我想確認我有聽對 Wi-Fi 密碼。"],
+      [93, 10, "I didn't quite catch that", "我剛沒完全聽清楚", "I didn't quite catch that last word—could you spell it for me?", "我剛沒完全聽清楚最後一個字——你能拼給我聽嗎？", "Sorry, I didn't quite catch that; the train was passing by.", "抱歉，我剛沒完全聽清楚；剛剛有火車經過。"],
+      [94, 10, "Can you repeat that", "你能重複一遍嗎", "Can you repeat that phone number so I can write it down?", "你能重複一遍那個電話號碼讓我記下來嗎？", "Can you repeat that phrase one more time? I love how natural it sounds.", "你能再重複一遍那個片語嗎？我喜歡它聽起來這麼自然。"],
+      [95, 10, "I'm not sure I follow", "我不太確定是否有跟上你的意思", "I'm not sure I follow—do we turn left at the temple or go straight?", "我不太確定是否有跟上你的意思——我們是在廟口左轉還是直走？", "You lost me on the tax part; I'm not sure I follow how it's calculated.", "稅務那部分我聽糊塗了；我不太確定是否有跟上它是怎麼計算的。"],
+      [96, 10, "Could you explain that", "你能解釋一下嗎", "Could you explain that idiom to me? I've never heard it before.", "你能向我解釋一下那個成語嗎？我以前從來沒聽過。", "Could you explain that cancellation policy one more time?", "你能再解釋一次那個取消訂房政策嗎？"],
+      [97, 10, "What was that", "你剛剛說什麼？", "What was that? Did you hear a bird singing outside the window?", "剛剛那是什麼聲音？你有聽到窗外有鳥在唱歌嗎？", "Excuse me, what was that? I was wearing my headphones.", "不好意思，你剛剛說什麼？我剛才戴著耳機。"],
+      [98, 10, "Come again", "再說一次？／你說什麼？", "Come again? You walked twenty kilometers along the coast today?", "再說一次？你今天沿著海岸走了二十公里？", "Come again? I couldn't hear you over the coffee machine.", "你說什麼？咖啡機聲音太大我沒聽見。"],
+      [99, 10, "I'm a bit confused", "我有點被搞混了", "I'm a bit confused—is our tour meeting at the north exit or south exit?", "我有點被搞混了——我們的導覽是在北出口還是南出口集合？", "I'm a bit confused about the difference between these two prepositions.", "我對這兩個介系詞的差別有點搞混了。"],
+      [100, 10, "Just to be clear", "為了確認清楚", "Just to be clear, breakfast is included in the room rate, right?", "為了確認清楚，房價已經包含早餐了，對嗎？", "Just to be clear, we're meeting tomorrow morning at seven sharp.", "為了確認清楚，我們明天早上七點整準時見面。"],
+
+      // === Category 11: 給予建議 ===
+      [101, 11, "Why don't you...", "你何不……", "Why don't you rent an electric scooter to explore the coastline easily?", "你何不租一台電動機車，輕鬆探索海岸線呢？", "Why don't you shadow the audio recordings to improve your intonation?", "你何不跟著錄音檔做跟讀練習，來改善你的語調呢？"],
+      [102, 11, "You should probably...", "你大概應該……", "You should probably bring a light jacket; it gets breezy by the ocean at night.", "你大概應該帶件薄外套；晚上海邊會起風。", "You should probably book your train tickets early for the holiday weekend.", "連假週末的火車票，你大概應該提早預訂。"],
+      [103, 11, "Have you tried...", "你試過……嗎", "Have you tried the local steamed buns near the train station yet?", "你試過火車站附近那家在地的包子了嗎？", "Have you tried setting a daily ten-minute timer for English speaking practice?", "你試過設定每天十分鐘的計時器來練習英語口說嗎？"],
+      [104, 11, "Maybe you could...", "或許你可以……", "Maybe you could take the scenic mountain road on your way back.", "或許你回程時可以走風景優美的山線公路。", "Maybe you could write down three new sentences in a journal every night.", "或許你每天晚上可以在日記裡寫下三個新句子。"],
+      [105, 11, "It might be a good idea to...", "……可能是個好主意", "It might be a good idea to apply sunscreen before heading to the beach.", "去海灘前先擦防曬乳可能是個好主意。", "It might be a good idea to keep an umbrella in your backpack just in case.", "在背包裡放把雨傘以防萬一，可能是個好主意。"],
+      [106, 11, "How about...", "……如何／怎麼樣？", "How about starting our day with a quiet walk along the rice fields?", "我們以沿著稻田安靜散步來開啟新的一天，怎麼樣？", "How about reviewing yesterday's chunks before learning new ones?", "在學新語塊之前先複習昨天的語塊如何？"],
+      [107, 11, "What if you...", "假使你……呢？", "What if you automated your monthly savings so you don't even have to think about it?", "假使你把每月的儲蓄設定成自動轉帳，連想都不用想呢？", "What if you stayed one extra day to really unwind?", "假使你多留一天好好放鬆身心呢？"],
+      [108, 11, "You might want to...", "你或許會想要……", "You might want to wear comfortable sneakers for the forest trail.", "走森林步道時，你或許會想要穿舒適的運動鞋。", "You might want to check the tide schedule before visiting the sea caves.", "去海蝕洞之前，你或許會想要先查一下潮汐表。"],
+      [109, 11, "I'd recommend...", "我會建議……", "I'd recommend visiting the hot springs right after sunset.", "我會建議在日落後馬上去泡溫泉。", "I'd recommend focusing on whole chunks rather than memorizing single words.", "我會建議專注於整個語塊，而不是死背單一單字。"],
+      [110, 11, "If I were you...", "如果我是你……", "If I were you, I wouldn't rush—take your time and soak in the view.", "如果我是你，我不會趕時間——慢慢來，沉浸在這片美景中。", "If I were you, I'd keep those long-term dividend stocks.", "如果我是你，我會繼續持有那些長期配息股。"],
+
+      // === Category 12: 因果關聯 ===
+      [111, 12, "That's why...", "這就是為什麼……", "The air here is so clean and fresh—that's why I love living in Taitung.", "這裡的空氣如此清新——這就是為什麼我熱愛住在台東。", "Chunks help you speak without translating in your head; that's why they're so useful.", "語塊能幫你不用在腦中翻譯就直接開口；這就是為什麼它們這麼實用。"],
+      [112, 12, "Because of that...", "因為那個緣故……", "A big storm hit the coast last night. Because of that, the ferries are canceled today.", "昨晚一場大風雨襲擊海岸。因為那個緣故，今天的渡輪停航了。", "She practiced listening every morning, and because of that, her pronunciation improved fast.", "她每天早上練習聽力，因為那個緣故，她的發音進步神速。"],
+      [113, 12, "As a result...", "結果／因此……", "We planted dozens of native trees; as a result, many birds now visit our yard.", "我們種了幾十棵原生樹木；因此，現在有很多鳥兒會造訪我們的院子。", "He avoided impulsive spending, and as a result, his savings grew steadily.", "他避免了衝動消費，結果他的儲蓄穩健成長。"],
+      [114, 12, "That's the reason...", "那就是……的原因", "We want our guests to truly rest—that's the reason we don't put TVs in the rooms.", "我們希望房客能真正休息——那就是我們不在房間放電視的原因。", "That's the reason I always carry a reusable water bottle when hiking.", "那就是我健行時總是隨身攜帶環保水壺的原因。"],
+      [115, 12, "Due to...", "由於……", "Due to heavy rain in the mountains, the hiking trail is temporarily closed.", "由於山區下大雨，這條健行步道暫時封閉。", "The train was delayed by ten minutes due to signal maintenance.", "由於號誌維修，火車誤點了十分鐘。"],
+      [116, 12, "Thanks to...", "多虧了／幸虧……", "Thanks to your clear directions, we found the hidden waterfall easily.", "多虧了你清晰的指路，我們輕鬆找到了那座秘境瀑布。", "Thanks to compound interest, small regular investments grow huge over time.", "多虧了複利效應，定期的小額投資隨時間會變得非常可觀。"],
+      [117, 12, "That led to...", "那導致了……", "We started chatting over morning coffee, and that led to a lifelong friendship.", "我們在晨間咖啡時開始聊天，而那促成了一段一輩子的友誼。", "Poor sleep led to low energy during our afternoon hike.", "睡眠不足導致我們下午健行時體力不濟。"],
+      [118, 12, "It caused...", "它引發了……", "The strong wind knocked over a branch, and it caused a brief power outage.", "強風吹斷了一根樹枝，引發了短暫的停電。", "Eating too late at night caused me to wake up feeling sluggish.", "晚上太晚吃東西引發我隔天醒來感覺昏昏沉沉。"],
+      [119, 12, "So that's why...", "所以這就是為什麼……", "Oh, you grew up by the sea! So that's why you're such a strong swimmer.", "噢，你在海邊長大的！所以這就是為什麼你這麼會游泳。", "So that's why the café was closed—it's a national holiday today!", "所以這就是為什麼咖啡廳沒開——今天是國定假日！"],
+      [120, 12, "That's how...", "那就是……的方式／情況", "We greet every guest with homemade tea—that's how we welcome people here.", "我們用自製茶飲迎接每位房客——那就是我們這裡歡迎客人的方式。", "Practicing ten minutes a day—that's how I finally mastered these 200 chunks.", "每天練習十分鐘——那就是我最終精通這兩百個語塊的方式。"],
+
+      // === Category 13: 確定與懷疑 ===
+      [121, 13, "I'm pretty sure", "我蠻確定的", "I'm pretty sure the last train leaves at nine-thirty tonight.", "我蠻確定今晚的末班火車是九點半發車。", "I'm pretty sure we left our umbrellas by the front door.", "我蠻確定我們把雨傘放在前門旁邊了。"],
+      [122, 13, "I'm positive that...", "我十分篤定……", "I'm positive that this is the right trail to the summit.", "我十分篤定這是通往山頂的正確步道。", "I'm positive that you're going to love the local organic coffee.", "我十分篤定你一定會愛上當地的有機咖啡。"],
+      [123, 13, "No doubt about it", "毫無疑問", "Taitung has some of the best stargazing spots in Taiwan, no doubt about it.", "台東擁有全台灣最棒的觀星地點，毫無疑問。", "Practice makes permanent—no doubt about it.", "熟能生巧（練習會變成永久記憶）——毫無疑問。"],
+      [124, 13, "I'm not entirely sure", "我不是很完全確定", "I'm not entirely sure if the museum requires advance reservations.", "我不是很完全確定博物館是否需要提前預約。", "I'm not entirely sure how long the drive takes during holiday traffic.", "我不是很完全確定連假塞車時開車要花多久。"],
+      [125, 13, "I could be wrong, but...", "我也許有錯，但……", "I could be wrong, but I think that mountain over there is Mount Dulan.", "我也許有錯，但我覺得那邊那座山是都蘭山。", "I could be wrong, but it looks like it might rain later this afternoon.", "我也許有錯，但看起來今天下午晚點可能會下雨。"],
+      [126, 13, "I highly doubt it", "我非常懷疑", "Will the crowded tourist bus come down this narrow country lane? I highly doubt it.", "擁擠的觀光巴士會開進這條窄小的鄉間小路嗎？我非常懷疑。", "I highly doubt it will get cold enough to need a heavy winter coat here.", "我非常懷疑這裡會冷到需要穿厚重的冬衣。"],
+      [127, 13, "There's no way", "絕不可能", "There's no way we can finish all this delicious food by ourselves!", "我們絕不可能自己把這麼多美食全部吃完！", "There's no way you can learn a language overnight—enjoy the journey!", "你絕不可能一夜之間學會一種語言——好好享受這個過程吧！"],
+      [128, 13, "It's hard to say", "很難說", "Will the market go up or down tomorrow? It's hard to say in the short term.", "明天市場會漲還是會跌？短期內很難說。", "It's hard to say when the cherry blossoms will reach full bloom this year.", "今年櫻花何時會盛開實在很難說。"],
+      [129, 13, "I'm confident that...", "我很有信心……", "I'm confident that with regular practice, you'll speak with ease.", "我很有信心，只要定期練習，你就能輕鬆開口說英文。", "I'm confident that our guests will enjoy the newly renovated garden.", "我很有信心我們的房客會喜歡剛翻修好的花園。"],
+      [130, 13, "I have no idea", "我毫無頭緒／我完全不知道", "Where did I put my reading glasses? Honestly, I have no idea!", "我把老花眼鏡放哪裡了？老實說，我完全不知道！", "I have no idea why the Wi-Fi slowed down for a second, let's check the router.", "我毫無頭緒為什麼 Wi-Fi 剛才變慢了一下，我們來檢查一下路由器。"],
+
+      // === Category 14: 道歉與藉口 ===
+      [131, 14, "I'm so sorry", "非常抱歉", "I'm so sorry to keep you waiting—the morning traffic was unexpectedly heavy.", "非常抱歉讓你久等了——早上的交通出乎意料地擁擠。", "I'm so sorry, I accidentally took your umbrella by mistake!", "非常抱歉，我不小心拿錯了你的雨傘！"],
+      [132, 14, "My apologies", "我的歉意／真不好意思", "My apologies for the delayed reply; I was out in the garden all morning.", "真不好意思這麼晚才回覆；我整個早上都在花園裡忙。", "My apologies for the confusion regarding the breakfast hours.", "對於早餐時間造成的誤會，致上我的歉意。"],
+      [133, 14, "I didn't mean to", "我不是故意的", "Oh, I didn't mean to wake you up so early! Please go back to sleep.", "噢，我不是故意這麼早吵醒你的！請繼續睡吧。", "I didn't mean to interrupt you—please finish what you were saying.", "我不是故意打斷你的——請繼續把話說完。"],
+      [134, 14, "That's my fault", "那是我的錯", "We missed the highway exit—that's my fault, I was distracted by the scenery.", "我們錯過了高速公路出口——那是我的錯，我被風景分散了注意力。", "That's my fault for forgetting to send you the map link earlier.", "我忘記早點把地圖連結傳給你，那是我的錯。"],
+      [135, 14, "My bad", "我的疏忽／抱歉抱歉", "Oh, my bad! I thought we agreed to meet at eight, not seven-thirty.", "噢，抱歉抱歉！我以為我們約好八點見面，不是七點半。", "My bad, I forgot to turn off the porch light last night.", "我的疏忽，我昨晚忘記關掉門廊的燈了。"],
+      [136, 14, "I'm afraid I can't", "恐怕我沒辦法", "I'm afraid I can't join the hike tomorrow; I have guests checking in.", "恐怕我明天沒辦法參加健行了；我有房客要辦理入住。", "I'm afraid I can't offer a late checkout today since the room is booked.", "恐怕今天沒辦法提供延遲退房，因為房間已經有人預訂了。"],
+      [137, 14, "Unfortunately", "很遺憾地／不幸地", "Unfortunately, the outdoor night market is canceled tonight due to rain.", "很遺憾地，今晚的戶外夜市因為下雨取消了。", "Unfortunately, we're completely booked for the upcoming New Year weekend.", "很遺憾地，即將到來的跨年週末我們已經全部客滿了。"],
+      [138, 14, "I apologize for...", "我為……致歉", "I apologize for the noise outside; the neighbors are trimming their trees.", "我為外面的噪音致歉；鄰居正在修剪樹木。", "I apologize for any inconvenience caused by the water maintenance.", "對於停水維修造成的任何不便，我深表歉意。"],
+      [139, 14, "Excuse me for...", "請原諒我……", "Excuse me for stepping out for a moment; I need to answer a quick call.", "請原諒我離開一下；我需要接一通簡短的電話。", "Excuse me for asking, but where did you get that lovely straw hat?", "請原諒我冒昧一問，你那頂漂亮的草帽是在哪裡買的？"],
+      [140, 14, "Sorry about that", "那件事真抱歉", "The hot water took a minute to warm up—sorry about that!", "熱水花了一分鐘才變熱——那件事真抱歉！", "I spilled a little water on the table. Sorry about that, let me wipe it up.", "我不小心灑了一點水在桌上。真抱歉，讓我來擦乾淨。"],
+
+      // === Category 15: 感謝與感激 ===
+      [141, 15, "Thanks so much", "非常感謝", "Thanks so much for sharing these fresh mangoes from your orchard!", "非常感謝你分享這些從你果園採的新鮮芒果！", "Thanks so much for your patience while I practiced my English.", "非常感謝你剛剛我練習英文時的耐心。"],
+      [142, 15, "I really appreciate it", "我真的很感激", "Thank you for picking us up from the station—I really appreciate it.", "謝謝你來車站接我們——我真的很感激。", "You took the time to explain every detail. I really appreciate it.", "你花時間解釋了每一個細節，我真的很感激。"],
+      [143, 15, "That's very kind of you", "你人真好", "You brought homemade pineapple cakes for us? That's very kind of you!", "你帶了手工鳳梨酥給我們？你人真好！", "Offering to help us carry our bags—that's very kind of you.", "主動提出幫我們提行李——你人真好。"],
+      [144, 15, "I'm grateful for...", "我對……心懷感激", "I'm grateful for the peaceful life we've built here by the coast.", "我對我們在海岸邊建立的平靜生活心懷感激。", "I'm grateful for friends who encourage me to keep learning every day.", "我對那些鼓勵我每天持續學習的朋友心懷感激。"],
+      [145, 15, "Thanks a million", "千恩萬謝／萬分感謝", "You found my lost sunglasses on the beach? Thanks a million!", "你在海灘上找到了我弄丟的太陽眼鏡？萬分感謝！", "Thanks a million for recommending that quiet coastal café.", "千恩萬謝你推薦了那家安靜的海岸咖啡廳。"],
+      [146, 15, "I owe you one", "我欠你一次人情", "Thanks for covering my shift while I went to the dentist—I owe you one!", "謝謝你在我去看牙醫時幫我代班——我欠你一次人情！", "You fixed my bicycle tire so quickly! I owe you one.", "你這麼快就幫我修好了腳踏車輪胎！我欠你一次人情。"],
+      [147, 15, "You're a lifesaver", "你真是我的救命恩人／救星", "You brought an extra umbrella? You're a lifesaver!", "你多帶了一把雨傘？你真是我的救星！", "Thanks for lending me your charger right before my phone died—you're a lifesaver!", "謝謝你在我手機快沒電前借我充電器——你真是我的救命恩人！"],
+      [148, 15, "I can't thank you enough", "感激不盡", "For taking such wonderful care of our family during our stay, I can't thank you enough.", "感謝你們在我們住宿期間如此無微不至地照顧我們一家人，感激不盡。", "I can't thank you enough for your thoughtful travel tips.", "對於你貼心的旅遊建議，我真的感激不盡。"],
+      [149, 15, "Much appreciated", "非常感謝", "Thanks for keeping the common area so clean and tidy—much appreciated!", "謝謝你們保持公共區域這麼乾淨整潔——非常感謝！", "Your feedback on my English pronunciation is much appreciated.", "非常感謝你對我英文發音的回饋。"],
+      [150, 15, "That means a lot", "這對我意義重大", "Hearing that you felt right at home here—that means a lot to us.", "聽到你說在這裡感覺就像在家一樣——這對我們意義重大。", "Thank you for cheering me on; that means a lot when learning something new.", "謝謝你為我加油打氣；在學習新事物時這對我意義重大。"],
+
+      // === Category 16: 描述情況與換句話說 ===
+      [151, 16, "It's kind of...", "有點兒……", "It's kind of chilly this morning, so grab a sweater before walking the dog.", "今天早上天氣有點兒涼，遛狗前先拿件毛衣吧。", "It's kind of hard to describe how peaceful the valley looks at dawn.", "黎明時分山谷看起來有多寧靜，這有點兒難以形容。"],
+      [152, 16, "It's sort of like...", "那有點像是……", "Shadowing English audio is sort of like singing along to your favorite song.", "跟著英文音檔跟讀，那有點像是跟著你最喜歡的歌一起唱。", "Living in a small village is sort of like being part of one big family.", "住在小村莊裡有點像是成為一個大家庭的一份子。"],
+      [153, 16, "It's pretty much...", "基本上幾乎就是……", "Once you master these 200 chunks, it's pretty much smooth sailing in daily chats.", "一旦你掌握了這兩百個語塊，日常聊天基本上幾乎就是一帆風順了。", "The trail is pretty much flat all the way to the observation deck.", "這條步道一路到觀景台基本上幾乎都是平路。"],
+      [154, 16, "It's more or less...", "大體上／或多或少是……", "The guesthouse renovation is more or less finished—just a few plants left to add.", "民宿的翻修大體上已經完成了——只剩幾盆植物還沒擺上去。", "The two train routes take more or less the same amount of time.", "這兩條火車路線花的時間或多或少差不多。"],
+      [155, 16, "It's basically...", "基本上就是……", "Index investing is basically owning a tiny piece of hundreds of great companies.", "指數投資基本上就是擁有數百家優質企業的一小部分。", "A 'chunk' is basically a group of words that native speakers naturally say together.", "「語塊」基本上就是母語人士自然連在一起說的一組單字。"],
+      [156, 16, "To put it simply", "簡單來說", "To put it simply, spend less than you earn and invest the rest wisely.", "簡單來說，花得比賺得少，然後明智地投資剩下的錢。", "To put it simply, we want every guest to leave feeling refreshed.", "簡單來說，我們希望每位房客離開時都感到神清氣爽。"],
+      [157, 16, "In other words", "換句話說", "The ferry is weather-dependent; in other words, always have a backup plan.", "渡輪要看天氣狀況；換句話說，永遠要有備案。", "He's financially independent—in other words, he works by choice, not necessity.", "他已經財務獨立了——換句話說，他工作是出於選擇，而不是被迫。"],
+      [158, 16, "What I mean is...", "我的意思是……", "I love quiet mornings—what I mean is, I enjoy waking up before the world gets busy.", "我喜歡安靜的早晨——我的意思是，我享受在世界變得忙碌前醒來。", "Don't worry about perfection; what I mean is, focus on communicating your ideas.", "別擔心完美無缺；我的意思是，專注於傳達你的想法就好。"],
+      [159, 16, "The thing is...", "問題是／重點是……", "I'd love to stay longer, but the thing is, my flight leaves tomorrow morning.", "我很想多留幾天，但重點是，我的班機明天早上就要起飛了。", "The thing is, you don't need big words to sound fluent in English.", "重點是，你不需要用艱深的單字也能讓英文聽起來很流利。"],
+      [160, 16, "Here's the deal", "事情是這樣的／規矩是這樣的", "Here's the deal: you make the coffee, and I'll toast the homemade bread.", "事情是這樣的：你負責煮咖啡，我來烤手工麵包。", "Here's the deal—if we leave by six, we'll catch the sunrise at the beach.", "事情是這樣的——如果我們六點前出發，就能在海灘趕上日出。"],
+
+      // === Category 17: 補充資訊 ===
+      [161, 17, "On top of that", "此外／再加上", "The room has a private balcony, and on top of that, breakfast is homemade.", "這間房有私人陽台，此外，早餐還是手工現做的。", "He speaks fluent English, and on top of that, he's learning Japanese too.", "他說得一口流利的英文，再加上他也在學日文。"],
+      [162, 17, "Not only that", "不僅如此", "Walking every morning clears my mind; not only that, it keeps me healthy.", "每天早上散步能讓我的思緒清晰；不僅如此，這也讓我保持健康。", "The local market has fresh fruit; not only that, the prices are super reasonable.", "當地市場有新鮮水果；不僅如此，價格還非常實惠。"],
+      [163, 17, "Plus", "再加上", "Let's take the coastal highway—the view is gorgeous, plus there's less traffic.", "我們走海岸公路吧——風景美極了，再加上車流也比較少。", "This app works offline, plus it has built-in voice pronunciation!", "這個應用程式可以離線使用，再加上它內建語音發音功能！"],
+      [164, 17, "And another thing", "還有另一件事", "Bring a hat for the sun—and another thing, don't forget your reusable water bottle.", "帶頂帽子遮陽——還有另一件事，別忘了你的環保水壺。", "And another thing: the local bakery sells out of cinnamon rolls by noon.", "還有另一件事：當地麵包店的肉桂捲到了中午就會賣光。"],
+      [165, 17, "Not to mention", "更不用說／何況", "Living near the ocean is relaxing, not to mention how amazing the seafood is.", "住在海邊非常放鬆，更不用說這裡的海鮮有多棒了。", "Learning chunks saves time, not to mention it boosts your listening skills.", "學習語塊很省時間，何況它還能提升你的聽力技巧。"],
+      [166, 17, "What's more", "更有甚者／而且", "The trail is shaded by giant trees; what's more, there's a cool stream halfway up.", "這條步道有巨樹遮蔭；而且，半山腰還有一條清涼的小溪。", "She finished the marathon, and what's more, she beat her personal best time.", "她跑完了馬拉松，更有甚者，她還打破了自己的個人最佳紀錄。"],
+      [167, 17, "In addition to that", "除此之外", "We offer free bicycle rentals; in addition to that, we provide local trail maps.", "我們提供免費腳踏車租借；除此之外，我們還提供當地步道地圖。", "In addition to that, drinking plenty of water helps prevent jet lag.", "除此之外，多喝水有助於預防時差反應。"],
+      [168, 17, "Also", "也／並且", "We have herbal tea in the lounge, and we also have freshly roasted coffee.", "我們交誼廳有花草茶，並且也有新鮮烘焙的咖啡。", "Also, feel free to pick some fresh mint leaves from our garden.", "也歡迎隨時從我們花園裡摘些新鮮薄荷葉。"],
+      [169, 17, "As well as", "以及／還有", "The package includes accommodation as well as a guided sunrise tour.", "這個套裝行程包含住宿，以及一場有導覽的日出之旅。", "Reading aloud trains your mouth muscles as well as your ears.", "大聲朗讀能訓練你的口腔肌肉，還有你的耳朵。"],
+      [170, 17, "Besides that", "除了那之外", "It rained for an hour this morning, but besides that, the weather has been perfect.", "今天早上下了一小時的雨，但除了那之外，天氣一直都很完美。", "Besides that, is there anything else I can assist you with during your stay?", "除了那之外，在您住宿期間還有什麼我可以協助的嗎？"],
+
+      // === Category 18: 轉折與對比 ===
+      [171, 18, "On the other hand", "另一方面", "City life is convenient; on the other hand, country life is much more peaceful.", "城市生活很便利；另一方面，鄉村生活則寧靜得多。", "High-yield stocks pay nice dividends; on the other hand, growth stocks can rise faster.", "高股息股票配息不錯；另一方面，成長股上漲的速度可能更快。"],
+      [172, 18, "Having said that", "話雖如此", "The mountain road has many curves. Having said that, the view at the top is unbeatable.", "這條山路有很多彎道。話雖如此，山頂的風景真是無與倫比。", "English has many idioms; having said that, focusing on 200 core chunks covers most needs.", "英文有很多慣用語；話雖如此，專注於兩百個核心語塊就能涵蓋大部分需求。"],
+      [173, 18, "Then again", "不過話說回來", "I should probably go to bed early—then again, the meteor shower peaks at midnight!", "我大概應該早點上床睡覺——不過話說回來，流星雨在午夜達到最高峰呢！", "It's a bit far to walk, then again, the weather is so nice today.", "走路過去是有點遠，不過話說回來，今天天氣這麼好。"],
+      [174, 18, "But still", "但儘管如此", "I've visited this beach a hundred times, but still, every sunset feels magical.", "這片海灘我已經來過一百次了，但儘管如此，每一次日落依然讓人覺得充滿魔力。", "It's just a small step each day, but still, it adds up over a year.", "每天只是一小步，但儘管如此，一年累積下來也很可觀。"],
+      [175, 18, "At the same time", "但與此同時", "Running a guesthouse is hard work, but at the same time, it's deeply rewarding.", "經營民宿很辛苦，但與此同時，這也是一份非常有成就感的工作。", "I want to save for the future, and at the same time, enjoy life today.", "我想為未來儲蓄，但與此同時，也想享受當下的生活。"],
+      [176, 18, "Even so", "即便如此", "The forecast predicts a slight chance of rain; even so, let's bring our picnic mat.", "氣象預報預測有微小的降雨機率；即便如此，我們還是帶上野餐墊吧。", "He already speaks well; even so, he practices new phrases every single morning.", "他英文已經說得很好了；即便如此，他每天早上還是會練習新片語。"],
+      [177, 18, "Be that as it may", "儘管情況如此", "The ferry ride can be a bit bumpy. Be that as it may, Green Island is worth visiting.", "搭渡輪可能會有點顛簸。儘管情況如此，綠島還是非常值得一遊。", "Be that as it may, we should always stick to our long-term principles.", "儘管情況如此，我們還是應該始終堅持我們的長期原則。"],
+      [178, 18, "That being said", "話說回來／話雖這麼說", "Our village is very quiet at night. That being said, you'll hear plenty of frogs and crickets!", "我們村莊晚上非常安靜。話說回來，你會聽到很多青蛙和蟋蟀的叫聲！", "That being said, let's review the whole list one more time to be sure.", "話雖這麼說，我們還是把整份清單再複習一遍以求保險。"],
+      [179, 18, "In contrast", "相比之下", "Yesterday was windy and cool; in contrast, today feels like a warm summer day.", "昨天風大又涼爽；相比之下，今天感覺就像溫暖的夏日。", "In contrast to rushing through ten cities, staying in one town lets you truly connect.", "與匆忙趕過十座城市相比，待在一個小鎮能讓你真正與當地產生連結。"],
+      [180, 18, "On the contrary", "恰恰相反", "You might think living simply is boring—on the contrary, it gives you total freedom.", "你可能以為簡單生活很無聊——恰恰相反，它給了你完全的自由。", "I wasn't annoyed by your questions; on the contrary, I'm glad you asked!", "我並沒有對你的問題感到厭煩；恰恰相反，我很高興你問了！"],
+
+      // === Category 19: 結束對話與道別 ===
+      [181, 19, "I should get going", "我該走了", "Well, it's getting dark, so I should get going before the streetlights turn on.", "好了，天色漸暗了，我該在路燈亮起前走了。", "I'd love to chat longer, but I should get going—my train leaves in thirty minutes.", "我很想再多聊一會兒，但我該走了——我的火車三十分鐘後就要開了。"],
+      [182, 19, "I've got to run", "我得先趕著走了", "Oh, look at the time! I've got to run to pick up fresh bread from the bakery.", "噢，看看時間！我得先趕著去麵包店拿剛出爐的麵包了。", "Sorry to cut this short, but I've got to run—let's continue tomorrow!", "抱歉得先打住了，但我得先趕著走了——我們明天再繼續聊！"],
+      [183, 19, "It was nice talking to you", "很高興跟你聊天", "It was nice talking to you! Safe travels on your way down to Kenting.", "很高興跟你聊天！祝你南下墾丁旅途平安。", "It was nice talking to you—your English sounds wonderful!", "很高興跟你聊天——你的英文聽起來棒極了！"],
+      [184, 19, "Let's catch up soon", "我們近期再聚聚", "Next time you're back on the east coast, let's catch up soon over coffee.", "下次你回到東海岸時，我們近期再一起喝杯咖啡聚聚。", "It's been great seeing you—let's catch up soon!", "見到你真好——我們近期再聚聚！"],
+      [185, 19, "Take care", "保重", "Take care on the mountain roads, and text me when you get home safely!", "在山路上多保重，安全到家時傳個訊息給我！", "Have a wonderful journey, and take care!", "祝你有趟美好的旅程，多保重！"],
+      [186, 19, "Have a good one", "祝你有個美好的一天／順心", "Thanks for staying with us! Enjoy the coastal drive and have a good one!", "謝謝你們入住我們這裡！享受海岸自駕之旅，祝你們順心！", "See you tomorrow morning—have a good one!", "明天早上見——祝你有個美好的一天！"],
+      [187, 19, "See you around", "回頭見", "I'm heading back to the garden now—see you around!", "我現在要回花園了——回頭見！", "It's a small town, so I'm sure I'll see you around!", "這是個小鎮，所以我相信我們很快會再碰面的（回頭見）！"],
+      [188, 19, "Talk to you later", "待會聊／下次聊", "I'm hopping on my bike now; talk to you later tonight!", "我現在要騎腳踏車出門了；今晚待會聊！", "Sounds like a great plan—talk to you later!", "聽起來是很棒的計畫——下次聊！"],
+      [189, 19, "Keep in touch", "保持聯絡", "Here's my LINE ID—definitely keep in touch after you fly back home!", "這是我的 LINE ID——你飛回家後一定要保持聯絡喔！", "It was wonderful hosting you; please keep in touch!", "接待你們非常愉快；請保持聯絡！"],
+      [190, 19, "Until next time", "下次見", "Thank you for the unforgettable memories—until next time!", "謝謝你們帶來難忘的回憶——下次見！", "That wraps up today's practice session—until next time!", "今天的練習就到這裡告一段落——下次見！"],
+
+      // === Category 20: 核心萬用語塊 ===
+      [191, 20, "It depends", "這得看情況", "How long does it take to hike the trail? — It depends on how often you stop for photos!", "走完這條步道要多久？— 這得看你多常停下來拍照！", "Should I buy now or wait? — It depends on your long-term investment horizon.", "我現在該買還是再等等？— 這得看你的長期投資週期。"],
+      [192, 20, "We'll see", "再看看吧／到時再說", "Will the clouds clear up for stargazing tonight? — We'll see after sunset!", "今晚雲層會散開適合看星星嗎？— 日落後再看看吧！", "Maybe we'll visit Orchid Island next spring—we'll see how our schedule looks.", "也許我們明年春天會去蘭嶼——到時再看看我們的行程安排。"],
+      [193, 20, "That works for me", "那對我來說很合適／我可以", "Let's meet on the porch at seven-thirty for breakfast. — Sure, that works for me!", "我們七點半在門廊吃早餐吧。— 好啊，那對我來說很合適！", "If you want to practice speaking for fifteen minutes now, that works for me.", "如果你現在想練習十五分鐘口說，我可以。"],
+      [194, 20, "I'll let you know", "我會再通知你／到時告訴你", "Once the room is freshly cleaned, I'll let you know right away.", "房間一打掃乾淨，我會馬上通知你。", "I'll check the ferry schedule tonight and I'll let you know.", "我今晚查一下渡輪時刻表，到時再告訴你。"],
+      [195, 20, "Good question", "好問題", "Why do native speakers link words together? — Good question! It makes speech faster and smoother.", "為什麼母語人士會把單字連音在一起？— 好問題！這讓說話更快更順暢。", "Where is the best spot to watch the full moon rise? — Good question, let's head to the beach!", "哪裡是看滿月升起的最佳地點？— 好問題，我們去海灘吧！"],
+      [196, 20, "That's a good point", "說得有道理／這點提得好", "Bringing cash for small village shops is smart. — That's a good point, many don't take cards.", "帶現金去鄉下小店消費很聰明。— 說得有道理，很多店不收信用卡。", "That's a good point about keeping an emergency fund before investing.", "關於投資前先保留緊急預備金，這點提得好。"],
+      [197, 20, "I'm all set", "我準備好了／我這邊都搞定了", "Do you need anything else for your room? — No thanks, I'm all set!", "你房間還需要其他東西嗎？— 不用謝謝，我這邊都搞定了！", "Backpack packed, water filled, shoes tied—I'm all set for the hike!", "背包收好了、水裝滿了、鞋帶綁好了——我準備好去健行了！"],
+      [198, 20, "No worries", "別擔心／沒關係", "Sorry I spilled a few drops of tea! — No worries at all, let me grab a cloth.", "抱歉我灑了幾滴茶！— 完全沒關係，我拿條抹布擦一下就好。", "Forgot your umbrella? No worries, you can borrow one of ours.", "忘記帶傘了嗎？別擔心，你可以借我們的一把。"],
+      [199, 20, "You got it", "沒問題／包在我身上", "Could you warm up a cup of milk for me? — You got it, coming right up!", "你能幫我溫一杯牛奶嗎？— 沒問題，馬上就來！", "Can we review this category one more time? — You got it!", "我們可以再複習一次這個分類嗎？— 包在我身上！"],
+      [200, 20, "There you go", "這就對了／拿去吧", "Here is your room key and a map of the town—there you go!", "這是你的房間鑰匙和小鎮地圖——拿去吧！", "Listen to how smoothly you just said that sentence—there you go!", "聽聽你剛才把那句話說得多順暢——這就對了！"]
+    ];
+
+    // Map raw array to structured objects
+    const ALL_CHUNKS = RAW_CHUNKS.map(item => {
+      const cat = CATEGORIES.find(c => c.id === item[1]);
+      return {
+        id: item[0],
+        catId: item[1],
+        catZh: cat.zh,
+        catEn: cat.en,
+        chunk: item[2],
+        zh: item[3],
+        ex1: { en: item[4], zh: item[5] },
+        ex2: { en: item[6], zh: item[7] }
+      };
+    });
+
+    // =========================================================================
+    // 2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY = 'english_chunks_200_progress_v1';
+
+    let appState = {
+      mode: 'category',           // 'category' | 'random' | 'autoplay'
+      fontSize: 'large',          // 'normal' | 'large' | 'xlarge'
+      selectedCatId: 0,           // 0 = All 200, 1..20 = specific category
+      catViewType: 'card',        // 'card' | 'list'
+      catCardIndex: 0,            // index within current filtered category list
+
+      // Random mode state
+      randomScope: 'all',         // 'all' | 'unmastered' | 'starred' | 'custom'
+      customSelectedCats: CATEGORIES.map(c => c.id),
+      randomDeck: [],
+      randomIndex: 0,
+      maskZh: false,
+      maskEn: false,
+
+      // Auto-play mode state
+      apPlaying: false,
+      apScope: 'all',
+      apPattern: 'chunk_ex1_ex2',
+      apRate: 0.85,
+      apPause: 2000,
+      apShuffle: false,
+      apQueue: [],
+      apIndex: 0,
+      apTimer: null,
+
+      // Saved user data
+      masteredIds: [],
+      starredIds: [],
+      preferredVoiceURI: '',
+      audioEngine: 'cloud'        // 'cloud' (HTML5 Audio TTS - works everywhere) | 'local' (Web Speech API)
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          appState.masteredIds = Array.isArray(parsed.masteredIds) ? parsed.masteredIds : [];
+          appState.starredIds = Array.isArray(parsed.starredIds) ? parsed.starredIds : [];
+          if (parsed.fontSize) appState.fontSize = parsed.fontSize;
+          if (parsed.preferredVoiceURI) appState.preferredVoiceURI = parsed.preferredVoiceURI;
+          if (parsed.audioEngine) appState.audioEngine = parsed.audioEngine;
+        }
+      } catch (e) {
+        console.warn('Could not load saved progress:', e);
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          masteredIds: appState.masteredIds,
+          starredIds: appState.starredIds,
+          fontSize: appState.fontSize,
+          preferredVoiceURI: appState.preferredVoiceURI,
+          audioEngine: appState.audioEngine
+        }));
+      } catch (e) {
+        console.warn('Could not save progress:', e);
+      }
+      updateProgressUI();
+    }
+
+    // =========================================================================
+    // 3. DUAL-ENGINE BULLETPROOF AUDIO SYSTEM (CLOUD TTS + LOCAL WEB SPEECH)
+    // =========================================================================
+    let availableVoices = [];
+    let activeSpeakBtnId = null;
+    let activeHighlightLineId = null;
+    let currentHtmlAudio = null;
+    let speechWatchdogTimer = null;
+
+    function setAudioEngine(engine) {
+      stopSpeech();
+      appState.audioEngine = engine;
+      updateAudioEngineUI();
+      saveProgress();
+      showToast(engine === 'cloud' ? '已切換為「雲端清晰語音」' : '已切換為「本機語音引擎」');
+    }
+
+    function updateAudioEngineUI() {
+      const isCloud = appState.audioEngine === 'cloud';
+      const topCloud = document.getElementById('engine-btn-cloud');
+      const topLocal = document.getElementById('engine-btn-local');
+      const modalCloud = document.getElementById('modal-engine-cloud');
+      const modalLocal = document.getElementById('modal-engine-local');
+
+      if (topCloud && topLocal) {
+        topCloud.className = isCloud
+          ? 'px-2.5 py-1 rounded-lg font-bold bg-forest-600 text-white shadow-2xs transition flex items-center gap-1'
+          : 'px-2.5 py-1 rounded-lg font-bold bg-white text-forest-800 border border-forest-200 hover:bg-forest-100 transition flex items-center gap-1';
+        topLocal.className = !isCloud
+          ? 'px-2.5 py-1 rounded-lg font-bold bg-forest-600 text-white shadow-2xs transition flex items-center gap-1'
+          : 'px-2.5 py-1 rounded-lg font-bold bg-white text-forest-800 border border-forest-200 hover:bg-forest-100 transition flex items-center gap-1';
+      }
+      if (modalCloud && modalLocal) {
+        modalCloud.className = isCloud
+          ? 'py-2 px-3 rounded-xl text-xs font-bold bg-forest-600 text-white shadow-xs'
+          : 'py-2 px-3 rounded-xl text-xs font-bold bg-cream-100 text-forest-800 border border-cream-200';
+        modalLocal.className = !isCloud
+          ? 'py-2 px-3 rounded-xl text-xs font-bold bg-forest-600 text-white shadow-xs'
+          : 'py-2 px-3 rounded-xl text-xs font-bold bg-cream-100 text-forest-800 border border-cream-200';
+      }
+    }
+
+    function testAudioPlayback() {
+      speakText("How's it going? Welcome to 200 English Chunks!", 'en', 'btn-test-audio', 0.95);
+    }
+
+    function initVoices() {
+      if (!('speechSynthesis' in window)) return;
+      const load = () => {
+        availableVoices = window.speechSynthesis.getVoices();
+        populateVoiceDropdown();
+      };
+      load();
+      window.speechSynthesis.onvoiceschanged = load;
+    }
+
+    function populateVoiceDropdown() {
+      const select = document.getElementById('voice-select');
+      if (!select) return;
+      const enVoices = availableVoices.filter(v => v.lang.toLowerCase().startsWith('en'));
+      select.innerHTML = `<option value="">本機語音：自動選擇最佳美式英語 (en-US)</option>`;
+      enVoices.forEach(v => {
+        const opt = document.createElement('option');
+        opt.value = v.voiceURI;
+        opt.textContent = `${v.name} (${v.lang})`;
+        if (v.voiceURI === appState.preferredVoiceURI) opt.selected = true;
+        select.appendChild(opt);
+      });
+    }
+
+    function onVoiceChange() {
+      appState.preferredVoiceURI = document.getElementById('voice-select').value;
+      saveProgress();
+      showToast('已更新本機語音偏好');
+    }
+
+    function getBestVoice(langPrefix) {
+      if (!('speechSynthesis' in window)) return null;
+      if (!availableVoices.length) availableVoices = window.speechSynthesis.getVoices();
+      if (langPrefix === 'en') {
+        if (appState.preferredVoiceURI) {
+          const chosen = availableVoices.find(v => v.voiceURI === appState.preferredVoiceURI);
+          if (chosen) return chosen;
+        }
+        return (
+          availableVoices.find(v => v.lang === 'en-US' && (v.name.includes('Natural') || v.name.includes('Google') || v.name.includes('Samantha'))) ||
+          availableVoices.find(v => v.lang === 'en-US') ||
+          availableVoices.find(v => v.lang.startsWith('en'))
+        );
+      } else {
+        return (
+          availableVoices.find(v => v.lang === 'zh-TW') ||
+          availableVoices.find(v => v.lang.startsWith('zh'))
+        );
+      }
+    }
+
+    function clearVisualSpeakingState() {
+      if (activeSpeakBtnId) {
+        const oldBtn = document.getElementById(activeSpeakBtnId);
+        if (oldBtn) oldBtn.classList.remove('speaking-active');
+        activeSpeakBtnId = null;
+      }
+      if (activeHighlightLineId) {
+        const oldLine = document.getElementById(activeHighlightLineId);
+        if (oldLine) oldLine.classList.remove('active-reading-line');
+        activeHighlightLineId = null;
+      }
+    }
+
+    function setVisualSpeakingState(btnId, lineId) {
+      clearVisualSpeakingState();
+      if (btnId) {
+        activeSpeakBtnId = btnId;
+        const btn = document.getElementById(btnId);
+        if (btn) btn.classList.add('speaking-active');
+      }
+      if (lineId) {
+        activeHighlightLineId = lineId;
+        const line = document.getElementById(lineId);
+        if (line) line.classList.add('active-reading-line');
+      }
+    }
+
+    function stopSpeech() {
+      if (speechWatchdogTimer) {
+        clearTimeout(speechWatchdogTimer);
+        speechWatchdogTimer = null;
+      }
+      if (currentHtmlAudio) {
+        try {
+          currentHtmlAudio.pause();
+          currentHtmlAudio.src = '';
+        } catch (e) {}
+        currentHtmlAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch (e) {}
+      }
+      clearVisualSpeakingState();
+    }
+
+    // Play a gentle pleasant chime via Web Audio API if both cloud & local TTS are offline/blocked
+    function playFallbackChime(onEndCallback) {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) {
+          if (onEndCallback) onEndCallback();
+          return;
+        }
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+        osc.frequency.exponentialRampToValueAtTime(659.25, ctx.currentTime + 0.15); // E5
+        gain.gain.setValueAtTime(0.15, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.36);
+        setTimeout(() => {
+          clearVisualSpeakingState();
+          if (onEndCallback) onEndCallback();
+        }, 400);
+      } catch (e) {
+        clearVisualSpeakingState();
+        if (onEndCallback) onEndCallback();
+      }
+    }
+
+    // Cloud HTML5 Audio TTS with multi-provider fallback (Google Translate TTS -> Youdao Dictionary Voice -> Local Speech)
+    function playCloudAudio(cleanText, lang, rate, onEndCallback, allowLocalFallback = true) {
+      const encoded = encodeURIComponent(cleanText);
+      const urls = lang === 'en'
+        ? [
+            `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=${encoded}`,
+            `https://dict.youdao.com/dictvoice?audio=${encoded}&type=2`
+          ]
+        : [
+            `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=zh-TW&q=${encoded}`
+          ];
+
+      let urlIdx = 0;
+
+      const tryNextUrl = () => {
+        if (urlIdx >= urls.length) {
+          if (allowLocalFallback && 'speechSynthesis' in window) {
+            playLocalSpeech(cleanText, lang, rate, onEndCallback, false);
+          } else {
+            showToast('請確認網路連線或開啟手機媒體音量');
+            playFallbackChime(onEndCallback);
+          }
+          return;
+        }
+
+        const audio = new Audio();
+        audio.crossOrigin = 'anonymous';
+        currentHtmlAudio = audio;
+        audio.src = urls[urlIdx];
+        audio.playbackRate = rate;
+        urlIdx++;
+
+        let finished = false;
+        const finishOnce = (success) => {
+          if (finished) return;
+          finished = true;
+          if (currentHtmlAudio === audio) currentHtmlAudio = null;
+          if (success) {
+            clearVisualSpeakingState();
+            if (onEndCallback) onEndCallback();
+          } else {
+            tryNextUrl();
+          }
+        };
+
+        audio.onended = () => finishOnce(true);
+        audio.onerror = () => finishOnce(false);
+
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise.catch(() => finishOnce(false));
+        }
+      };
+
+      tryNextUrl();
+    }
+
+    // Local Web Speech API with automatic watchdog failover to Cloud TTS if blocked/silent
+    function playLocalSpeech(cleanText, lang, rate, onEndCallback, allowCloudFallback = true) {
+      if (!('speechSynthesis' in window)) {
+        if (allowCloudFallback) {
+          playCloudAudio(cleanText, lang, rate, onEndCallback, false);
+        } else {
+          playFallbackChime(onEndCallback);
+        }
+        return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(cleanText);
+      const voice = getBestVoice(lang);
+      if (voice) utterance.voice = voice;
+      utterance.lang = lang === 'en' ? 'en-US' : 'zh-TW';
+      utterance.rate = rate;
+
+      let started = false;
+      let completed = false;
+
+      // Watchdog: if browser/iframe blocks Web Speech (never triggers onstart within 800ms), seamlessly switch to Cloud TTS
+      speechWatchdogTimer = setTimeout(() => {
+        if (!started && !completed) {
+          completed = true;
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+          if (allowCloudFallback) {
+            appState.audioEngine = 'cloud';
+            updateAudioEngineUI();
+            playCloudAudio(cleanText, lang, rate, onEndCallback, false);
+          } else {
+            playFallbackChime(onEndCallback);
+          }
+        }
+      }, 850);
+
+      utterance.onstart = () => {
+        started = true;
+        if (speechWatchdogTimer) {
+          clearTimeout(speechWatchdogTimer);
+          speechWatchdogTimer = null;
+        }
+      };
+
+      utterance.onend = () => {
+        if (completed) return;
+        completed = true;
+        if (speechWatchdogTimer) clearTimeout(speechWatchdogTimer);
+        clearVisualSpeakingState();
+        if (onEndCallback) onEndCallback();
+      };
+
+      utterance.onerror = () => {
+        if (completed) return;
+        completed = true;
+        if (speechWatchdogTimer) clearTimeout(speechWatchdogTimer);
+        if (allowCloudFallback) {
+          appState.audioEngine = 'cloud';
+          updateAudioEngineUI();
+          playCloudAudio(cleanText, lang, rate, onEndCallback, false);
+        } else {
+          clearVisualSpeakingState();
+          if (onEndCallback) onEndCallback();
+        }
+      };
+
+      try {
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {
+        if (!completed) {
+          completed = true;
+          if (allowCloudFallback) {
+            playCloudAudio(cleanText, lang, rate, onEndCallback, false);
+          } else {
+            playFallbackChime(onEndCallback);
+          }
+        }
+      }
+    }
+
+    // Unified Speak Entry Point
+    function speakText(text, lang = 'en', btnId = null, rate = null, onEndCallback = null, lineId = null) {
+      // Toggle off if user taps the exact same active button
+      if (btnId && activeSpeakBtnId === btnId) {
+        stopSpeech();
+        return;
+      }
+
+      stopSpeech();
+      setVisualSpeakingState(btnId, lineId);
+
+      // Clean ellipsis "..." so TTS reads smoothly
+      const cleanText = text.replace(/\.\.\./g, ' ').replace(/\s+/g, ' ').trim();
+      const targetRate = rate !== null ? rate : (lang === 'en' ? 0.92 : 1.0);
+
+      if (appState.audioEngine === 'cloud') {
+        playCloudAudio(cleanText, lang, targetRate, onEndCallback, true);
+      } else {
+        playLocalSpeech(cleanText, lang, targetRate, onEndCallback, true);
+      }
+    }
+
+    // =========================================================================
+    // 4. HIGHLIGHTING & CARD RENDERING ENGINE
+    // =========================================================================
+    function highlightChunkInSentence(sentence, chunk) {
+      // Remove trailing "..." for matching core words
+      const cleanChunk = chunk.replace(/\.\.\./g, '').trim();
+      if (!cleanChunk) return sentence;
+
+      // Escape regex special characters
+      const escaped = cleanChunk.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(`(${escaped})`, 'gi');
+
+      if (regex.test(sentence)) {
+        return sentence.replace(regex, '<span class="chunk-highlight">$1</span>');
+      }
+
+      // Fallback: match first 2-3 words if inflection changed (e.g., "I've been busy" vs "Been busy")
+      const words = cleanChunk.split(/\s+/);
+      if (words.length >= 2) {
+        const partial = words.slice(0, Math.min(3, words.length)).join('\\s+');
+        const partialRegex = new RegExp(`(${partial})`, 'gi');
+        if (partialRegex.test(sentence)) {
+          return sentence.replace(partialRegex, '<span class="chunk-highlight">$1</span>');
+        }
+      }
+      return sentence;
+    }
+
+    function renderFlashcard(item, prefix, options = {}) {
+      const isMastered = appState.masteredIds.includes(item.id);
+      const isStarred = appState.starredIds.includes(item.id);
+      const maskEnClass = options.maskEn ? 'masked-blur' : '';
+      const maskZhClass = options.maskZh ? 'masked-blur' : '';
+
+      const chunkBtnId = `${prefix}-speak-chunk-${item.id}`;
+      const ex1BtnId = `${prefix}-speak-ex1-${item.id}`;
+      const ex2BtnId = `${prefix}-speak-ex2-${item.id}`;
+
+      const chunkLineId = `${prefix}-line-chunk-${item.id}`;
+      const ex1LineId = `${prefix}-line-ex1-${item.id}`;
+      const ex2LineId = `${prefix}-line-ex2-${item.id}`;
+
+      const safeChunk = item.chunk.replace(/'/g, "\\'");
+      const safeEx1 = item.ex1.en.replace(/'/g, "\\'");
+      const safeEx2 = item.ex2.en.replace(/'/g, "\\'");
+
+      return `
+        <article class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border border-cream-200 transition-all">
+          <!-- Card Header: Category Tag + Number + Star & Mastered Actions -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-cream-100">
+            <div class="flex items-center gap-2">
+              <span class="px-3 py-1 rounded-full bg-forest-50 text-forest-700 border border-forest-200 text-xs sm:text-sm font-bold">
+                #${String(item.id).padStart(3, '0')} · ${item.catId}. ${item.catZh}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <!-- Star Button -->
+              <button onclick="toggleStar(${item.id})" class="p-2.5 rounded-xl border transition ${isStarred ? 'bg-amberwarm-100 border-amberwarm-200 text-amberwarm-600' : 'bg-cream-50 border-cream-200 text-gray-400 hover:text-amberwarm-500'}" title="收藏重點句">
+                <i data-lucide="star" class="w-5 h-5 ${isStarred ? 'fill-current' : ''}"></i>
+              </button>
+
+              <!-- Mastered Button -->
+              <button onclick="toggleMastered(${item.id})" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl font-bold text-xs sm:text-sm border transition ${isMastered ? 'bg-forest-600 border-forest-600 text-white shadow-xs' : 'bg-cream-50 border-cream-200 text-gray-600 hover:bg-forest-50 hover:text-forest-700'}">
+                <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                <span>${isMastered ? '已熟練' : '標記熟練'}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Main Chunk & Audio Button -->
+          <div id="${chunkLineId}" class="my-3 p-3 rounded-2xl border border-transparent flex items-start justify-between gap-4 transition-all">
+            <div class="space-y-1.5 flex-1">
+              <h2 onclick="this.classList.remove('masked-blur')" class="text-chunk-dynamic font-black text-forest-900 tracking-tight ${maskEnClass}">
+                ${item.chunk}
+              </h2>
+              <p onclick="this.classList.remove('masked-blur')" class="text-base sm:text-lg font-bold text-forest-600 ${maskZhClass}">
+                ${item.zh}
+              </p>
+            </div>
+
+            <button id="${chunkBtnId}" onclick="speakText('${safeChunk}', 'en', '${chunkBtnId}', null, null, '${chunkLineId}')" class="shrink-0 w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-forest-100 hover:bg-forest-200 text-forest-800 flex items-center justify-center shadow-xs transition active:scale-95" title="朗讀語塊">
+              <i data-lucide="volume-2" class="w-7 h-7"></i>
+            </button>
+          </div>
+
+          <!-- Examples Section -->
+          <div class="space-y-3.5 pt-1">
+            <!-- Example 1 -->
+            <div id="${ex1LineId}" class="bg-cream-50 rounded-2xl p-4 border border-cream-200 flex items-start justify-between gap-3 transition-all">
+              <div class="space-y-1.5 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-forest-600 text-white">範例 1</span>
+                </div>
+                <p class="text-ex-en-dynamic font-medium text-gray-900">
+                  ${highlightChunkInSentence(item.ex1.en, item.chunk)}
+                </p>
+                <p onclick="this.classList.remove('masked-blur')" class="text-ex-zh-dynamic text-gray-600 ${maskZhClass}">
+                  ${item.ex1.zh}
+                </p>
+              </div>
+              <button id="${ex1BtnId}" onclick="speakText('${safeEx1}', 'en', '${ex1BtnId}', null, null, '${ex1LineId}')" class="shrink-0 w-11 h-11 rounded-xl bg-white hover:bg-forest-100 text-forest-700 border border-cream-200 flex items-center justify-center shadow-2xs transition active:scale-95" title="朗讀例句 1">
+                <i data-lucide="volume-2" class="w-5 h-5"></i>
+              </button>
+            </div>
+
+            <!-- Example 2 -->
+            <div id="${ex2LineId}" class="bg-cream-50 rounded-2xl p-4 border border-cream-200 flex items-start justify-between gap-3 transition-all">
+              <div class="space-y-1.5 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-xs font-extrabold uppercase tracking-wider px-2 py-0.5 rounded bg-amberwarm-500 text-white">範例 2</span>
+                </div>
+                <p class="text-ex-en-dynamic font-medium text-gray-900">
+                  ${highlightChunkInSentence(item.ex2.en, item.chunk)}
+                </p>
+                <p onclick="this.classList.remove('masked-blur')" class="text-ex-zh-dynamic text-gray-600 ${maskZhClass}">
+                  ${item.ex2.zh}
+                </p>
+              </div>
+              <button id="${ex2BtnId}" onclick="speakText('${safeEx2}', 'en', '${ex2BtnId}', null, null, '${ex2LineId}')" class="shrink-0 w-11 h-11 rounded-xl bg-white hover:bg-forest-100 text-forest-700 border border-cream-200 flex items-center justify-center shadow-2xs transition active:scale-95" title="朗讀例句 2">
+                <i data-lucide="volume-2" class="w-5 h-5"></i>
+              </button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 5. MODE 1: CATEGORY LEARNING LOGIC
+    // =========================================================================
+    function initCategoryDropdowns() {
+      const catSelect = document.getElementById('category-select');
+      const apSelect = document.getElementById('ap-scope');
+
+      catSelect.innerHTML = `<option value="0">全部 200 句（第 1～20 大類完整收錄）</option>`;
+      CATEGORIES.forEach(c => {
+        const opt1 = document.createElement('option');
+        opt1.value = c.id;
+        opt1.textContent = `第 ${c.id} 類：${c.zh} (${c.en})`;
+        catSelect.appendChild(opt1);
+
+        const opt2 = document.createElement('option');
+        opt2.value = c.id;
+        opt2.textContent = `第 ${c.id} 類：${c.zh} (10句)`;
+        apSelect.appendChild(opt2);
+      });
+
+      // Custom Category Multi-select checkboxes for Random Mode
+      const customGrid = document.getElementById('custom-cats-grid');
+      customGrid.innerHTML = CATEGORIES.map(c => `
+        <label class="flex items-center gap-1.5 bg-white px-2.5 py-1.5 rounded-lg border border-cream-200 text-xs font-bold text-gray-700 cursor-pointer hover:bg-forest-50">
+          <input type="checkbox" value="${c.id}" checked onchange="onCustomCatToggle()" class="custom-cat-cb accent-forest-600 w-3.5 h-3.5" />
+          <span class="truncate">${c.id}. ${c.zh}</span>
+        </label>
+      `).join('');
+    }
+
+    function getFilteredCategoryChunks() {
+      if (appState.selectedCatId === 0) return ALL_CHUNKS;
+      return ALL_CHUNKS.filter(item => item.catId === appState.selectedCatId);
+    }
+
+    function onCategoryChange() {
+      stopSpeech();
+      appState.selectedCatId = parseInt(document.getElementById('category-select').value, 10);
+      appState.catCardIndex = 0;
+      renderCategoryMode();
+    }
+
+    function setCategoryViewType(type) {
+      appState.catViewType = type;
+      const btnCard = document.getElementById('cat-view-card');
+      const btnList = document.getElementById('cat-view-list');
+      const cardBox = document.getElementById('category-card-container');
+      const listBox = document.getElementById('category-list-container');
+
+      if (type === 'card') {
+        btnCard.className = 'flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-bold bg-forest-600 text-white shadow-sm transition';
+        btnList.className = 'flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-bold text-gray-600 hover:text-forest-800 transition';
+        cardBox.classList.remove('hidden');
+        listBox.classList.add('hidden');
+      } else {
+        btnList.className = 'flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-bold bg-forest-600 text-white shadow-sm transition';
+        btnCard.className = 'flex items-center gap-1 px-3 py-1.5 rounded-lg text-sm font-bold text-gray-600 hover:text-forest-800 transition';
+        listBox.classList.remove('hidden');
+        cardBox.classList.add('hidden');
+      }
+      renderCategoryMode();
+    }
+
+    function renderCategoryMode() {
+      const list = getFilteredCategoryChunks();
+      if (appState.catCardIndex >= list.length) appState.catCardIndex = 0;
+
+      if (appState.catViewType === 'card') {
+        const current = list[appState.catCardIndex];
+        document.getElementById('cat-active-card').innerHTML = renderFlashcard(current, 'cat');
+        document.getElementById('cat-card-index').textContent = appState.catCardIndex + 1;
+        document.getElementById('cat-card-total').textContent = list.length;
+      } else {
+        const listContainer = document.getElementById('category-list-container');
+        listContainer.innerHTML = list.map((item, idx) => {
+          const isMastered = appState.masteredIds.includes(item.id);
+          const safeChunk = item.chunk.replace(/'/g, "\\'");
+          const btnId = `list-speak-${item.id}`;
+          return `
+            <div class="bg-white rounded-2xl p-4 border border-cream-200 shadow-2xs flex items-center justify-between gap-3 hover:border-forest-300 transition">
+              <div onclick="jumpToCategoryCard(${idx})" class="flex-1 cursor-pointer">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs font-bold text-forest-600">#${String(item.id).padStart(3, '0')}</span>
+                  <span class="font-bold text-forest-900 text-base sm:text-lg">${item.chunk}</span>
+                  ${isMastered ? '<span class="text-xs bg-forest-100 text-forest-700 px-2 py-0.5 rounded-full font-bold">已熟練</span>' : ''}
+                </div>
+                <p class="text-sm text-gray-600 mt-0.5">${item.zh}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <button id="${btnId}" onclick="speakText('${safeChunk}', 'en', '${btnId}')" class="w-10 h-10 rounded-xl bg-forest-50 hover:bg-forest-100 text-forest-700 flex items-center justify-center transition" title="朗讀語塊">
+                  <i data-lucide="volume-2" class="w-5 h-5"></i>
+                </button>
+                <button onclick="jumpToCategoryCard(${idx})" class="px-3 py-2 rounded-xl bg-cream-100 hover:bg-cream-200 text-forest-800 text-xs font-bold transition">
+                  看例句
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      lucide.createIcons();
+    }
+
+    function jumpToCategoryCard(idx) {
+      appState.catCardIndex = idx;
+      setCategoryViewType('card');
+    }
+
+    function prevCategoryCard() {
+      stopSpeech();
+      const list = getFilteredCategoryChunks();
+      appState.catCardIndex = (appState.catCardIndex - 1 + list.length) % list.length;
+      renderCategoryMode();
+    }
+
+    function nextCategoryCard() {
+      stopSpeech();
+      const list = getFilteredCategoryChunks();
+      appState.catCardIndex = (appState.catCardIndex + 1) % list.length;
+      renderCategoryMode();
+    }
+
+    // =========================================================================
+    // 6. MODE 2: RANDOM / SHUFFLE QUIZ LOGIC
+    // =========================================================================
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function onCustomCatToggle() {
+      const checked = Array.from(document.querySelectorAll('.custom-cat-cb:checked')).map(cb => parseInt(cb.value, 10));
+      appState.customSelectedCats = checked;
+      rebuildRandomDeck();
+    }
+
+    function toggleAllCustomCats(selectAll) {
+      document.querySelectorAll('.custom-cat-cb').forEach(cb => cb.checked = selectAll);
+      onCustomCatToggle();
+    }
+
+    function rebuildRandomDeck(notify = false) {
+      stopSpeech();
+      const scope = document.getElementById('random-scope-select').value;
+      appState.randomScope = scope;
+
+      const customBox = document.getElementById('custom-categories-box');
+      if (scope === 'custom') {
+        customBox.classList.remove('hidden');
+      } else {
+        customBox.classList.add('hidden');
+      }
+
+      let pool = [];
+      if (scope === 'all') {
+        pool = ALL_CHUNKS;
+      } else if (scope === 'unmastered') {
+        pool = ALL_CHUNKS.filter(item => !appState.masteredIds.includes(item.id));
+      } else if (scope === 'starred') {
+        pool = ALL_CHUNKS.filter(item => appState.starredIds.includes(item.id));
+      } else if (scope === 'custom') {
+        pool = ALL_CHUNKS.filter(item => appState.customSelectedCats.includes(item.catId));
+      }
+
+      appState.randomDeck = shuffleArray(pool);
+      appState.randomIndex = 0;
+      renderRandomMode();
+      if (notify) showToast(`已重新隨機洗牌（共 ${appState.randomDeck.length} 題）`);
+    }
+
+    function toggleMask(type) {
+      if (type === 'zh') {
+        appState.maskZh = !appState.maskZh;
+        const btn = document.getElementById('mask-btn-zh');
+        btn.className = appState.maskZh
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-forest-600 text-white shadow-xs transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold border border-cream-200 bg-cream-50 text-gray-700 hover:bg-cream-100 transition';
+      } else {
+        appState.maskEn = !appState.maskEn;
+        const btn = document.getElementById('mask-btn-en');
+        btn.className = appState.maskEn
+          ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-forest-600 text-white shadow-xs transition'
+          : 'px-3 py-1.5 rounded-lg text-xs font-bold border border-cream-200 bg-cream-50 text-gray-700 hover:bg-cream-100 transition';
+      }
+      renderRandomMode();
+    }
+
+    function renderRandomMode() {
+      const container = document.getElementById('random-active-card');
+      const counter = document.getElementById('random-deck-counter');
+
+      if (!appState.randomDeck.length) {
+        counter.textContent = '0/0';
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-8 text-center border border-cream-200 space-y-3">
+            <div class="w-14 h-14 rounded-full bg-amberwarm-100 text-amberwarm-600 flex items-center justify-center mx-auto">
+              <i data-lucide="sparkles" class="w-7 h-7"></i>
+            </div>
+            <h3 class="text-lg font-bold text-forest-900">目前篩選範圍內沒有符合的語塊</h3>
+            <p class="text-sm text-gray-500">您可以切換抽題範圍為「全部 200 句大亂鬥」，或勾選更多分類。</p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      const item = appState.randomDeck[appState.randomIndex];
+      counter.textContent = `${appState.randomIndex + 1}/${appState.randomDeck.length}`;
+      container.innerHTML = renderFlashcard(item, 'rnd', {
+        maskZh: appState.maskZh,
+        maskEn: appState.maskEn
+      });
+      lucide.createIcons();
+    }
+
+    function nextRandomCard() {
+      stopSpeech();
+      if (!appState.randomDeck.length) return;
+      if (appState.randomIndex + 1 >= appState.randomDeck.length) {
+        // Re-shuffle automatically when reaching the end
+        appState.randomDeck = shuffleArray(appState.randomDeck);
+        appState.randomIndex = 0;
+        showToast('已完成一輪！為您自動重新洗牌');
+      } else {
+        appState.randomIndex++;
+      }
+      renderRandomMode();
+    }
+
+    function prevRandomCard() {
+      stopSpeech();
+      if (!appState.randomDeck.length) return;
+      appState.randomIndex = (appState.randomIndex - 1 + appState.randomDeck.length) % appState.randomDeck.length;
+      renderRandomMode();
+    }
+
+    // =========================================================================
+    // 7. MODE 3: CONTINUOUS AUTO-PLAY (PODCAST / HAND-FREE) LOGIC
+    // =========================================================================
+    function setApRate(rate) {
+      appState.apRate = rate;
+      [0.75, 0.85, 1.0].forEach(r => {
+        const btn = document.getElementById(`ap-rate-${r}`);
+        if (btn) {
+          btn.className = (r === rate)
+            ? 'py-1.5 rounded-lg text-xs font-bold bg-forest-600 text-white shadow-sm'
+            : 'py-1.5 rounded-lg text-xs font-bold bg-white border border-cream-200 text-gray-700';
+        }
+      });
+    }
+
+    function setApPause(ms) {
+      appState.apPause = ms;
+      [1000, 2000, 3000].forEach(p => {
+        const btn = document.getElementById(`ap-pause-${p}`);
+        if (btn) {
+          btn.className = (p === ms)
+            ? 'py-1.5 rounded-lg text-xs font-bold bg-forest-600 text-white shadow-sm'
+            : 'py-1.5 rounded-lg text-xs font-bold bg-white border border-cream-200 text-gray-700';
+        }
+      });
+    }
+
+    function resetAutoPlayQueue() {
+      const wasPlaying = appState.apPlaying;
+      stopAutoPlay();
+
+      const scope = document.getElementById('ap-scope').value;
+      const shuffle = document.getElementById('ap-shuffle').checked;
+      appState.apScope = scope;
+      appState.apShuffle = shuffle;
+
+      let pool = [];
+      if (scope === 'all') {
+        pool = ALL_CHUNKS;
+      } else if (scope === 'unmastered') {
+        pool = ALL_CHUNKS.filter(i => !appState.masteredIds.includes(i.id));
+      } else if (scope === 'starred') {
+        pool = ALL_CHUNKS.filter(i => appState.starredIds.includes(i.id));
+      } else {
+        const catId = parseInt(scope, 10);
+        pool = ALL_CHUNKS.filter(i => i.catId === catId);
+      }
+
+      appState.apQueue = shuffle ? shuffleArray(pool) : [...pool];
+      appState.apIndex = 0;
+      renderAutoPlayCard();
+
+      if (wasPlaying && appState.apQueue.length > 0) {
+        startAutoPlay();
+      }
+    }
+
+    function renderAutoPlayCard() {
+      const container = document.getElementById('autoplay-active-card');
+      const total = appState.apQueue.length;
+      document.getElementById('ap-total-num').textContent = total;
+
+      if (!total) {
+        document.getElementById('ap-current-num').textContent = 0;
+        container.innerHTML = `
+          <div class="bg-white rounded-3xl p-8 text-center border border-cream-200">
+            <p class="font-bold text-forest-800">目前播放清單沒有語塊，請選擇其他播放範圍。</p>
+          </div>
+        `;
+        return;
+      }
+
+      if (appState.apIndex >= total) appState.apIndex = 0;
+      document.getElementById('ap-current-num').textContent = appState.apIndex + 1;
+      const item = appState.apQueue[appState.apIndex];
+      container.innerHTML = renderFlashcard(item, 'ap');
+      lucide.createIcons();
+    }
+
+    function toggleAutoPlay() {
+      if (appState.apPlaying) {
+        stopAutoPlay();
+      } else {
+        startAutoPlay();
+      }
+    }
+
+    function startAutoPlay() {
+      if (!appState.apQueue.length) {
+        showToast('播放清單是空的，請先選擇播放範圍');
+        return;
+      }
+      appState.apPlaying = true;
+      updateAutoPlayButtonUI();
+      playCurrentAutoPlayItem();
+    }
+
+    function stopAutoPlay() {
+      appState.apPlaying = false;
+      if (appState.apTimer) {
+        clearTimeout(appState.apTimer);
+        appState.apTimer = null;
+      }
+      stopSpeech();
+      document.getElementById('ap-step-indicator').textContent = '';
+      updateAutoPlayButtonUI();
+    }
+
+    function updateAutoPlayButtonUI() {
+      const btn = document.getElementById('btn-ap-main');
+      const icon = document.getElementById('ap-main-icon');
+      const text = document.getElementById('ap-main-text');
+      const badge = document.getElementById('autoplay-status-badge');
+
+      if (appState.apPlaying) {
+        btn.className = 'flex-1 max-w-xs flex items-center justify-center gap-2.5 bg-amberwarm-600 hover:bg-amberwarm-500 active:scale-95 text-white font-bold py-4 px-6 rounded-2xl shadow-md transition text-lg';
+        icon.setAttribute('data-lucide', 'pause');
+        text.textContent = '暫停連續朗讀';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-forest-100 text-forest-700 animate-pulse';
+        badge.textContent = '🔊 正在朗讀中...';
+      } else {
+        btn.className = 'flex-1 max-w-xs flex items-center justify-center gap-2.5 bg-forest-600 hover:bg-forest-700 active:scale-95 text-white font-bold py-4 px-6 rounded-2xl shadow-md transition text-lg';
+        icon.setAttribute('data-lucide', 'play');
+        text.textContent = '開始連續朗讀';
+        badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-gray-100 text-gray-600';
+        badge.textContent = '已停止';
+      }
+      lucide.createIcons();
+    }
+
+    function playCurrentAutoPlayItem() {
+      if (!appState.apPlaying || !appState.apQueue.length) return;
+      renderAutoPlayCard();
+
+      const item = appState.apQueue[appState.apIndex];
+      const pattern = document.getElementById('ap-pattern').value;
+      const repeatCount = parseInt(document.getElementById('ap-repeat').value, 10) || 1;
+      const stepLabel = document.getElementById('ap-step-indicator');
+
+      const cBtn = `ap-speak-chunk-${item.id}`;
+      const e1Btn = `ap-speak-ex1-${item.id}`;
+      const e2Btn = `ap-speak-ex2-${item.id}`;
+
+      const cLine = `ap-line-chunk-${item.id}`;
+      const e1Line = `ap-line-ex1-${item.id}`;
+      const e2Line = `ap-line-ex2-${item.id}`;
+
+      // Build base sequence of speech steps for this card
+      let baseSteps = [];
+      if (pattern === 'chunk_ex1_ex2') {
+        baseSteps = [
+          { text: item.chunk, lang: 'en', label: '朗讀語塊', btnId: cBtn, lineId: cLine },
+          { text: item.ex1.en, lang: 'en', label: '朗讀範例 1', btnId: e1Btn, lineId: e1Line },
+          { text: item.ex2.en, lang: 'en', label: '朗讀範例 2', btnId: e2Btn, lineId: e2Line }
+        ];
+      } else if (pattern === 'chunk_zh_ex1_ex2') {
+        baseSteps = [
+          { text: item.chunk, lang: 'en', label: '英文語塊', btnId: cBtn, lineId: cLine },
+          { text: item.zh, lang: 'zh', label: '中文提示', btnId: null, lineId: cLine },
+          { text: item.ex1.en, lang: 'en', label: '範例 1', btnId: e1Btn, lineId: e1Line },
+          { text: item.ex2.en, lang: 'en', label: '範例 2', btnId: e2Btn, lineId: e2Line }
+        ];
+      } else if (pattern === 'chunk_twice') {
+        baseSteps = [
+          { text: item.chunk, lang: 'en', label: '語塊 (第1遍)', btnId: cBtn, lineId: cLine },
+          { text: item.chunk, lang: 'en', label: '語塊 (第2遍)', btnId: cBtn, lineId: cLine }
+        ];
+      } else if (pattern === 'chunk_zh_chunk') {
+        baseSteps = [
+          { text: item.chunk, lang: 'en', label: '英文語塊', btnId: cBtn, lineId: cLine },
+          { text: item.zh, lang: 'zh', label: '中文意思', btnId: null, lineId: cLine },
+          { text: item.chunk, lang: 'en', label: '英文複誦', btnId: cBtn, lineId: cLine }
+        ];
+      }
+
+      // Apply per-item repeat count
+      let steps = [];
+      for (let r = 0; r < repeatCount; r++) {
+        baseSteps.forEach(s => {
+          steps.push({
+            ...s,
+            label: repeatCount > 1 ? `${s.label} (${r + 1}/${repeatCount})` : s.label
+          });
+        });
+      }
+
+      let stepIdx = 0;
+
+      const runNextStep = () => {
+        if (!appState.apPlaying) return;
+
+        if (stepIdx >= steps.length) {
+          stepLabel.textContent = '（停頓跟讀中...）';
+          appState.apTimer = setTimeout(() => {
+            if (!appState.apPlaying) return;
+            appState.apIndex = (appState.apIndex + 1) % appState.apQueue.length;
+            playCurrentAutoPlayItem();
+          }, appState.apPause);
+          return;
+        }
+
+        const currentStep = steps[stepIdx];
+        stepLabel.textContent = `· ${currentStep.label}`;
+        stepIdx++;
+
+        const rateToUse = currentStep.lang === 'en' ? appState.apRate : 1.0;
+
+        speakText(currentStep.text, currentStep.lang, currentStep.btnId, rateToUse, () => {
+          if (!appState.apPlaying) return;
+          const intraPause = Math.max(800, appState.apPause * 0.65);
+          appState.apTimer = setTimeout(runNextStep, intraPause);
+        }, currentStep.lineId);
+      };
+
+      runNextStep();
+    }
+
+    function nextAutoPlayItem() {
+      if (!appState.apQueue.length) return;
+      if (appState.apTimer) clearTimeout(appState.apTimer);
+      stopSpeech();
+      appState.apIndex = (appState.apIndex + 1) % appState.apQueue.length;
+      if (appState.apPlaying) {
+        playCurrentAutoPlayItem();
+      } else {
+        renderAutoPlayCard();
+      }
+    }
+
+    function prevAutoPlayItem() {
+      if (!appState.apQueue.length) return;
+      if (appState.apTimer) clearTimeout(appState.apTimer);
+      stopSpeech();
+      appState.apIndex = (appState.apIndex - 1 + appState.apQueue.length) % appState.apQueue.length;
+      if (appState.apPlaying) {
+        playCurrentAutoPlayItem();
+      } else {
+        renderAutoPlayCard();
+      }
+    }
+
+    // =========================================================================
+    // 8. SHARED USER ACTIONS (MASTERED, STAR, NAVIGATION, UI HELPERS)
+    // =========================================================================
+    function toggleMastered(id) {
+      const idx = appState.masteredIds.indexOf(id);
+      if (idx === -1) {
+        appState.masteredIds.push(id);
+        showToast('已標記為「熟練」！繼續保持 👍');
+      } else {
+        appState.masteredIds.splice(idx, 1);
+        showToast('已取消熟練標記');
+      }
+      saveProgress();
+      refreshCurrentView();
+    }
+
+    function toggleStar(id) {
+      const idx = appState.starredIds.indexOf(id);
+      if (idx === -1) {
+        appState.starredIds.push(id);
+        showToast('已加入星號重點收藏 ⭐');
+      } else {
+        appState.starredIds.splice(idx, 1);
+        showToast('已從收藏移除');
+      }
+      saveProgress();
+      refreshCurrentView();
+    }
+
+    function refreshCurrentView() {
+      if (appState.mode === 'category') renderCategoryMode();
+      else if (appState.mode === 'random') renderRandomMode();
+      else if (appState.mode === 'autoplay') renderAutoPlayCard();
+    }
+
+    function switchMode(newMode) {
+      if (appState.mode === 'autoplay' && newMode !== 'autoplay') {
+        stopAutoPlay();
+      } else {
+        stopSpeech();
+      }
+
+      appState.mode = newMode;
+
+      ['category', 'random', 'autoplay'].forEach(m => {
+        const tab = document.getElementById(`tab-${m}`);
+        const view = document.getElementById(`view-${m}`);
+        if (m === newMode) {
+          tab.className = 'flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl font-bold text-sm sm:text-base transition bg-forest-600 text-white shadow-sm';
+          view.classList.remove('hidden');
+        } else {
+          tab.className = 'flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl font-bold text-sm sm:text-base transition bg-cream-100 text-forest-800 hover:bg-cream-200';
+          view.classList.add('hidden');
+        }
+      });
+
+      refreshCurrentView();
+    }
+
+    function setFontSize(size) {
+      appState.fontSize = size;
+      document.body.classList.remove('font-scale-normal', 'font-scale-large', 'font-scale-xlarge');
+      document.body.classList.add(`font-scale-${size}`);
+
+      ['normal', 'large', 'xlarge'].forEach(s => {
+        const btn = document.getElementById(`font-btn-${s}`);
+        btn.className = (s === size)
+          ? 'px-2 py-1 text-xs font-bold rounded-lg transition bg-forest-600 text-white shadow-sm'
+          : 'px-2 py-1 text-xs font-bold rounded-lg transition text-gray-600';
+      });
+      saveProgress();
+    }
+
+    function updateProgressUI() {
+      const mCount = appState.masteredIds.length;
+      const sCount = appState.starredIds.length;
+      const pct = Math.round((mCount / ALL_CHUNKS.length) * 100);
+
+      document.getElementById('mastered-count').textContent = mCount;
+      document.getElementById('overall-progress-bar').style.width = `${pct}%`;
+      document.getElementById('modal-mastered-num').textContent = mCount;
+      document.getElementById('modal-starred-num').textContent = sCount;
+    }
+
+    // Modal & Reset Handlers
+    document.getElementById('btn-stats-modal').addEventListener('click', () => {
+      updateProgressUI();
+      document.getElementById('stats-modal').classList.remove('hidden');
+    });
+
+    function closeStatsModal() {
+      document.getElementById('stats-modal').classList.add('hidden');
+      cancelResetProgress();
+    }
+
+    function askResetProgress() {
+      document.getElementById('btn-reset-ask').classList.add('hidden');
+      document.getElementById('reset-confirm-box').classList.remove('hidden');
+    }
+
+    function cancelResetProgress() {
+      document.getElementById('btn-reset-ask').classList.remove('hidden');
+      document.getElementById('reset-confirm-box').classList.add('hidden');
+    }
+
+    function confirmResetProgress() {
+      appState.masteredIds = [];
+      appState.starredIds = [];
+      saveProgress();
+      cancelResetProgress();
+      closeStatsModal();
+      refreshCurrentView();
+      showToast('已清除所有學習紀錄');
+    }
+
+    // Toast notification helper
+    let toastTimeout = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast-msg');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0');
+      if (toastTimeout) clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    // =========================================================================
+    // 9. INITIALIZATION ON PAGE LOAD
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      loadProgress();
+      updateAudioEngineUI();
+      initVoices();
+      initCategoryDropdowns();
+      setFontSize(appState.fontSize);
+      updateProgressUI();
+
+      // Initialize decks for all modes
+      renderCategoryMode();
+      rebuildRandomDeck(false);
+      resetAutoPlayQueue();
+
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
