@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>古典吉他六線譜互動練習器 (TAB Player)</title>
+  <!-- 古典吉他六線譜互動練習器 - 版本 V2 (Version 2.0) -->
+  <title>古典吉他六線譜互動練習器 V2 (TAB Player)</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
@@ -41,8 +42,11 @@
           </svg>
         </div>
         <div>
-          <h1 class="text-lg font-bold tracking-tight text-stone-100">古典吉他六線譜互動練習器</h1>
-          <p class="text-xs text-stone-400">邊看邊彈・同步節拍指示・尼龍弦即時試聽</p>
+          <div class="flex items-center gap-2">
+            <h1 class="text-lg font-bold tracking-tight text-stone-100">古典吉他六線譜互動練習器</h1>
+            <span class="px-2 py-0.5 text-[11px] font-mono-tab font-bold rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40">版本 V2</span>
+          </div>
+          <p class="text-xs text-stone-400">邊看邊彈・點擊小節即時重播・尼龍弦即時試聽</p>
         </div>
       </div>
 
@@ -123,10 +127,11 @@
 
     <!-- Interactive Six-Line TAB Canvas / Grid -->
     <section class="bg-stone-900 border border-stone-800 rounded-2xl p-5 shadow-xl flex flex-col gap-4">
-      <div class="flex items-center justify-between">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <div class="flex items-center gap-2">
           <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
           <h3 class="text-sm font-bold text-stone-200">六線樂譜視圖 (Standard TAB)</h3>
+          <span class="text-xs px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">💡 點擊任意小節可立即從該小節重播</span>
         </div>
         <div class="text-xs text-stone-400">
           提示：按 <kbd class="px-1.5 py-0.5 bg-stone-800 rounded text-stone-200 border border-stone-700">空白鍵 Space</kbd> 可快速播放/暫停
@@ -143,10 +148,19 @@
 
   <!-- Footer -->
   <footer class="border-t border-stone-900 py-4 text-center text-xs text-stone-500">
-    標準調弦 (Standard Tuning)：① E4 ・ ② B3 ・ ③ G3 ・ ④ D3 ・ ⑤ A2 ・ ⑥ E2（彈奏《Sons de Carrilhões》時請依譜面標示將第 6 弦降為 D2）
+    古典吉他六線譜互動練習器 版本 V2 ｜ 標準調弦 (Standard Tuning)：① E4 ・ ② B3 ・ ③ G3 ・ ④ D3 ・ ⑤ A2 ・ ⑥ E2（彈奏《Sons de Carrilhões》時請依譜面標示將第 6 弦降為 D2）
   </footer>
 
   <script>
+    /**
+     * 古典吉他六線譜互動練習器 (TAB Player) - 版本 V2
+     * 收錄曲目：
+     * 1. 第一段：《愛的羅曼史》(Romance Anónimo - E小調＋E大調 32 小節完整版)
+     * 2. 第二段：《淚》(Lágrima - Francisco Tárrega 24 小節高清校對版)
+     * 3. 第三段：《雨滴》(Rain Drops - G. C. Lindsey 129 小節高清校對版)
+     * 4. 第四段：《Chôros - Sons de Carrilhões》(João Pernambuco 50 小節高清校對版)
+     * 5. 第五段：《老鷹之歌》(El Condor Pasa - 78 小節排笛主旋律版)
+     */
     const PRACTICE_SECTIONS = [
       {
         id: 'romance',
@@ -2716,13 +2730,14 @@
 
           const measure = piece.measures[measureIdx];
           const measureCard = document.createElement('div');
-          measureCard.className = 'bg-stone-950/90 border border-stone-800 rounded-xl p-3.5 transition-colors duration-200';
+          measureCard.className = 'bg-stone-950/90 border border-stone-800 hover:border-amber-500/50 rounded-xl p-3.5 transition-colors duration-200 cursor-pointer';
           measureCard.id = `measure-card-${measureIdx}`;
+          measureCard.title = `點擊從第 ${measureIdx + 1} 小節開始重播`;
 
           const header = document.createElement('div');
           header.className = 'flex items-center justify-between mb-2 pb-1.5 border-b border-stone-800/80';
           header.innerHTML = `
-            <span class="text-xs font-mono-tab font-semibold text-stone-400">第 ${measureIdx + 1} 小節</span>
+            <span class="text-xs font-mono-tab font-semibold text-stone-400">第 ${measureIdx + 1} 小節 <span class="text-[10px] text-amber-500/70 ml-1">▶ 點擊重播</span></span>
             <span class="text-xs font-mono-tab font-bold px-2 py-0.5 rounded bg-stone-800 text-amber-400">${measure.chord}</span>
           `;
           measureCard.appendChild(header);
@@ -2731,6 +2746,15 @@
           grid.className = 'flex flex-col gap-1 font-mono-tab select-none';
 
           const measureStartFlatIdx = flatSteps.length;
+          measureCard.addEventListener('click', () => {
+            if (isPlaying) {
+              clearInterval(timerId);
+              timerId = null;
+              isPlaying = false;
+            }
+            currentStepIdx = measureStartFlatIdx - 1;
+            startPlayback();
+          });
           measure.steps.forEach((step) => {
             flatSteps.push({
               ...step,
