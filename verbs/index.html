@@ -1,0 +1,1557 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal 100 Verbs - 個人化核心動詞與 30 天口說微習慣系統</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            background-color: #f1f5f9;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+        .shadowing-active {
+            animation: pulseRing 1.6s infinite;
+        }
+
+        @keyframes wave {
+            0%, 100% { height: 5px; }
+            50% { height: 16px; }
+        }
+        .wave-bar {
+            width: 3px;
+            background-color: #2563eb;
+            border-radius: 9999px;
+            animation: wave 0.75s ease-in-out infinite;
+        }
+        .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+        .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body class="text-slate-800 min-h-screen flex flex-col">
+
+    <!-- 頂部導覽與 30 天微習慣進度條 -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center text-white font-bold shadow-md shrink-0">
+                    <i class="fa-solid fa-microphone-lines text-base"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h1 class="font-extrabold text-base sm:text-lg text-slate-900 leading-tight">Personal 100 Verbs</h1>
+                        <span class="hidden sm:inline-block text-[11px] font-bold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">說話者訓練系統</span>
+                    </div>
+                    <p class="text-xs text-slate-500">每日 5 動詞 × 5 次出聲 ＝ 30 天口語自動化</p>
+                </div>
+            </div>
+
+            <!-- 頂部功能切換 -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <button onclick="openCustomModal()" class="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition flex items-center gap-1.5">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>錨定我的語塊</span>
+                </button>
+                <button onclick="openGuideModal()" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition" title="六大實施步驟與訓練指南">
+                    <i class="fa-solid fa-book-open"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- 主分頁導航 (今日 5x5 訓練 / 10 大核心動詞庫 / 30 天微習慣) -->
+        <div class="bg-slate-50 border-t border-slate-200/80">
+            <div class="max-w-5xl mx-auto px-4 flex items-center justify-between overflow-x-auto no-scrollbar">
+                <div class="flex items-center gap-1 py-2">
+                    <button id="tabDaily" onclick="switchTab('daily')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-blue-600 text-white shadow-sm">
+                        <i class="fa-solid fa-fire text-amber-300"></i>
+                        <span>今日 5×5 出聲訓練 (<span id="dailyTotalCount">0</span>/25)</span>
+                    </button>
+                    <button id="tabVerbs" onclick="switchTab('verbs')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:bg-slate-200/70">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>核心動詞語塊庫 (<span id="libraryTotalCount">50</span>)</span>
+                    </button>
+                    <button id="tabHabit" onclick="switchTab('habit')" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:bg-slate-200/70">
+                        <i class="fa-solid fa-calendar-check"></i>
+                        <span>30 天微習慣 (<span id="streakDaysCount">0</span>/30天)</span>
+                    </button>
+                </div>
+
+                <!-- 音源切換器 -->
+                <button onclick="toggleVoiceEngine()" class="shrink-0 ml-2 px-2.5 py-1 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:bg-slate-100 flex items-center gap-1" title="切換發音引擎">
+                    <i class="fa-solid fa-volume-high text-blue-600"></i>
+                    <span id="engineLabel">雙引擎發音</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主內容區 -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5">
+
+        <!-- ============================================================== -->
+        <!-- 分頁 1：今日 5×5 出聲訓練 & 慢速影子跟讀 (Step 3, 4, 5, 6) -->
+        <!-- ============================================================== -->
+        <section id="viewDaily" class="space-y-4">
+            <!-- 今日微習慣任務橫幅 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 text-xs font-bold">Step 3 & 6.2 每日微習慣</span>
+                        <h2 class="font-bold text-slate-900 text-sm sm:text-base">今日精選 5 個語塊，各出聲運用 5 次（共 25 次）</h2>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1">
+                        不求背誦規則，請開啟「慢速影子跟讀」模仿母語氣息，或套用「循環變換」造出你自己的句子！
+                    </p>
+                </div>
+                <div class="flex items-center gap-2 self-end sm:self-center shrink-0">
+                    <button onclick="refreshDailyFive()" class="px-3 py-1.5 rounded-xl text-xs font-semibold border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 transition flex items-center gap-1.5" title="不規則重新抽取 5 個今日訓練語塊">
+                        <i class="fa-solid fa-shuffle text-indigo-600"></i>
+                        <span>不規則換一批</span>
+                    </button>
+                    <button id="btnAutoReadDaily" onclick="toggleDailyContinuousPlay()" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition flex items-center gap-1.5">
+                        <i id="dailyAutoIcon" class="fa-solid fa-play"></i>
+                        <span id="dailyAutoText">連續朗讀今日 5 句</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 今日 5 張互動訓練卡片清單 -->
+            <div id="dailyCardsContainer" class="space-y-4">
+                <!-- 由 JS 動態渲染今日 5 張語塊訓練卡 -->
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- 分頁 2：10 大核心生存動詞與語塊庫 (Step 1, 2, 5) -->
+        <!-- ============================================================== -->
+        <section id="viewVerbs" class="hidden space-y-4">
+            <!-- 10 大核心生存動詞選擇列 -->
+            <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-sm space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-slate-500 uppercase tracking-wider">
+                        <i class="fa-solid fa-key text-indigo-500 mr-1"></i> Step 1：鎖定高頻核心生存動詞
+                    </span>
+                    <div class="flex items-center gap-2">
+                        <button id="btnLibShuffle" onclick="toggleLibShuffle()" class="px-3 py-1 rounded-lg text-xs font-semibold border border-slate-200 bg-white text-slate-600 hover:bg-slate-50 flex items-center gap-1">
+                            <i class="fa-solid fa-shuffle"></i>
+                            <span id="libShuffleText">不規則打亂：關</span>
+                        </button>
+                        <button id="btnLibAutoPlay" onclick="toggleLibAutoPlay()" class="px-3 py-1 rounded-lg text-xs font-bold bg-blue-600 hover:bg-blue-700 text-white flex items-center gap-1">
+                            <i id="libAutoIcon" class="fa-solid fa-play"></i>
+                            <span id="libAutoText">連續朗讀本區</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 動詞膠囊按鈕 -->
+                <div id="verbFilterTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <!-- JS 動態生成 -->
+                </div>
+            </div>
+
+            <!-- 語塊列表 -->
+            <div id="libraryListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                <!-- JS 動態生成 -->
+            </div>
+        </section>
+
+        <!-- ============================================================== -->
+        <!-- 分頁 3：30 天漸進式微習慣與說話者檢核儀表板 (Step 6 & 6.2) -->
+        <!-- ============================================================== -->
+        <section id="viewHabit" class="hidden space-y-4">
+            <div class="bg-white rounded-3xl border border-slate-200 p-5 sm:p-6 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">30-Day Micro-Habit Tracker</span>
+                        <h2 class="text-xl font-extrabold text-slate-900 mt-2">30 天漸進式口說神經重塑計畫</h2>
+                        <p class="text-xs sm:text-sm text-slate-500 mt-1">每天完成 5 個語塊 × 5 次出聲練習（共 25 次），系統將自動點亮當日進度，或可手動打卡記錄。</p>
+                    </div>
+                    <div class="bg-slate-50 px-4 py-3 rounded-2xl border border-slate-200 text-center shrink-0">
+                        <div class="text-xs text-slate-500 font-medium">已累積堅持天數</div>
+                        <div class="text-3xl font-black text-indigo-600 mt-0.5"><span id="habitBigNumber">0</span> <span class="text-sm font-bold text-slate-400">/ 30 天</span></div>
+                    </div>
+                </div>
+
+                <!-- 30 天格子牆 -->
+                <div id="habitGrid" class="grid grid-cols-5 sm:grid-cols-6 md:grid-cols-10 gap-2.5 mt-5">
+                    <!-- JS 生成 Day 1 ~ Day 30 -->
+                </div>
+
+                <!-- 說話者三維度自我檢核標準 (Step 6) -->
+                <div class="mt-6 bg-indigo-50/70 rounded-2xl p-4 border border-indigo-100">
+                    <h3 class="font-bold text-sm text-indigo-950 flex items-center gap-2">
+                        <i class="fa-solid fa-user-check text-indigo-600"></i>
+                        Step 6：以「說話者」標準檢核（拒絕紙筆背誦與翻譯測試）
+                    </h3>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-3 text-xs">
+                        <div class="bg-white p-3 rounded-xl border border-indigo-100/80">
+                            <span class="font-bold text-indigo-700 block mb-1">維度 1：反射速度</span>
+                            <p class="text-slate-600">看到情境時，是否能不假思索直接脫口而出該動詞語塊？</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-indigo-100/80">
+                            <span class="font-bold text-indigo-700 block mb-1">維度 2：真實應用</span>
+                            <p class="text-slate-600">今天在傳訊息、自言自語或對話中，是否真的把這 5 句用出來了？</p>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-indigo-100/80">
+                            <span class="font-bold text-indigo-700 block mb-1">維度 3：受詞微調</span>
+                            <p class="text-slate-600">能否輕鬆替換主詞、時態或後面名詞，並保持口語流暢不中斷？</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ============================================================== -->
+    <!-- Modal 1：新增個人化專屬語塊 (Step 2 & Step 5 情緒錨定) -->
+    <!-- ============================================================== -->
+    <div id="customModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-lg shadow-2xl overflow-hidden animate-fadeIn">
+            <div class="p-5 border-b border-slate-100 flex items-center justify-between">
+                <div>
+                    <h3 class="font-bold text-lg text-slate-900">錨定你的專屬生活語塊</h3>
+                    <p class="text-xs text-slate-500">Step 2 & 5：寫下符合你職業、日常職責與真實情緒的搭配</p>
+                </div>
+                <button onclick="closeCustomModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <form onsubmit="saveCustomChunk(event)" class="p-5 space-y-3.5 text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">核心生存動詞</label>
+                        <select id="inputVerb" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 font-semibold focus:outline-none focus:border-indigo-500">
+                            <option value="get">get (取得/變得/到達)</option>
+                            <option value="make">make (製造/做出/使)</option>
+                            <option value="take">take (拿取/花費/採取)</option>
+                            <option value="go">go (去/進行/變得)</option>
+                            <option value="give">give (給予/提供)</option>
+                            <option value="keep">keep (保持/繼續)</option>
+                            <option value="try">try (嘗試/努力)</option>
+                            <option value="feel">feel (感覺/覺得)</option>
+                            <option value="work">work (工作/奏效)</option>
+                            <option value="have">have (擁有/吃喝/經歷)</option>
+                            <option value="custom">其他自訂動詞</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">情緒 / 情境標籤 (Step 5)</label>
+                        <select id="inputEmotion" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 focus:outline-none focus:border-indigo-500">
+                            <option value="💼 職場/工作">💼 職場/工作</option>
+                            <option value="😊 開心/成就感">😊 開心/成就感</option>
+                            <option value="😰 緊張/壓力">😰 緊張/壓力</option>
+                            <option value="🏠 日常生活">🏠 日常生活</option>
+                            <option value="💬 社交溝通">💬 社交溝通</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">核心語塊搭配 (Verb + Object Pattern) *</label>
+                    <input type="text" id="inputChunkEn" required placeholder="例如：fix a bug / get promoted / feel overwhelmed" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">中文語意 *</label>
+                    <input type="text" id="inputChunkZh" required placeholder="例如：修復程式漏洞 / 獲得升遷 / 感到不知所措" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">生活實戰例句 1 (英文) *</label>
+                    <input type="text" id="inputEx1En" required placeholder="例如：I stayed up late to fix a critical bug." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">生活實戰例句 1 (中文翻譯)</label>
+                    <input type="text" id="inputEx1Zh" placeholder="例如：我熬夜修復了一個關鍵的程式漏洞。" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">生活實戰例句 2 (選填，可作為情境變換)</label>
+                    <input type="text" id="inputEx2En" placeholder="例如：We finally fixed the bug before the launch." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 focus:outline-none focus:border-indigo-500">
+                </div>
+
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeCustomModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 font-semibold">取消</button>
+                    <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow-sm">儲存並加入練習</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- Modal 2：六大實施步驟與方法論指南 -->
+    <!-- ============================================================== -->
+    <div id="guideModal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl w-full max-w-2xl max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
+            <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-slate-50">
+                <h3 class="font-extrabold text-lg text-slate-900">個人化 100 動詞系統：六大實施步驟</h3>
+                <button onclick="closeGuideModal()" class="w-8 h-8 rounded-full bg-white border border-slate-200 flex items-center justify-center text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="p-5 overflow-y-auto space-y-4 text-sm text-slate-700 leading-relaxed">
+                <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-100">
+                    <h4 class="font-bold text-blue-900">1. 鎖定核心生存動詞（Start with Core Survival Verbs）</h4>
+                    <p class="text-xs sm:text-sm mt-1">優先從具備最高組合自由度的高頻動詞切入（如 <b>get, make, take, go, give, keep, try, feel, work, have</b>），先專注攻克前 10 個核心動詞。</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-indigo-50/70 border border-indigo-100">
+                    <h4 class="font-bold text-indigo-900">2. 錨定真實語塊搭配（Attach to Real Verb + Object Patterns）</h4>
+                    <p class="text-xs sm:text-sm mt-1">針對每個選定動詞，寫出五組與個人生活息息相關的固定搭配。點擊右上角「<b>+ 錨定我的語塊</b>」即可建立符合你職業的專屬句子。</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                    <h4 class="font-bold text-emerald-900">3. 每日高頻大聲出聲訓練（Speak Your Verbs Daily）</h4>
+                    <p class="text-xs sm:text-sm mt-1">每天精選 5 個語塊，每個語塊朗讀並出聲造句 5 次（合計 25 次），全程僅需 5～10 分鐘，鍛鍊口腔肌肉的自動化反射。</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-amber-50/70 border border-amber-100">
+                    <h4 class="font-bold text-amber-900">4. 循環重複，拒絕盲目擴充（Recycle, Don't Replace）</h4>
+                    <p class="text-xs sm:text-sm mt-1">母語人士善於反覆複用同一批動詞。每張卡片皆附有「<b>循環變換提示（切換主詞/時態/情境）</b>」，讓同一個動詞語塊反覆運轉。</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-rose-50/70 border border-rose-100">
+                    <h4 class="font-bold text-rose-900">5. 連結真實情緒體驗（Connect Verbs to Emotions）</h4>
+                    <p class="text-xs sm:text-sm mt-1">大腦優先鐫刻情緒而非乾燥規則。將語塊與緊張、興奮、成就感等真實感受綁定，使語言成為真誠的溝通工具。</p>
+                </div>
+                <div class="p-3.5 rounded-2xl bg-slate-100 border border-slate-200">
+                    <h4 class="font-bold text-slate-900">6. 以說話者標準檢核 & 慢速影子跟讀（Slow Shadowing）</h4>
+                    <p class="text-xs sm:text-sm mt-1">點擊卡片上的「<b>🐢 慢速影子跟讀</b>」，系統會以 0.75x 語速反覆播放並留出氣息停頓，讓你以極微小延遲同步模仿語調，重塑語音神經迴路。</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 提示 Toast -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 z-50">
+        提示訊息
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. 十大核心生存動詞 × 5 組生活高頻語塊（含情緒標籤與循環變換提示）
+        // ==========================================
+        const CORE_VERBS = ["get", "make", "take", "go", "give", "keep", "try", "feel", "work", "have"];
+
+        const INITIAL_CHUNKS = [
+            // --- 1. GET (取得 / 變得 / 到達) ---
+            {
+                id: "v_1", verb: "get", chunk: "get used to...", zh: "習慣於……",
+                emotion: "🌱 適應/成長",
+                recycleTip: "試著切換：I'm getting used to...（我正在習慣） / You'll get used to it.（你會習慣的）",
+                ex: [
+                    ["It took me a while to get used to waking up early.", "我花了一陣子才習慣早起。"],
+                    ["Don't worry, you'll get used to the new system soon.", "別擔心，你很快就會習慣這套新系統的。"]
+                ]
+            },
+            {
+                id: "v_2", verb: "get", chunk: "get excited when...", zh: "當……時感到興奮",
+                emotion: "😊 開心/成就感",
+                recycleTip: "替換情緒詞：get nervous when...（緊張） / get frustrated when...（沮喪）",
+                ex: [
+                    ["I always get excited when I finally understand a native speaker.", "當我終於聽懂母語人士說話時，我總是感到很興奮。"],
+                    ["She gets excited whenever she plans a trip abroad.", "每當她規劃出國旅行時都會非常興奮。"]
+                ]
+            },
+            {
+                id: "v_3", verb: "get", chunk: "get stuck in traffic", zh: "塞在車陣中",
+                emotion: "😰 緊張/無奈",
+                recycleTip: "微調受詞：get stuck on a problem（卡在某個問題上） / get stuck at work（被困在公司加班）",
+                ex: [
+                    ["Sorry I'm late, I got stuck in heavy traffic on the highway.", "抱歉我遲到了，我在高速公路上遇到大塞車。"],
+                    ["Leave ten minutes early so you don't get stuck in traffic.", "提早十分鐘出門，這樣才不會塞在車陣裡。"]
+                ]
+            },
+            {
+                id: "v_4", verb: "get", chunk: "get the hang of it", zh: "抓到訣竅／上手",
+                emotion: "😊 開心/成就感",
+                recycleTip: "時態變換：I'm starting to get the hang of it.（我開始抓到訣竅了）",
+                ex: [
+                    ["Driving feels scary at first, but you'll quickly get the hang of it.", "剛開始開車會覺得可怕，但你很快就會上手的。"],
+                    ["Once you get the hang of these core verbs, speaking becomes effortless.", "一旦你掌握這些核心動詞的訣竅，開口說就會毫不費力。"]
+                ]
+            },
+            {
+                id: "v_5", verb: "get", chunk: "get back to someone", zh: "回覆某人／稍後聯絡",
+                emotion: "💼 職場/工作",
+                recycleTip: "切換人稱與時間：I'll get back to you by 5 PM.（我五點前回覆你）",
+                ex: [
+                    ["Let me check my schedule and get back to you this afternoon.", "讓我確認一下行程，今天下午再回覆你。"],
+                    ["Thanks for waiting—I'm finally getting back to you on that email.", "謝謝久等——我終於能回覆你那封信了。"]
+                ]
+            },
+
+            // --- 2. MAKE (做出 / 製造 / 使) ---
+            {
+                id: "v_6", verb: "make", chunk: "make up my mind", zh: "下定決心",
+                emotion: "🤔 思考/決策",
+                recycleTip: "否定與疑問：I haven't made up my mind yet.（我還沒決定） / Have you made up my mind?",
+                ex: [
+                    ["There are too many good options; I can't make up my mind.", "好選擇太多了，我沒辦法下定決心。"],
+                    ["Once she makes up her mind, nothing can stop her.", "一旦她下定決心，沒有什麼能阻止她。"]
+                ]
+            },
+            {
+                id: "v_7", verb: "make", chunk: "make progress", zh: "取得進步／有所進展",
+                emotion: "😊 開心/成就感",
+                recycleTip: "加入程度詞：make steady progress（穩步前進） / make huge progress（大幅進步）",
+                ex: [
+                    ["Even practicing five minutes a day helps you make real progress.", "即使每天只練習五分鐘，也能幫助你取得真正的進步。"],
+                    ["We're finally making progress on the new project.", "我們的新專案終於有所進展了。"]
+                ]
+            },
+            {
+                id: "v_8", verb: "make", chunk: "make sense", zh: "有道理／說得通",
+                emotion: "💡 恍然大悟",
+                recycleTip: "否定應用：That doesn't make any sense to me.（那對我來說完全不合理）",
+                ex: [
+                    ["Everything you just explained makes total sense now.", "你剛剛解釋的一切現在完全說得通了。"],
+                    ["It makes sense to save some money before quitting your job.", "辭職前先存點錢是很合理的做法。"]
+                ]
+            },
+            {
+                id: "v_9", verb: "make", chunk: "make sure", zh: "確保／確認一下",
+                emotion: "💼 職場/工作",
+                recycleTip: "祈使句開口：Just make sure you lock the door.（只要確認你有鎖門就好）",
+                ex: [
+                    ["Please make sure you attach the file before sending the email.", "寄出信件前，請務必確認你有附上檔案。"],
+                    ["I always double-check my bag to make sure I have my keys.", "我總是會再三檢查包包，確保我有帶鑰匙。"]
+                ]
+            },
+            {
+                id: "v_10", verb: "make", chunk: "make a difference", zh: "產生影響／帶來改變",
+                emotion: "❤️ 溫暖/價值感",
+                recycleTip: "微調受詞：make a huge difference in my life（在我生命中帶來巨大改變）",
+                ex: [
+                    ["Your encouragement really made a difference when I felt like giving up.", "當我想放棄時，你的鼓勵真的帶來了很大的力量。"],
+                    ["Small daily habits can make a massive difference over a year.", "每天的小習慣在一年後能帶來巨大的改變。"]
+                ]
+            },
+
+            // --- 3. TAKE (拿取 / 花費 / 採取) ---
+            {
+                id: "v_11", verb: "take", chunk: "take my time", zh: "慢慢來／不著急",
+                emotion: "😌 放鬆/從容",
+                recycleTip: "對他人說：Take your time, there's no rush.（你慢慢來，不急）",
+                ex: [
+                    ["I love Sunday mornings because I can take my time drinking coffee.", "我喜歡週日早晨，因為我可以從容地慢慢喝咖啡。"],
+                    ["Take your time reading the contract before you sign it.", "簽約前慢慢看清楚合約內容，不用急。"]
+                ]
+            },
+            {
+                id: "v_12", verb: "take", chunk: "take a break", zh: "休息一下",
+                emotion: "😮‍💨 疲憊/舒緩",
+                recycleTip: "微調受詞：take a short break（短暫休息） / take a deep breath（深呼吸）",
+                ex: [
+                    ["We've been staring at the screen for three hours; let's take a break.", "我們已經盯著螢幕三小時了，休息一下吧。"],
+                    ["Whenever I feel overwhelmed, I step outside to take a quick break.", "每當我感到壓力爆棚時，我就會走到戶外短暫喘口氣。"]
+                ]
+            },
+            {
+                id: "v_13", verb: "take", chunk: "take it easy", zh: "放輕鬆／別太勞累",
+                emotion: "😌 放鬆/關心",
+                recycleTip: "道別用語：Take it easy, man!（放輕鬆／保重啊老兄！）",
+                ex: [
+                    ["The doctor told me to take it easy for a few days after the surgery.", "醫生告訴我手術後這幾天要放輕鬆休養。"],
+                    ["Don't stress too much about the interview—just take it easy.", "別對面試太過焦慮——放輕鬆就好。"]
+                ]
+            },
+            {
+                id: "v_14", verb: "take", chunk: "take responsibility for...", zh: "為……負起責任",
+                emotion: "💼 職場/成熟",
+                recycleTip: "替換受詞：take responsibility for my mistake（為我的錯誤負責）",
+                ex: [
+                    ["A good leader always takes responsibility for the team's results.", "好的領導者總是會為團隊的結果負起責任。"],
+                    ["I'm willing to take full responsibility for what happened yesterday.", "我願意為昨天發生的事情負起全責。"]
+                ]
+            },
+            {
+                id: "v_15", verb: "take", chunk: "take advantage of...", zh: "善用／把握……（機會）",
+                emotion: "🚀 積極/把握",
+                recycleTip: "正面應用：take advantage of the good weather（趁著好天氣）",
+                ex: [
+                    ["We should take advantage of the sunny weather and go hiking.", "我們應該趁著這好天氣去爬山健行。"],
+                    ["She took full advantage of the free online courses to learn coding.", "她充分利用免費線上課程學會了寫程式。"]
+                ]
+            },
+
+            // --- 4. GO (去 / 進行 / 變得) ---
+            {
+                id: "v_16", verb: "go", chunk: "go through a hard time", zh: "經歷一段艱難時期",
+                emotion: "🥺 同理/低潮",
+                recycleTip: "情境替換：go through the details（仔細過一遍細節）",
+                ex: [
+                    ["Be patient with him; he's going through a really hard time right now.", "對他多點耐心，他現在正經歷一段非常艱難的時期。"],
+                    ["Talking to close friends helped me when I went through a tough phase.", "在我經歷低潮時，跟摯友傾訴幫了我很大的忙。"]
+                ]
+            },
+            {
+                id: "v_17", verb: "go", chunk: "go wrong", zh: "出錯／出差錯",
+                emotion: "😰 緊張/突發",
+                recycleTip: "疑問句式：What could possibly go wrong?（能出什麼差錯呢？）",
+                ex: [
+                    ["Everything was going smoothly until the Wi-Fi suddenly went wrong.", "原本一切都很順利，直到 Wi-Fi 突然出問題。"],
+                    ["Let's check the equipment twice so nothing goes wrong during the show.", "我們把設備檢查兩遍，確保演出時不會出任何差錯。"]
+                ]
+            },
+            {
+                id: "v_18", verb: "go", chunk: "go for a walk", zh: "去散散步",
+                emotion: "🌿 療癒/日常",
+                recycleTip: "替換活動：go for a run（去跑步） / go for a coffee（去喝杯咖啡）",
+                ex: [
+                    ["I usually go for a walk after dinner to clear my head.", "我通常晚餐後會去散散步，讓腦袋清醒一下。"],
+                    ["Do you want to go for a quick walk around the block?", "你想去街區附近稍微散個步嗎？"]
+                ]
+            },
+            {
+                id: "v_19", verb: "go", chunk: "go ahead", zh: "繼續吧／請便／先走",
+                emotion: "💬 社交溝通",
+                recycleTip: "禮貌允許：Please go ahead and start without me.（請先開始不用等我）",
+                ex: [
+                    ["Sorry I interrupted you—please go ahead and finish your thought.", "抱歉打斷你了——請繼續把你的想法說完。"],
+                    ["Go ahead and grab a seat; I'll be right there.", "你先過去找位子坐吧，我馬上就到。"]
+                ]
+            },
+            {
+                id: "v_20", verb: "go", chunk: "go over...", zh: "複習／仔細檢查……",
+                emotion: "💼 職場/工作",
+                recycleTip: "替換受詞：go over the plan（順一遍計畫） / go over my notes（複習筆記）",
+                ex: [
+                    ["Let's go over the presentation slides one more time before the meeting.", "開會前我們再把簡報投影片順一遍吧。"],
+                    ["I like to go over my daily chunks right before going to sleep.", "我喜歡在睡前把每天的語塊再複習一遍。"]
+                ]
+            },
+
+            // --- 5. GIVE (給予 / 提供) ---
+            {
+                id: "v_21", verb: "give", chunk: "give it a try", zh: "試一試／嘗試看看",
+                emotion: "🚀 勇氣/嘗試",
+                recycleTip: "替換受詞：give it a shot（放手一搏試試） / give him a chance（給他一次機會）",
+                ex: [
+                    ["I've never tried sushi before, but I'm willing to give it a try.", "我以前從沒吃過壽司，但我願意試一試。"],
+                    ["This speaking method sounds simple—let's give it a try for 30 days!", "這個口說方法聽起來很簡單——我們來堅持試它 30 天吧！"]
+                ]
+            },
+            {
+                id: "v_22", verb: "give", chunk: "give someone a hand", zh: "幫某人一個忙",
+                emotion: "🤝 互助/友善",
+                recycleTip: "請求幫忙：Could you give me a hand with this?（你能幫我弄一下這個嗎？）",
+                ex: [
+                    ["Could you give me a hand carrying these groceries upstairs?", "你能幫我把這些買回來的食材搬上樓嗎？"],
+                    ["Thanks for giving me a hand with the report yesterday.", "謝謝你昨天在報告上幫了我一把。"]
+                ]
+            },
+            {
+                id: "v_23", verb: "give", chunk: "give up", zh: "放棄",
+                emotion: "💪 堅持/激勵",
+                recycleTip: "否定激勵：Don't give up just yet!（先別這麼快放棄！）",
+                ex: [
+                    ["Learning a language takes time, so don't give up too easily.", "學語言需要時間，所以別太輕易放棄。"],
+                    ["He almost gave up, but then he finally passed the exam.", "他差點就放棄了，但最後終於通過了考試。"]
+                ]
+            },
+            {
+                id: "v_24", verb: "give", chunk: "give me a call", zh: "打電話給我",
+                emotion: "💬 社交溝通",
+                recycleTip: "微調方式：give me a text（傳訊給我） / give me a heads-up（提前通知我一聲）",
+                ex: [
+                    ["Give me a call as soon as you land at the airport.", "你一降落到機場就打電話給我。"],
+                    ["If you need anything at all, just give me a call.", "如果你需要任何幫忙，隨時打電話給我。"]
+                ]
+            },
+            {
+                id: "v_25", verb: "give", chunk: "give feedback", zh: "給予回饋／提供意見",
+                emotion: "💼 職場/工作",
+                recycleTip: "形容詞搭配：give honest feedback（給予真誠回饋）",
+                ex: [
+                    ["Thank you for giving such constructive feedback on my design.", "謝謝你對我的設計提出這麼有建設性的回饋。"],
+                    ["Managers should give regular feedback to help their team grow.", "主管應該定期給予回饋，幫助團隊成長。"]
+                ]
+            },
+
+            // --- 6. KEEP (保持 / 繼續) ---
+            {
+                id: "v_26", verb: "keep", chunk: "keep going", zh: "繼續前進／堅持下去",
+                emotion: "💪 堅持/激勵",
+                recycleTip: "鼓勵自己：Just keep going, you're doing great!（繼續堅持，你做得很棒！）",
+                ex: [
+                    ["Even when progress feels slow, just keep going.", "即使覺得進步很慢，也要繼續堅持下去。"],
+                    ["She was exhausted, yet she kept going until she crossed the finish line.", "她已經精疲力竭，但仍堅持跑到衝過終點線。"]
+                ]
+            },
+            {
+                id: "v_27", verb: "keep", chunk: "keep in touch", zh: "保持聯絡",
+                emotion: "❤️ 溫暖/友誼",
+                recycleTip: "道別必備：Let's definitely keep in touch!（我們一定要保持聯絡！）",
+                ex: [
+                    ["It was wonderful seeing you again—let's keep in touch!", "再次見到你真好——我們保持聯絡喔！"],
+                    ["Social media makes it much easier to keep in touch with old friends.", "社群媒體讓人更容易與老朋友保持聯絡。"]
+                ]
+            },
+            {
+                id: "v_28", verb: "keep", chunk: "keep track of...", zh: "追蹤／記錄／掌握……",
+                emotion: "💼 職場/自律",
+                recycleTip: "生活應用：keep track of my spending（記帳／掌握開銷）",
+                ex: [
+                    ["I use a simple app to keep track of my 30-day speaking habit.", "我用一個簡單的應用程式來追蹤我 30 天的口說習慣。"],
+                    ["With so many tasks, it's hard to keep track of everything.", "任務這麼多，很難每一件事都掌握得清清楚楚。"]
+                ]
+            },
+            {
+                id: "v_29", verb: "keep", chunk: "keep an eye on...", zh: "留意／照看一下……",
+                emotion: "👀 專注/謹慎",
+                recycleTip: "日常請求：Can you keep an eye on my bag?（能幫我看一下包包嗎？）",
+                ex: [
+                    ["Could you keep an eye on my laptop while I grab a coffee?", "我去買杯咖啡時，能幫我留意一下筆電嗎？"],
+                    ["We need to keep an eye on the budget this quarter.", "我們這一季需要密切留意預算狀況。"]
+                ]
+            },
+            {
+                id: "v_30", verb: "keep", chunk: "keep my cool", zh: "保持冷靜",
+                emotion: "😌 冷静/自制",
+                recycleTip: "切換人稱：She always keeps her cool under pressure.（她在壓力下總是能保持冷靜）",
+                ex: [
+                    ["Even when the customer yelled, she managed to keep her cool.", "即使客人大吼大叫，她依然設法保持冷靜。"],
+                    ["Take a deep breath and try to keep your cool during the presentation.", "深呼吸，簡報時盡量保持冷靜。"]
+                ]
+            },
+
+            // --- 7. TRY (嘗試 / 努力) ---
+            {
+                id: "v_31", verb: "try", chunk: "try my best", zh: "盡我最大的努力",
+                emotion: "💪 努力/真誠",
+                recycleTip: "過去式變換：I tried my best, and that's what matters.（我盡力了，這才是最重要的）",
+                ex: [
+                    ["I'm a bit nervous about the speech, but I'll try my best.", "我對演講有點緊張，但我會盡我最大的努力。"],
+                    ["Don't worry about perfection—just try your best every day.", "別追求完美——每天只要盡力就好。"]
+                ]
+            },
+            {
+                id: "v_32", verb: "try", chunk: "try to figure out...", zh: "試著弄清楚／想出……",
+                emotion: "🤔 思考/解謎",
+                recycleTip: "進行式：I'm trying to figure out how this works.（我正在試著搞懂這怎麼運作）",
+                ex: [
+                    ["We're trying to figure out why the website is running so slow.", "我們正在試著找出網站跑這麼慢的原因。"],
+                    ["Give me a minute to figure out the best way to explain this.", "給我一分鐘，我想一下解釋這件事的最佳方式。"]
+                ]
+            },
+            {
+                id: "v_33", verb: "try", chunk: "try something new", zh: "嘗試新事物",
+                emotion: "✨ 好奇/新鮮感",
+                recycleTip: "週末對話：Let's try somewhere new for dinner tonight.（今晚晚餐我們試試新餐廳吧）",
+                ex: [
+                    ["Traveling pushes you out of your comfort zone to try something new.", "旅行會推你走出舒適圈去嘗試新事物。"],
+                    ["I love weekends because I get to try new recipes at home.", "我喜歡週末，因為我可以在家嘗試新食譜。"]
+                ]
+            },
+            {
+                id: "v_34", verb: "try", chunk: "try not to...", zh: "盡量不要……",
+                emotion: "😌 提醒/克制",
+                recycleTip: "自我對話：Try not to overthink it.（盡量別想太多）",
+                ex: [
+                    ["Try not to translate in your head when you speak English.", "說英文時，盡量不要在腦中先翻譯。"],
+                    ["Try not to stay up too late tonight; we have an early flight.", "今晚盡量別太晚睡，我們明天一早要搭飛機。"]
+                ]
+            },
+            {
+                id: "v_35", verb: "try", chunk: "try on...", zh: "試穿／試戴……",
+                emotion: "🛍️ 購物/生活",
+                recycleTip: "商店對話：Where can I try these on?（請問哪裡可以試穿？）",
+                ex: [
+                    ["I really like this jacket—I'm going to try it on.", "我真的很喜歡這件外套——我要去試穿看看。"],
+                    ["Always try on shoes before buying them online or in-store.", "買鞋之前一定要先試穿。"]
+                ]
+            },
+
+            // --- 8. FEEL (感覺 / 覺得 — Step 5 情緒核心動詞) ---
+            {
+                id: "v_36", verb: "feel", chunk: "feel nervous before...", zh: "在……之前感到緊張",
+                emotion: "😰 緊張/真實感受",
+                recycleTip: "替換情境：feel nervous before meetings / presentations / interviews",
+                ex: [
+                    ["It's totally normal to feel nervous before important meetings.", "在重要會議前感到緊張是完全正常的。"],
+                    ["I used to feel nervous before speaking English, but not anymore.", "我以前在說英文前會感到緊張，但現在不會了。"]
+                ]
+            },
+            {
+                id: "v_37", verb: "feel", chunk: "feel overwhelmed", zh: "感到不知所措／壓力過載",
+                emotion: "😵 壓力/情緒釋放",
+                recycleTip: "因果連接：I feel overwhelmed when I have too many tasks.（任務太多時我會覺得喘不過氣）",
+                ex: [
+                    ["When I try to memorize 50 words at once, I feel overwhelmed.", "當我試圖一次背 50 個單字時，我會感到資訊過載、不知所措。"],
+                    ["Take a step back whenever you start to feel overwhelmed at work.", "每當你在工作上開始感到喘不過氣時，先退一步喘口氣。"]
+                ]
+            },
+            {
+                id: "v_38", verb: "feel", chunk: "feel confident about...", zh: "對……感到有信心",
+                emotion: "😎 自信/成就感",
+                recycleTip: "進步感受：I feel much more confident about my speaking now.（我現在對口說更有信心了）",
+                ex: [
+                    ["After 30 days of daily practice, I feel confident about speaking up.", "經過 30 天的每日練習，我對開口說話感到非常有信心。"],
+                    ["She feels confident about passing the job interview.", "她對通過這次工作面試很有信心。"]
+                ]
+            },
+            {
+                id: "v_39", verb: "feel", chunk: "feel like...", zh: "想要……／有種……的感覺",
+                emotion: "💭 念頭/渴望",
+                recycleTip: "接 V-ing：I feel like eating hot pot tonight.（我今晚想吃火鍋）",
+                ex: [
+                    ["I'm so tired tonight; I just feel like staying home and relaxing.", "我今晚好累，只想待在家裡放鬆。"],
+                    ["It feels like Friday already, even though it's only Wednesday!", "雖然才週三，但感覺已經像週五了！"]
+                ]
+            },
+            {
+                id: "v_40", verb: "feel", chunk: "feel free to...", zh: "請隨意／別客氣儘管……",
+                emotion: "🤝 友善/開放",
+                recycleTip: "常用開頭：Feel free to ask me any questions.（有任何問題請儘管問我）",
+                ex: [
+                    ["If anything is unclear, please feel free to interrupt me.", "如果有任何不清楚的地方，請隨時打斷我發問沒關係。"],
+                    ["Make yourself at home and feel free to grab a drink from the fridge.", "把這裡當自己家，冰箱裡的飲料請隨意拿。"]
+                ]
+            },
+
+            // --- 9. WORK (工作 / 奏效 / 運轉) ---
+            {
+                id: "v_41", verb: "work", chunk: "work out", zh: "健身運動／順利解決",
+                emotion: "💪 活力/樂觀",
+                recycleTip: "雙重實用：Everything will work out in the end.（船到橋頭自然直，一切都會解決的）",
+                ex: [
+                    ["I try to work out three times a week to stay energized.", "我試著每週健身三次以保持精力充沛。"],
+                    ["Don't stress—I'm sure everything will work out fine.", "別給自己太大壓力——我相信一切都會順利解決的。"]
+                ]
+            },
+            {
+                id: "v_42", verb: "work", chunk: "work on...", zh: "致力於／改進／處理……",
+                emotion: "💼 專注/成長",
+                recycleTip: "口說自我介紹：I'm currently working on my English fluency.（我目前正在加強英文流利度）",
+                ex: [
+                    ["I'm working on my pronunciation by doing slow shadowing every morning.", "我每天早上透過做慢速影子跟讀來改進我的發音。"],
+                    ["Our team is currently working on a major product update.", "我們團隊目前正在開發一項重大的產品更新。"]
+                ]
+            },
+            {
+                id: "v_43", verb: "work", chunk: "that works for me", zh: "那對我來說很合適／我可以",
+                emotion: "👍 乾脆/同意",
+                recycleTip: "約時間神句：Tuesday at 2 PM? Yeah, that works for me.（週二下午兩點？好，我可以）",
+                ex: [
+                    ["Can we push the meeting back by 15 minutes? — Sure, that works for me.", "我們可以把會議延後 15 分鐘嗎？— 當然，我可以。"],
+                    ["Whether we eat Chinese or Italian food, either one works for me.", "不管吃中餐還是義大利菜，哪一種對我來說都可以。"]
+                ]
+            },
+            {
+                id: "v_44", verb: "work", chunk: "work from home", zh: "在家工作／遠距辦公",
+                emotion: "🏠 職場/日常",
+                recycleTip: "詢問對方：Do you get to work from home on Fridays?（你週五可以在家工作嗎？）",
+                ex: [
+                    ["I love working from home because I save two hours of commuting.", "我喜歡在家工作，因為我可以省下兩小時的通勤時間。"],
+                    ["Many tech companies still allow employees to work from home.", "許多科技公司仍然允許員工遠距在家工作。"]
+                ]
+            },
+            {
+                id: "v_45", verb: "work", chunk: "work under pressure", zh: "在壓力下工作",
+                emotion: "🔥 挑戰/抗壓",
+                recycleTip: "面試常用：I can stay calm and work well under pressure.（我能保持冷靜並在壓力下好好工作）",
+                ex: [
+                    ["Working in a hospital taught her how to work calmly under pressure.", "在醫院工作教會了她如何在高壓下冷靜應對。"],
+                    ["Some people actually perform better when they work under pressure.", "有些人在有壓力的情況下反而表現得更好。"]
+                ]
+            },
+
+            // --- 10. HAVE (擁有 / 經歷 / 吃喝) ---
+            {
+                id: "v_46", verb: "have", chunk: "have a hard time + V-ing", zh: "做某事有困難／很吃力",
+                emotion: "😓 挫折/坦誠",
+                recycleTip: "替換動詞：have a hard time understanding / sleeping / focusing",
+                ex: [
+                    ["I used to have a hard time understanding fast movies without subtitles.", "我以前看沒有字幕的快節奏電影時總是聽得很吃力。"],
+                    ["Let me know if you're having a hard time finding the office.", "如果你找辦公室找得很吃力，隨時告訴我。"]
+                ]
+            },
+            {
+                id: "v_47", verb: "have", chunk: "have no idea", zh: "完全不知道／毫無頭緒",
+                emotion: "🤷 困惑/直率",
+                recycleTip: "接子句：I have no idea what he meant.（我完全不知道他什麼意思）",
+                ex: [
+                    ["Where did I put my glasses? — I have no idea!", "我把眼鏡放哪了？— 我完全不知道！"],
+                    ["I had no idea you could speak Spanish so fluently!", "我完全不知道你西班牙文說得這麼流利！"]
+                ]
+            },
+            {
+                id: "v_48", verb: "have", chunk: "have a good time", zh: "玩得開心／度過愉快時光",
+                emotion: "🥳 快樂/祝福",
+                recycleTip: "送別祝福：Have a good time at the party!（祝你在派對玩得開心！）",
+                ex: [
+                    ["We had such a good time catching up over dinner last night.", "我們昨晚一邊吃晚餐一邊敘舊，度過了非常愉快的時光。"],
+                    ["Hope you guys have a great time on your vacation!", "希望你們這次度假玩得超級開心！"]
+                ]
+            },
+            {
+                id: "v_49", verb: "have", chunk: "have something on my mind", zh: "心裡有事／在想事情",
+                emotion: "💭 關心/傾訴",
+                recycleTip: "關心朋友：You seem quiet today—do you have something on your mind?",
+                ex: [
+                    ["You look distracted. Do you have something on your mind?", "你看起來心不在焉的，心裡有什麼事嗎？"],
+                    ["I've had this big decision on my mind all week.", "我整個禮拜心裡都在想著這個重大決定。"]
+                ]
+            },
+            {
+                id: "v_50", verb: "have", chunk: "have a point", zh: "說得有道理",
+                emotion: "🤝 認同/溝通",
+                recycleTip: "退一步認同：I still disagree, but you do have a point.（我還是不同意，但你確實說得有道理）",
+                ex: [
+                    ["Actually, you have a point—we should test it with real users first.", "其實你說得有道理——我們應該先讓真實用戶測試看看。"],
+                    ["She always listens carefully and admits when someone has a point.", "她總是仔細傾聽，並在別人說得有道理時大方承認。"]
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 2. 狀態管理 (支援 localStorage 持久化)
+        // ==========================================
+        let customChunks = JSON.parse(localStorage.getItem('p100_custom_chunks') || '[]');
+        let allChunks = [...customChunks, ...INITIAL_CHUNKS];
+
+        // 每日 5 句 ID 與當日每句出聲次數 { "v_1": 3, ... }
+        const todayStr = new Date().toISOString().slice(0, 10);
+        let dailyState = JSON.parse(localStorage.getItem('p100_daily_state') || 'null');
+        if (!dailyState || dailyState.date !== todayStr) {
+            dailyState = {
+                date: todayStr,
+                ids: pickRandomIds(allChunks, 5),
+                counts: {}
+            };
+            saveDailyState();
+        }
+
+        // 30 天微習慣打卡紀錄 (儲存已完成的日期字串陣列)
+        let completedDays = JSON.parse(localStorage.getItem('p100_completed_days') || '[]');
+
+        // 語塊庫狀態
+        let libState = {
+            selectedVerb: 'ALL',
+            isShuffled: false,
+            displayList: [...allChunks],
+            isAutoPlaying: false,
+            autoIndex: 0
+        };
+
+        // 發音引擎狀態
+        let voiceMode = 'AUTO'; // 'AUTO' (雲端美式音訊優先) | 'SYSTEM'
+        let currentAudio = null;
+        let currentUtterance = null;
+        let activeTimer = null;
+        let isShadowingLoop = false;
+        let activePlayingId = null;
+
+        function pickRandomIds(list, count) {
+            const copy = [...list];
+            for (let i = copy.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copy[i], copy[j]] = [copy[j], copy[i]];
+            }
+            return copy.slice(0, Math.min(count, copy.length)).map(item => item.id);
+        }
+
+        function saveDailyState() {
+            localStorage.setItem('p100_daily_state', JSON.stringify(dailyState));
+        }
+
+        function saveCompletedDays() {
+            localStorage.setItem('p100_completed_days', JSON.stringify(completedDays));
+        }
+
+        // ==========================================
+        // 3. 雙引擎語音與「慢速影子跟讀 (Slow Shadowing)」系統
+        // ==========================================
+        function toggleVoiceEngine() {
+            stopAllAudio();
+            if (voiceMode === 'AUTO') {
+                voiceMode = 'SYSTEM';
+                document.getElementById('engineLabel').textContent = '系統語音';
+                showToast('已切換為：瀏覽器內建語音');
+            } else {
+                voiceMode = 'AUTO';
+                document.getElementById('engineLabel').textContent = '雙引擎發音';
+                showToast('已切換為：雲端美式真人發音');
+            }
+            speakOnce('Ready', 1.0);
+        }
+
+        function stopAllAudio() {
+            isShadowingLoop = false;
+            libState.isAutoPlaying = false;
+            isDailyAutoPlaying = false;
+            updateAutoPlayButtonsUI();
+
+            if (currentAudio) {
+                try { currentAudio.pause(); currentAudio.src = ''; } catch (e) {}
+                currentAudio = null;
+            }
+            if ('speechSynthesis' in window) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
+            if (activeTimer) {
+                clearTimeout(activeTimer);
+                activeTimer = null;
+            }
+            setActiveCardHighlight(null);
+        }
+
+        function setActiveCardHighlight(cardId) {
+            activePlayingId = cardId;
+            document.querySelectorAll('[data-card-id]').forEach(el => {
+                if (el.getAttribute('data-card-id') === cardId) {
+                    el.classList.add('ring-2', 'ring-blue-500', 'bg-blue-50/30');
+                } else {
+                    el.classList.remove('ring-2', 'ring-blue-500', 'bg-blue-50/30');
+                }
+            });
+        }
+
+        function speakCloud(cleanText, rate) {
+            return new Promise((resolve, reject) => {
+                const encoded = encodeURIComponent(cleanText);
+                const urls = [
+                    `https://api.streamelements.com/kappa/v2/speech?voice=Joanna&text=${encoded}`,
+                    `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en-US&q=${encoded}`
+                ];
+                let idx = 0;
+                let settled = false;
+
+                function tryNext() {
+                    if (settled) return;
+                    if (idx >= urls.length) {
+                        settled = true;
+                        reject(new Error('Cloud audio failed'));
+                        return;
+                    }
+                    const audio = new Audio(urls[idx++]);
+                    currentAudio = audio;
+                    audio.playbackRate = rate;
+
+                    let failed = false;
+                    const fail = () => {
+                        if (failed || settled) return;
+                        failed = true;
+                        tryNext();
+                    };
+
+                    audio.onended = () => {
+                        if (!settled) { settled = true; resolve(); }
+                    };
+                    audio.onerror = fail;
+                    setTimeout(() => {
+                        if (!settled && !failed && audio.paused) fail();
+                    }, 3500);
+
+                    const p = audio.play();
+                    if (p !== undefined) p.catch(fail);
+                }
+                tryNext();
+            });
+        }
+
+        function speakSystem(cleanText, rate) {
+            return new Promise((resolve) => {
+                if (!('speechSynthesis' in window)) {
+                    resolve();
+                    return;
+                }
+                if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+                const u = new SpeechSynthesisUtterance(cleanText);
+                currentUtterance = u;
+                u.lang = 'en-US';
+                u.rate = rate;
+                let doneFlag = false;
+                const done = () => {
+                    if (!doneFlag) { doneFlag = true; resolve(); }
+                };
+                u.onend = done;
+                u.onerror = done;
+                setTimeout(done, Math.max(2000, cleanText.length * 100 + 1200));
+                window.speechSynthesis.speak(u);
+            });
+        }
+
+        async function speakOnce(text, rate = 1.0) {
+            const cleanText = text.replace(/\.{3}/g, ' ').replace(/\s+/g, ' ').trim();
+            if (!cleanText) return;
+            if (voiceMode === 'SYSTEM') {
+                await speakSystem(cleanText, rate);
+            } else {
+                try {
+                    await speakCloud(cleanText, rate);
+                } catch (e) {
+                    await speakSystem(cleanText, rate);
+                }
+            }
+        }
+
+        // 點擊單句朗讀並自動幫該語塊 +1 出聲練習次數
+        async function practiceSpeakItem(id, text, rate = 1.0, autoCount = true) {
+            stopAllAudio();
+            setActiveCardHighlight(id);
+            if (autoCount && dailyState.ids.includes(id)) {
+                incrementPracticeCount(id, true);
+            }
+            await speakOnce(text, rate);
+            if (!isShadowingLoop && !isDailyAutoPlaying && !libState.isAutoPlaying) {
+                setActiveCardHighlight(null);
+            }
+        }
+
+        // 🐢 慢速影子跟讀模式 (Slow Shadowing: 0.75x 朗讀 -> 留出停頓讓學習者同步模仿氣息 -> 循環 3 次)
+        async function startSlowShadowing(id, text) {
+            stopAllAudio();
+            isShadowingLoop = true;
+            setActiveCardHighlight(id);
+            showToast('🐢 慢速影子跟讀（0.75x）：請在停頓時同步模仿語調與氣息！');
+
+            if (dailyState.ids.includes(id)) {
+                incrementPracticeCount(id, true);
+            }
+
+            for (let round = 1; round <= 3; round++) {
+                if (!isShadowingLoop) break;
+                await speakOnce(text, 0.75);
+                if (!isShadowingLoop) break;
+                // 留出與句子長度相符的氣息模仿空間
+                const pauseMs = Math.max(1800, text.length * 65);
+                await new Promise(r => activeTimer = setTimeout(r, pauseMs));
+            }
+
+            isShadowingLoop = false;
+            setActiveCardHighlight(null);
+        }
+
+        // 連續朗讀今日 5 句
+        let isDailyAutoPlaying = false;
+        async function toggleDailyContinuousPlay() {
+            if (isDailyAutoPlaying) {
+                stopAllAudio();
+                showToast('已停止連續朗讀');
+                return;
+            }
+            stopAllAudio();
+            isDailyAutoPlaying = true;
+            updateAutoPlayButtonsUI();
+            showToast('開始連續朗讀今日 5 個核心語塊與生活例句');
+
+            const dailyItems = dailyState.ids.map(id => allChunks.find(c => c.id === id)).filter(Boolean);
+
+            for (let i = 0; i < dailyItems.length; i++) {
+                if (!isDailyAutoPlaying) break;
+                const item = dailyItems[i];
+                setActiveCardHighlight(item.id);
+
+                // 朗讀語塊
+                await speakOnce(item.chunk, 1.0);
+                if (!isDailyAutoPlaying) break;
+                await new Promise(r => activeTimer = setTimeout(r, 450));
+
+                // 朗讀例句 1
+                if (item.ex[0]) {
+                    await speakOnce(item.ex[0][0], 1.0);
+                    if (!isDailyAutoPlaying) break;
+                    await new Promise(r => activeTimer = setTimeout(r, 450));
+                }
+
+                // 朗讀例句 2
+                if (item.ex[1]) {
+                    await speakOnce(item.ex[1][0], 1.0);
+                    if (!isDailyAutoPlaying) break;
+                    await new Promise(r => activeTimer = setTimeout(r, 900));
+                }
+            }
+
+            isDailyAutoPlaying = false;
+            setActiveCardHighlight(null);
+            updateAutoPlayButtonsUI();
+        }
+
+        // 連續朗讀語塊庫本區
+        async function toggleLibAutoPlay() {
+            if (libState.isAutoPlaying) {
+                stopAllAudio();
+                showToast('已停止連續朗讀');
+                return;
+            }
+            stopAllAudio();
+            libState.isAutoPlaying = true;
+            updateAutoPlayButtonsUI();
+            showToast('開始連續朗讀目前動詞語塊清單');
+
+            for (let i = 0; i < libState.displayList.length; i++) {
+                if (!libState.isAutoPlaying) break;
+                const item = libState.displayList[i];
+                setActiveCardHighlight(item.id);
+
+                await speakOnce(item.chunk, 1.0);
+                if (!libState.isAutoPlaying) break;
+                await new Promise(r => activeTimer = setTimeout(r, 400));
+
+                if (item.ex[0]) {
+                    await speakOnce(item.ex[0][0], 1.0);
+                    if (!libState.isAutoPlaying) break;
+                    await new Promise(r => activeTimer = setTimeout(r, 850));
+                }
+            }
+
+            libState.isAutoPlaying = false;
+            setActiveCardHighlight(null);
+            updateAutoPlayButtonsUI();
+        }
+
+        function updateAutoPlayButtonsUI() {
+            // Daily button
+            const dBtn = document.getElementById('btnAutoReadDaily');
+            const dIcon = document.getElementById('dailyAutoIcon');
+            const dText = document.getElementById('dailyAutoText');
+            if (isDailyAutoPlaying) {
+                dBtn.classList.replace('bg-emerald-600', 'bg-rose-600');
+                dBtn.classList.replace('hover:bg-emerald-700', 'hover:bg-rose-700');
+                dIcon.className = 'fa-solid fa-stop';
+                dText.textContent = '停止連續朗讀';
+            } else {
+                dBtn.classList.replace('bg-rose-600', 'bg-emerald-600');
+                dBtn.classList.replace('hover:bg-rose-700', 'hover:bg-emerald-700');
+                dIcon.className = 'fa-solid fa-play';
+                dText.textContent = '連續朗讀今日 5 句';
+            }
+
+            // Library button
+            const lBtn = document.getElementById('btnLibAutoPlay');
+            const lIcon = document.getElementById('libAutoIcon');
+            const lText = document.getElementById('libAutoText');
+            if (libState.isAutoPlaying) {
+                lBtn.classList.replace('bg-blue-600', 'bg-rose-600');
+                lIcon.className = 'fa-solid fa-stop';
+                lText.textContent = '停止朗讀';
+            } else {
+                lBtn.classList.replace('bg-rose-600', 'bg-blue-600');
+                lIcon.className = 'fa-solid fa-play';
+                lText.textContent = '連續朗讀本區';
+            }
+        }
+
+        // ==========================================
+        // 4. 今日 5×5 出聲訓練與 30 天微習慣邏輯
+        // ==========================================
+        function incrementPracticeCount(id, silent = false) {
+            const current = dailyState.counts[id] || 0;
+            if (current < 5) {
+                dailyState.counts[id] = current + 1;
+                saveDailyState();
+                renderDailyCards();
+                checkDailyHabitCompletion();
+                if (!silent && dailyState.counts[id] === 5) {
+                    showToast('太棒了！此語塊已完成今日 5 次出聲練習！');
+                }
+            } else if (!silent) {
+                // 若已滿 5 次再次點擊則歸零方便重練
+                dailyState.counts[id] = 0;
+                saveDailyState();
+                renderDailyCards();
+            }
+        }
+
+        function checkDailyHabitCompletion() {
+            const totalReps = getTodayTotalReps();
+            document.getElementById('dailyTotalCount').textContent = totalReps;
+
+            if (totalReps >= 25 && !completedDays.includes(todayStr)) {
+                completedDays.push(todayStr);
+                saveCompletedDays();
+                updateHabitUI();
+                showToast('🎉 恭喜達成今日 25 次出聲目標！30 天微習慣進度 +1 天！');
+            }
+        }
+
+        function getTodayTotalReps() {
+            return dailyState.ids.reduce((sum, id) => sum + Math.min(5, dailyState.counts[id] || 0), 0);
+        }
+
+        function refreshDailyFive() {
+            stopAllAudio();
+            dailyState.ids = pickRandomIds(allChunks, 5);
+            dailyState.counts = {};
+            saveDailyState();
+            renderDailyCards();
+            showToast('已不規則重新抽取 5 個今日核心語塊！');
+        }
+
+        function renderDailyCards() {
+            const container = document.getElementById('dailyCardsContainer');
+            const totalReps = getTodayTotalReps();
+            document.getElementById('dailyTotalCount').textContent = totalReps;
+
+            const items = dailyState.ids.map(id => allChunks.find(c => c.id === id)).filter(Boolean);
+
+            container.innerHTML = items.map((item, idx) => {
+                const count = dailyState.counts[item.id] || 0;
+                const isDone = count >= 5;
+
+                // 生成 5 顆出聲打卡圓點
+                let dotsHtml = '';
+                for (let s = 1; s <= 5; s++) {
+                    const active = s <= count;
+                    dotsHtml += `
+                        <button onclick="incrementPracticeCount('${item.id}')" class="w-7 h-7 rounded-full text-xs font-bold transition flex items-center justify-center ${
+                            active
+                                ? 'bg-emerald-500 text-white shadow-sm scale-105'
+                                : 'bg-slate-100 text-slate-400 hover:bg-emerald-100 hover:text-emerald-700'
+                        }" title="點擊記錄一次出聲造句">
+                            ${active ? '<i class="fa-solid fa-check text-[10px]"></i>' : s}
+                        </button>
+                    `;
+                }
+
+                return `
+                <div data-card-id="${item.id}" class="bg-white rounded-3xl border ${isDone ? 'border-emerald-300 bg-emerald-50/10' : 'border-slate-200'} p-4 sm:p-6 shadow-sm transition-all">
+                    <!-- 頂部標籤列 -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                        <div class="flex items-center gap-2">
+                            <span class="w-6 h-6 rounded-lg bg-slate-900 text-white text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                            <span class="px-2.5 py-0.5 rounded-md bg-indigo-100 text-indigo-800 text-xs font-extrabold uppercase tracking-wide">Verb: ${item.verb}</span>
+                            <span class="px-2.5 py-0.5 rounded-full bg-rose-50 text-rose-700 text-xs font-medium">${item.emotion}</span>
+                        </div>
+
+                        <!-- 5次出聲練習計數器 -->
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-xs font-semibold text-slate-500 mr-1">出聲 5 次：</span>
+                            ${dotsHtml}
+                        </div>
+                    </div>
+
+                    <!-- 核心語塊與發音按鈕區 -->
+                    <div class="py-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">${item.chunk}</h3>
+                            <p class="text-sm sm:text-base font-medium text-blue-600 mt-1">${item.zh}</p>
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button onclick="practiceSpeakItem('${item.id}', '${escapeJs(item.chunk)}', 1.0, true)" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:scale-95 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-volume-high"></i>
+                                <span>正常朗讀</span>
+                            </button>
+                            <button onclick="startSlowShadowing('${item.id}', '${escapeJs(item.ex[0] ? item.ex[0][0] : item.chunk)}')" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 active:scale-95 text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-1.5" title="0.75x慢速播放並留停頓，連續3輪模仿語調">
+                                <i class="fa-solid fa-ear-listen"></i>
+                                <span>🐢 慢速影子跟讀</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 雙生活例句 -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                        ${item.ex.map((exPair, eIdx) => `
+                            <div onclick="practiceSpeakItem('${item.id}', '${escapeJs(exPair[0])}', 1.0, true)" class="group p-3 rounded-2xl bg-slate-50 hover:bg-blue-50/70 border border-slate-200/70 hover:border-blue-200 cursor-pointer transition flex items-start justify-between gap-2">
+                                <div>
+                                    <p class="text-sm font-semibold text-slate-800 group-hover:text-blue-900">${exPair[0]}</p>
+                                    <p class="text-xs text-slate-500 mt-1">${exPair[1] || ''}</p>
+                                </div>
+                                <span class="w-7 h-7 rounded-full bg-white text-slate-400 group-hover:text-blue-600 flex items-center justify-center shrink-0 shadow-xs">
+                                    <i class="fa-solid fa-volume-low text-xs"></i>
+                                </span>
+                            </div>
+                        `).join('')}
+                    </div>
+
+                    <!-- Step 4：循環重複、拒絕盲目擴充提示框 -->
+                    <div class="mt-3 px-3.5 py-2.5 rounded-xl bg-slate-100/80 text-xs text-slate-600 flex items-center gap-2">
+                        <i class="fa-solid fa-arrows-rotate text-indigo-600 shrink-0"></i>
+                        <span><strong class="text-slate-800">Step 4 循環變換練習：</strong>${item.recycleTip}</span>
+                    </div>
+                </div>
+                `;
+            }).join('');
+        }
+
+        // ==========================================
+        // 5. 核心動詞語塊庫渲染 (含不規則打亂與篩選)
+        // ==========================================
+        function renderVerbFilterTabs() {
+            const container = document.getElementById('verbFilterTabs');
+            const allActive = libState.selectedVerb === 'ALL';
+
+            let html = `
+                <button onclick="selectVerbFilter('ALL')" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${
+                    allActive ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                }">
+                    全部 (${allChunks.length})
+                </button>
+            `;
+
+            CORE_VERBS.forEach(v => {
+                const count = allChunks.filter(c => c.verb.toLowerCase() === v).length;
+                const active = libState.selectedVerb === v;
+                html += `
+                    <button onclick="selectVerbFilter('${v}')" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase transition ${
+                        active ? 'bg-indigo-600 text-white shadow-sm' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+                    }">
+                        ${v} <span class="opacity-75 font-normal">(${count})</span>
+                    </button>
+                `;
+            });
+
+            container.innerHTML = html;
+            document.getElementById('libraryTotalCount').textContent = allChunks.length;
+        }
+
+        function selectVerbFilter(verb) {
+            stopAllAudio();
+            libState.selectedVerb = verb;
+            renderVerbFilterTabs();
+            rebuildLibraryList();
+        }
+
+        function toggleLibShuffle() {
+            stopAllAudio();
+            libState.isShuffled = !libState.isShuffled;
+            const btn = document.getElementById('btnLibShuffle');
+            const txt = document.getElementById('libShuffleText');
+            if (libState.isShuffled) {
+                btn.classList.replace('bg-white', 'bg-amber-500');
+                btn.classList.replace('text-slate-600', 'text-white');
+                btn.classList.replace('border-slate-200', 'border-amber-500');
+                txt.textContent = '不規則打亂：開';
+            } else {
+                btn.classList.replace('bg-amber-500', 'bg-white');
+                btn.classList.replace('text-white', 'text-slate-600');
+                btn.classList.replace('border-amber-500', 'border-slate-200');
+                txt.textContent = '不規則打亂：關';
+            }
+            rebuildLibraryList();
+        }
+
+        function rebuildLibraryList() {
+            let list = allChunks.filter(item =>
+                libState.selectedVerb === 'ALL' || item.verb.toLowerCase() === libState.selectedVerb
+            );
+
+            if (libState.isShuffled) {
+                list = [...list];
+                for (let i = list.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [list[i], list[j]] = [list[j], list[i]];
+                }
+            }
+
+            libState.displayList = list;
+            renderLibraryCards();
+        }
+
+        function renderLibraryCards() {
+            const container = document.getElementById('libraryListContainer');
+            container.innerHTML = libState.displayList.map(item => `
+                <div data-card-id="${item.id}" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs hover:shadow-md transition flex flex-col justify-between gap-3">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2">
+                            <div class="flex items-center gap-1.5">
+                                <span class="px-2 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[11px] font-extrabold uppercase">${item.verb}</span>
+                                <span class="text-[11px] text-slate-500">${item.emotion}</span>
+                            </div>
+                            <button onclick="addToTodayPractice('${item.id}')" class="text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-2 py-0.5 rounded-md transition" title="加入今日 5×5 出聲訓練">
+                                + 排入今日訓練
+                            </button>
+                        </div>
+
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <h4 class="text-lg font-extrabold text-slate-900">${item.chunk}</h4>
+                                <p class="text-xs font-medium text-blue-600 mt-0.5">${item.zh}</p>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button onclick="practiceSpeakItem('${item.id}', '${escapeJs(item.chunk)}', 1.0, false)" class="w-8 h-8 rounded-full bg-blue-50 hover:bg-blue-600 text-blue-600 hover:text-white flex items-center justify-center transition" title="朗讀語塊">
+                                    <i class="fa-solid fa-volume-high text-xs"></i>
+                                </button>
+                                <button onclick="startSlowShadowing('${item.id}', '${escapeJs(item.ex[0] ? item.ex[0][0] : item.chunk)}')" class="w-8 h-8 rounded-full bg-amber-50 hover:bg-amber-500 text-amber-600 hover:text-white flex items-center justify-center transition" title="慢速影子跟讀">
+                                    <i class="fa-solid fa-ear-listen text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-1.5 pt-2 border-t border-slate-100">
+                        ${item.ex.map(exPair => `
+                            <div onclick="practiceSpeakItem('${item.id}', '${escapeJs(exPair[0])}', 1.0, false)" class="p-2 rounded-xl bg-slate-50 hover:bg-blue-50/70 cursor-pointer transition">
+                                <p class="text-xs font-semibold text-slate-800">${exPair[0]}</p>
+                                <p class="text-[11px] text-slate-500 mt-0.5">${exPair[1] || ''}</p>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function addToTodayPractice(id) {
+            if (dailyState.ids.includes(id)) {
+                showToast('這個語塊已經在今天的訓練清單囉！');
+                switchTab('daily');
+                return;
+            }
+            // 替換掉尚未練習或最後一個項目
+            dailyState.ids.pop();
+            dailyState.ids.unshift(id);
+            saveDailyState();
+            renderDailyCards();
+            switchTab('daily');
+            showToast('已加入今日 5×5 出聲訓練清單！');
+        }
+
+        // ==========================================
+        // 6. 30 天微習慣打卡牆渲染
+        // ==========================================
+        function updateHabitUI() {
+            const count = completedDays.length;
+            document.getElementById('streakDaysCount').textContent = count;
+            document.getElementById('habitBigNumber').textContent = count;
+
+            const grid = document.getElementById('habitGrid');
+            let html = '';
+            for (let day = 1; day <= 30; day++) {
+                const isDone = day <= count;
+                const isCurrent = day === count + 1;
+                html += `
+                    <button onclick="toggleManualHabitDay(${day})" class="aspect-square rounded-2xl border flex flex-col items-center justify-center transition ${
+                        isDone
+                            ? 'bg-emerald-500 border-emerald-600 text-white shadow-sm'
+                            : isCurrent
+                                ? 'bg-indigo-50 border-indigo-300 text-indigo-700 ring-2 ring-indigo-200'
+                                : 'bg-slate-50 border-slate-200 text-slate-400 hover:bg-slate-100'
+                    }">
+                        <span class="text-[10px] font-bold uppercase opacity-80">Day</span>
+                        <span class="text-base sm:text-lg font-black leading-tight">${day}</span>
+                        ${isDone ? '<i class="fa-solid fa-check text-[10px] mt-0.5"></i>' : ''}
+                    </button>
+                `;
+            }
+            grid.innerHTML = html;
+        }
+
+        function toggleManualHabitDay(day) {
+            if (day === completedDays.length + 1) {
+                completedDays.push(`manual_day_${day}_${Date.now()}`);
+                saveCompletedDays();
+                updateHabitUI();
+                showToast(`已手動打卡完成 Day ${day}！持續堅持 30 天！`);
+            } else if (day === completedDays.length) {
+                completedDays.pop();
+                saveCompletedDays();
+                updateHabitUI();
+                showToast(`已取消 Day ${day} 打卡`);
+            }
+        }
+
+        // ==========================================
+        // 7. 自訂個人化語塊 (Step 2) 與分頁切換
+        // ==========================================
+        function switchTab(tabName) {
+            stopAllAudio();
+            const tabs = { daily: 'tabDaily', verbs: 'tabVerbs', habit: 'tabHabit' };
+            const views = { daily: 'viewDaily', verbs: 'viewVerbs', habit: 'viewHabit' };
+
+            Object.keys(tabs).forEach(key => {
+                const btn = document.getElementById(tabs[key]);
+                const view = document.getElementById(views[key]);
+                if (key === tabName) {
+                    btn.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-1.5 bg-blue-600 text-white shadow-sm';
+                    view.classList.remove('hidden');
+                } else {
+                    btn.className = 'px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-1.5 text-slate-600 hover:bg-slate-200/70';
+                    view.classList.add('hidden');
+                }
+            });
+        }
+
+        function openCustomModal() {
+            document.getElementById('customModal').classList.remove('hidden');
+        }
+        function closeCustomModal() {
+            document.getElementById('customModal').classList.add('hidden');
+        }
+        function openGuideModal() {
+            document.getElementById('guideModal').classList.remove('hidden');
+        }
+        function closeGuideModal() {
+            document.getElementById('guideModal').classList.add('hidden');
+        }
+
+        function saveCustomChunk(e) {
+            e.preventDefault();
+            const verb = document.getElementById('inputVerb').value;
+            const emotion = document.getElementById('inputEmotion').value;
+            const chunk = document.getElementById('inputChunkEn').value.trim();
+            const zh = document.getElementById('inputChunkZh').value.trim();
+            const ex1En = document.getElementById('inputEx1En').value.trim();
+            const ex1Zh = document.getElementById('inputEx1Zh').value.trim();
+            const ex2En = document.getElementById('inputEx2En').value.trim();
+
+            const exArr = [[ex1En, ex1Zh || '我的個人生活實戰例句']];
+            if (ex2En) {
+                exArr.push([ex2En, '情境變換例句']);
+            }
+
+            const newItem = {
+                id: 'custom_' + Date.now(),
+                verb: verb === 'custom' ? chunk.split(' ')[0].toLowerCase() : verb,
+                chunk: chunk,
+                zh: zh,
+                emotion: emotion,
+                recycleTip: '試著切換主詞（I / We / My team）與過去式/未來式反覆造句！',
+                ex: exArr
+            };
+
+            customChunks.unshift(newItem);
+            localStorage.setItem('p100_custom_chunks', JSON.stringify(customChunks));
+            allChunks = [...customChunks, ...INITIAL_CHUNKS];
+
+            // 自動排入今日 5 句的第一順位
+            dailyState.ids.pop();
+            dailyState.ids.unshift(newItem.id);
+            saveDailyState();
+
+            renderVerbFilterTabs();
+            rebuildLibraryList();
+            renderDailyCards();
+
+            e.target.reset();
+            closeCustomModal();
+            switchTab('daily');
+            showToast('✨ 專屬語塊已錨定並加入今日出聲訓練！');
+        }
+
+        // ==========================================
+        // 8. 輔助工具
+        // ==========================================
+        function escapeJs(str) {
+            return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;');
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('opacity-0');
+            if (toastTimer) clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => el.classList.add('opacity-0'), 2600);
+        }
+
+        window.onload = function () {
+            renderDailyCards();
+            renderVerbFilterTabs();
+            rebuildLibraryList();
+            updateHabitUI();
+        };
+    </script>
+</body>
+</html>
