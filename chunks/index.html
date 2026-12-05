@@ -512,7 +512,7 @@
     // Format: [id, catId, chunk, zhMeaning, ex1En, ex1Zh, ex2En, ex2Zh]
     const RAW_CHUNKS = [
       // === Category 1: 問候與回應 ===
-      [1, 1, "How's it going", "最近過得如何", "Hey Alex! How's it going with your new guesthouse project?", "嘿 Alex！你的新民宿計畫最近進行得如何？", "Hi there, how's it going? Enjoying the coastal breeze today?", "嗨你好，最近過得如何？今天有好好享受海岸微風嗎？"],
+      [1, 1, "How's it going", "最近過得如何", "How's it going with your trip?", "你的旅行進行得怎麼樣？", "How's it going with the guitar?", "你的吉他練得怎麼樣了？"],
       [2, 1, "What's up", "近來怎樣／怎麼啦", "Hey, what's up? You look like you just got back from a morning walk.", "嘿，近來怎樣？你看起來像是剛晨間散步回來。", "What's up? Need any fresh towels or local coffee recommendations?", "怎麼啦？需要乾淨毛巾或在地咖啡廳推薦嗎？"],
       [3, 1, "Not bad", "還不錯", "How was your train ride down the east coast? — Not bad at all, the ocean view was amazing.", "你沿著東海岸搭火車的旅程如何？— 還不錯喔，海景超棒的。", "How's your portfolio doing this month? — Not bad, steady growth so far.", "這個月你的投資組合表現如何？— 還不錯，目前都穩健成長。"],
       [4, 1, "Pretty good", "蠻好的", "I'm feeling pretty good after sleeping for nine hours straight.", "連續睡了九個小時後，我現在感覺蠻好的。", "The weather forecast looks pretty good for hiking this weekend.", "這週末健行的天氣預報看起來蠻好的。"],
@@ -752,6 +752,19 @@
       [200, 20, "There you go", "這就對了／拿去吧", "Here is your room key and a map of the town—there you go!", "這是你的房間鑰匙和小鎮地圖——拿去吧！", "Listen to how smoothly you just said that sentence—there you go!", "聽聽你剛才把那句話說得多順暢——這就對了！"]
     ];
 
+    const SIMPLE_10_CHUNKS = [
+      { id: 1001, catId: -2, catZh: "極簡萬用公式", catEn: "Simple Formula", chunk: "How's it going with...", zh: "……最近進行得如何？（單獨說 How's it going? 就是「最近好嗎？」）", ex1: { en: "How's it going with your trip?", zh: "你的旅行進行得怎麼樣？" }, ex2: { en: "How's it going with your English?", zh: "你的英文學得怎麼樣了？" } },
+      { id: 1002, catId: -2, catZh: "極簡萬用公式", catEn: "Simple Formula", chunk: "Not bad! / Pretty good!", zh: "還不錯！／蠻好的！（別人問你好不好時直接回這句）", ex1: { en: "How are you? — Pretty good, thanks!", zh: "你好嗎？— 蠻好的，謝謝！" }, ex2: { en: "How's your garden? — Not bad at all!", zh: "你的花園整理得如何？— 還不錯喔！" } },
+      { id: 1003, catId: -2, catZh: "極簡萬用公式", catEn: "Simple Formula", chunk: "Can I get..., please?", zh: "麻煩給我……，謝謝。（點餐、買東西、要東西都用這句）", ex1: { en: "Can I get some hot tea, please?", zh: "麻煩給我一點熱茶，謝謝。" }, ex2: { en: "Can I get a cup of coffee, please?", zh: "麻煩給我一杯咖啡，謝謝。" } },
+      { id: 1004, catId: -2, catZh: "極簡萬用公式", catEn: "Simple Formula", chunk: "I'd like to...", zh: "我想要……（禮貌說出自己想做的事）", ex1: { en: "I'd like to take a break.", zh: "我想要休息一下。" }, ex2: { en: "I'd like to practice English every day.", zh: "我想要每天練習說英文。" } },
+      { id: 1005, catId: -2, catZh: "極簡萬用公式", catEn: "Simple Formula", chunk: "Sounds good!", zh: "聽起來不錯！／好主意！（最萬用的附和接話）", ex1: { en: "Let's go for a walk. — Sounds good!", zh: "我們去散步吧。— 聽起來不錯！" }, ex2: { en: "Shall we have some tea? — Sounds great!", zh: "我們喝點茶好嗎？— 聽起來超棒！" } },
+      { id: 1006, catId: -2, catZh: "極簡萬用公式", catEn: "Simple Formula", chunk: "Could you help me?", zh: "你能幫我一下嗎？（最禮貌又簡單的求助）", ex1: { en: "Excuse me, could you help me?", zh: "不好意思，你能幫我一下嗎？" }, ex2: { en: "Could you say that again, please?", zh: "請問你可以再說一次嗎？" } },
+      { id: 1007, catId: -2, catZh: "極簡萬用公式", catEn: "Simple Formula", chunk: "I'm so happy!", zh: "我好開心！（用簡單句子表達正向情緒）", ex1: { en: "I'm so happy to see you!", zh: "見到你我好開心！" }, ex2: { en: "Good for you! I'm happy for you.", zh: "真為你高興！我替你開心。" } },
+      { id: 1008, catId: -2, catZh: "極簡萬用公式", catEn: "Simple Formula", chunk: "Thanks so much!", zh: "非常謝謝你！（比單說 Thank you 更溫暖）", ex1: { en: "Thanks so much for your help!", zh: "非常謝謝你的幫忙！" }, ex2: { en: "I really appreciate it.", zh: "我真的很感激。" } },
+      { id: 1009, catId: -2, catZh: "極簡萬用公式", catEn: "Simple Formula", chunk: "No worries!", zh: "別擔心／沒關係！（別人道歉或道謝時都能回）", ex1: { en: "Sorry I'm late. — No worries!", zh: "抱歉我遲到了。— 沒關係！" }, ex2: { en: "No problem, take your time.", zh: "沒問題，慢慢來。" } },
+      { id: 1010, catId: -2, catZh: "極簡萬用公式", catEn: "Simple Formula", chunk: "Have a nice day!", zh: "祝你有美好的一天！（最溫暖實用的道別）", ex1: { en: "See you soon! Have a nice day!", zh: "很快再見！祝你有美好的一天！" }, ex2: { en: "Take care and keep in touch!", zh: "保重喔，保持聯絡！" } }
+    ];
+
     // Map raw array to structured objects
     const ALL_CHUNKS = RAW_CHUNKS.map(item => {
       const cat = CATEGORIES.find(c => c.id === item[1]);
@@ -775,7 +788,7 @@
     let appState = {
       mode: 'category',           // 'category' | 'random' | 'autoplay'
       fontSize: 'large',          // 'normal' | 'large' | 'xlarge'
-      selectedCatId: -1,          // -1 = Top 30, 0 = All 200, 1..20 = specific category
+      selectedCatId: -2,          // -2 = Simple 10, -1 = Top 30, 0 = All 200, 1..20 = specific category
       catViewType: 'card',        // 'card' | 'list'
       catCardIndex: 0,            // index within current filtered category list
 
@@ -1332,7 +1345,11 @@
       const catSelect = document.getElementById('category-select');
       const apSelect = document.getElementById('ap-scope');
 
-      catSelect.innerHTML = `<option value="-1">⭐ 優先精選 Top 30（新手必練起手式）</option><option value="0">全部 200 句（第 1～20 大類完整收錄）</option>`;
+      catSelect.innerHTML = `<option value="-2">🌟 極簡 10 大萬用公式（超好記入門版）</option><option value="-1">⭐ 優先精選 Top 30（新手必練起手式）</option><option value="0">全部 200 句（第 1～20 大類完整收錄）</option>`;
+      const simple10ApOpt = document.createElement('option');
+      simple10ApOpt.value = 'simple10';
+      simple10ApOpt.textContent = '🌟 極簡 10 大萬用公式 (10句)';
+      apSelect.appendChild(simple10ApOpt);
       const top30ApOpt = document.createElement('option');
       top30ApOpt.value = 'top30';
       top30ApOpt.textContent = '⭐ 優先精選 Top 30 (30句)';
@@ -1360,6 +1377,7 @@
     }
 
     function getFilteredCategoryChunks() {
+      if (appState.selectedCatId === -2) return SIMPLE_10_CHUNKS;
       if (appState.selectedCatId === -1) return ALL_CHUNKS.filter(item => TOP_30_IDS.includes(item.id));
       if (appState.selectedCatId === 0) return ALL_CHUNKS;
       return ALL_CHUNKS.filter(item => item.catId === appState.selectedCatId);
@@ -1490,6 +1508,8 @@
       let pool = [];
       if (scope === 'all') {
         pool = ALL_CHUNKS;
+      } else if (scope === 'simple10') {
+        pool = SIMPLE_10_CHUNKS;
       } else if (scope === 'top30') {
         pool = ALL_CHUNKS.filter(i => TOP_30_IDS.includes(i.id));
       } else if (scope === 'unmastered') {
@@ -1611,6 +1631,8 @@
       let pool = [];
       if (scope === 'all') {
         pool = ALL_CHUNKS;
+      } else if (scope === 'simple10') {
+        pool = SIMPLE_10_CHUNKS;
       } else if (scope === 'top30') {
         pool = ALL_CHUNKS.filter(i => TOP_30_IDS.includes(i.id));
       } else if (scope === 'unmastered') {
