@@ -967,8 +967,9 @@
       }
       if (currentHtmlAudio) {
         try {
+          currentHtmlAudio.onended = null;
+          currentHtmlAudio.onerror = null;
           currentHtmlAudio.pause();
-          currentHtmlAudio.src = '';
         } catch (e) {}
         currentHtmlAudio = null;
       }
@@ -1010,6 +1011,14 @@
       }
     }
 
+    let sharedHtmlAudio = null;
+    function getSharedAudio() {
+      if (!sharedHtmlAudio) {
+        sharedHtmlAudio = new Audio();
+      }
+      return sharedHtmlAudio;
+    }
+
     // Cloud HTML5 Audio TTS with multi-provider fallback (Google Translate TTS -> Youdao Dictionary Voice -> Local Speech)
     function playCloudAudio(cleanText, lang, rate, onEndCallback, allowLocalFallback = true) {
       const encoded = encodeURIComponent(cleanText);
@@ -1035,17 +1044,18 @@
           return;
         }
 
-        const audio = new Audio();
-        audio.crossOrigin = 'anonymous';
+        const audio = getSharedAudio();
         currentHtmlAudio = audio;
         audio.src = urls[urlIdx];
         audio.playbackRate = rate;
         urlIdx++;
 
         let finished = false;
+        let maxWaitTimer = setTimeout(() => finishOnce(false), 12000);
         const finishOnce = (success) => {
           if (finished) return;
           finished = true;
+          clearTimeout(maxWaitTimer);
           if (currentHtmlAudio === audio) currentHtmlAudio = null;
           if (success) {
             clearVisualSpeakingState();
@@ -1086,11 +1096,13 @@
 
       let started = false;
       let completed = false;
+      let maxHangTimer = null;
 
-      // Watchdog: if browser/iframe blocks Web Speech (never triggers onstart within 800ms), seamlessly switch to Cloud TTS
+      // Watchdog: if browser/iframe blocks Web Speech (never triggers onstart within 1200ms), seamlessly switch to Cloud TTS
       speechWatchdogTimer = setTimeout(() => {
         if (!started && !completed) {
           completed = true;
+          if (maxHangTimer) clearTimeout(maxHangTimer);
           try { window.speechSynthesis.cancel(); } catch (e) {}
           if (allowCloudFallback) {
             appState.audioEngine = 'cloud';
@@ -1100,7 +1112,7 @@
             playFallbackChime(onEndCallback);
           }
         }
-      }, 850);
+      }, 1200);
 
       utterance.onstart = () => {
         started = true;
@@ -1108,12 +1120,22 @@
           clearTimeout(speechWatchdogTimer);
           speechWatchdogTimer = null;
         }
+        // Safety net: if browser drops onend, advance cleanly after max expected duration
+        maxHangTimer = setTimeout(() => {
+          if (!completed) {
+            completed = true;
+            try { window.speechSynthesis.cancel(); } catch (e) {}
+            clearVisualSpeakingState();
+            if (onEndCallback) onEndCallback();
+          }
+        }, 12000);
       };
 
       utterance.onend = () => {
         if (completed) return;
         completed = true;
         if (speechWatchdogTimer) clearTimeout(speechWatchdogTimer);
+        if (maxHangTimer) clearTimeout(maxHangTimer);
         clearVisualSpeakingState();
         if (onEndCallback) onEndCallback();
       };
@@ -1122,6 +1144,7 @@
         if (completed) return;
         completed = true;
         if (speechWatchdogTimer) clearTimeout(speechWatchdogTimer);
+        if (maxHangTimer) clearTimeout(maxHangTimer);
         if (allowCloudFallback) {
           appState.audioEngine = 'cloud';
           updateAudioEngineUI();
@@ -1132,18 +1155,24 @@
         }
       };
 
-      try {
-        window.speechSynthesis.speak(utterance);
-      } catch (e) {
-        if (!completed) {
-          completed = true;
-          if (allowCloudFallback) {
-            playCloudAudio(cleanText, lang, rate, onEndCallback, false);
-          } else {
-            playFallbackChime(onEndCallback);
+      // Small delay after cancel() avoids Chrome/Safari dropping the next speak() call
+      setTimeout(() => {
+        if (completed) return;
+        try {
+          window.speechSynthesis.speak(utterance);
+        } catch (e) {
+          if (!completed) {
+            completed = true;
+            if (speechWatchdogTimer) clearTimeout(speechWatchdogTimer);
+            if (maxHangTimer) clearTimeout(maxHangTimer);
+            if (allowCloudFallback) {
+              playCloudAudio(cleanText, lang, rate, onEndCallback, false);
+            } else {
+              playFallbackChime(onEndCallback);
+            }
           }
         }
-      }
+      }, 60);
     }
 
     // Unified Speak Entry Point
@@ -1637,6 +1666,15 @@
         showToast('播放清單是空的，請先選擇播放範圍');
         return;
       }
+      // Unlock HTML5 Audio on user gesture so mobile continuous playback isn't blocked
+      try {
+        const a = getSharedAudio();
+        a.muted = true;
+        const p = a.play();
+        if (p && p.catch) p.catch(() => {});
+        a.pause();
+        a.muted = false;
+      } catch (e) {}
       appState.apPlaying = true;
       updateAutoPlayButtonUI();
       playCurrentAutoPlayItem();
@@ -1661,13 +1699,13 @@
 
       if (appState.apPlaying) {
         btn.className = 'flex-1 max-w-xs flex items-center justify-center gap-2.5 bg-amberwarm-600 hover:bg-amberwarm-500 active:scale-95 text-white font-bold py-4 px-6 rounded-2xl shadow-md transition text-lg';
-        icon.setAttribute('data-lucide', 'pause');
+        if (icon) icon.outerHTML = '<i id="ap-main-icon" data-lucide="pause" class="w-5 h-5"></i>';
         text.textContent = '暫停連續朗讀';
         badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-forest-100 text-forest-700 animate-pulse';
         badge.textContent = '🔊 正在朗讀中...';
       } else {
         btn.className = 'flex-1 max-w-xs flex items-center justify-center gap-2.5 bg-forest-600 hover:bg-forest-700 active:scale-95 text-white font-bold py-4 px-6 rounded-2xl shadow-md transition text-lg';
-        icon.setAttribute('data-lucide', 'play');
+        if (icon) icon.outerHTML = '<i id="ap-main-icon" data-lucide="play" class="w-5 h-5"></i>';
         text.textContent = '開始連續朗讀';
         badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-gray-100 text-gray-600';
         badge.textContent = '已停止';
