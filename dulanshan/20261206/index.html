@@ -2,11 +2,11 @@
 <html lang="zh-TW" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>⛰️ 2026.12.06 都蘭山定點自然觀察｜走上迎風稜線 × 探訪盛開都蘭山金石榴</title>
-  <meta name="description" content="2026年12月6日（週日）荒野保護協會台東分會 × 都蘭共學堂【都蘭山定點自然觀察】年度壓軸場！慢步走上迎風稜線（本次只到稜線，不前往三角點），探訪正值盛開季節的台灣特有種「都蘭山金石榴」。免費用、免報名，08:20 郡界福安堂廣場集合。">
-  <meta property="og:title" content="⛰️ 12/06 都蘭山定點觀察｜走上迎風稜線 × 探訪盛開都蘭山金石榴">
-  <meta property="og:description" content="現在正是「都蘭山金石榴」盛開的季節！12/6(日) 08:20 郡界福安堂集合，跟著施炳霖老師走上迎風稜線賞花踏查，免費用、免報名！">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>⛰️ 2026.12.06 都蘭山定點觀察報告｜臺灣山林生態、地質構造與民族植物學綜合研析</title>
+  <meta name="description" content="2026年12月6日荒野保護協會台東分會 × 都蘭共學堂【都蘭山定點觀察報告】。統整都蘭山林田野踏查對話與生態紀行紀錄，從地質構造、水資源治理、森林微生態互動與民族植物學實務四個維度，系統性解析臺灣山林的自然運作邏輯與人文利用智慧。">
+  <meta property="og:title" content="⛰️ 2026.12.06 都蘭山定點觀察報告｜臺灣山林生態、地質構造與民族植物學綜合研析">
+  <meta property="og:description" content="從板塊造山、伏流水治理、藤本與木質素分解迷思，到老藤葉殺菌與原住民族植物智慧，完整收錄 12/06 都蘭山定點觀察綜合研析。">
   <meta property="og:image" content="../hero.jpg">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -36,232 +36,660 @@
       }
     }
   </script>
+  <style>
+    #reading-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, #34d399, #D4AF37, #C86D51);
+      z-index: 100;
+      transition: width 0.1s ease-out;
+    }
+  </style>
 </head>
-<body class="font-sans text-gray-800 bg-[#F9F6F0] antialiased">
+<body class="font-sans text-gray-800 bg-[#F9F6F0] antialiased leading-relaxed">
+
+  <div id="reading-progress"></div>
 
   <!-- Sticky Header -->
   <header class="sticky top-0 z-50 bg-[#122820]/95 backdrop-blur-md border-b border-white/10 text-white shadow-md">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-      <div class="flex items-center gap-2 sm:gap-3">
-        <a href="../../courses/index.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-emerald-300 bg-white/10 hover:bg-white/20 px-3.5 py-1.5 rounded-full transition border border-white/10" onclick="if(document.referrer && document.referrer.indexOf(location.host) !== -1){ history.back(); return false; }"><i class="fa-solid fa-arrow-left"></i> 返回上一頁</a>
-        <a href="../index.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-gray-200 hover:text-white px-3 py-1.5 rounded-full transition" onclick="if(document.referrer && document.referrer.indexOf(location.host) !== -1){ history.back(); return false; }">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+        <a href="https://jimchenlichung.github.io/LearnDulanWay/" class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-emerald-300 bg-white/10 hover:bg-white/20 px-3.5 py-1.5 rounded-full transition border border-white/10">
+          <i class="fa-solid fa-house"></i> 返回共學堂首頁
+        </a>
+        <a href="../index.html" class="inline-flex items-center gap-1.5 text-xs sm:text-sm text-gray-200 hover:text-white px-3 py-1.5 rounded-full transition">
           <i class="fa-solid fa-calendar-days text-amber-400"></i> 年度總覽
         </a>
       </div>
-      <div class="flex items-center gap-2">
-        <a href="#checklist" class="bg-[#C86D51] hover:bg-amber-600 text-white font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full shadow transition">
-          <i class="fa-solid fa-person-hiking"></i> 行前裝備檢核
+
+      <nav class="hidden lg:flex items-center gap-5 text-xs font-medium text-gray-200">
+        <a href="#intro" class="hover:text-emerald-300 transition">簡介</a>
+        <a href="#gallery" class="hover:text-emerald-300 transition">現場影像</a>
+        <a href="#geology" class="hover:text-emerald-300 transition">1. 地質與水資源</a>
+        <a href="#ecology" class="hover:text-emerald-300 transition">2. 山林生態互動</a>
+        <a href="#ethnobotany" class="hover:text-emerald-300 transition">3. 民族植物學</a>
+        <a href="#conclusion" class="hover:text-emerald-300 transition">4. 綜合研析</a>
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <a href="#plant-table" class="bg-[#C86D51] hover:bg-amber-600 text-white font-bold text-xs px-3.5 py-1.5 rounded-full shadow transition">
+          <i class="fa-solid fa-leaf"></i> 植物總覽表
         </a>
       </div>
     </div>
   </header>
 
   <!-- Hero Section -->
-  <section class="relative bg-gradient-to-br from-[#122820] via-[#1E3F33] to-[#0D7377] text-white py-16 sm:py-24 overflow-hidden">
-    <div class="absolute inset-0 opacity-25 pointer-events-none mix-blend-luminosity bg-cover bg-center" style="background-image: url('../hero.jpg');"></div>
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 relative z-10">
-      <div class="text-center max-w-3xl mx-auto space-y-6">
-        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-xs sm:text-sm font-bold">
-          <span>🌸 都蘭山金石榴盛開季</span>
-          <span>｜</span>
-          <span>⛰️ 慢步走上迎風稜線（不前往三角點）</span>
+  <section class="relative bg-gradient-to-br from-[#122820] via-[#1E3F33] to-[#0D7377] text-white py-16 sm:py-22 overflow-hidden">
+    <div class="absolute inset-0 opacity-20 pointer-events-none mix-blend-luminosity bg-cover bg-center" style="background-image: url('../hero.jpg');"></div>
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10 text-center space-y-5">
+      <div class="inline-flex flex-wrap items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/40 text-amber-300 text-xs sm:text-sm font-bold">
+        <span>⛰️ 2026.12.06 都蘭山定點觀察報告</span>
+        <span class="hidden sm:inline">｜</span>
+        <span>荒野台東分會 ╳ 都蘭共學堂</span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-5xl font-black leading-tight">
+        臺灣山林生態、地質構造與<br class="hidden sm:block">民族植物學綜合研析
+      </h1>
+
+      <p class="text-sm sm:text-base text-white/90 max-w-2xl mx-auto leading-relaxed">
+        本報告統整都蘭山林田野踏查對話與生態紀行紀錄，從地質構造、水資源治理、森林微生態互動與民族植物學實務四個維度，系統性解析臺灣山林的自然運作邏輯與人文利用智慧。
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-2.5 pt-2 text-xs">
+        <span class="bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
+          <i class="fa-regular fa-calendar text-amber-300 mr-1"></i> 踏查日期：2026.12.06（週日）
+        </span>
+        <span class="bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
+          <i class="fa-solid fa-location-dot text-emerald-300 mr-1"></i> 觀察場域：臺東都蘭山
+        </span>
+        <span class="bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
+          <i class="fa-solid fa-seedling text-teal-300 mr-1"></i> 含「老藤葉」物種歸屬更正
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-12 space-y-14">
+
+    <!-- 簡介：四大核心維度 -->
+    <section id="intro" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="w-1.5 h-8 bg-[#C86D51] rounded-full"></span>
+        <div>
+          <span class="text-xs font-bold tracking-widest text-[#0D7377] uppercase">EXECUTIVE SUMMARY</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33]">簡介：四大研析維度總覽</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <span class="w-8 h-8 rounded-xl bg-emerald-100 text-[#1E3F33] flex items-center justify-center font-bold text-sm">🌋</span>
+            <h3 class="font-serif text-lg font-bold text-[#1E3F33]">地質動力與地形例外</h3>
+          </div>
+          <p class="text-sm text-gray-700 leading-relaxed">
+            臺灣位處北回歸線卻未形成如撒哈拉或墨西哥般的沙漠，關鍵在於菲律賓海板塊與太平洋板塊推擠出逾 3,000 至 4,000 公尺的高山攔截水氣；這股約 400 萬年前啟動的年輕造山動力持續活躍，與能量已趨穩定的喜馬拉雅山形成鮮明對比。
+          </p>
         </div>
 
-        <h1 class="font-serif text-3xl sm:text-5xl font-black leading-tight">
-          2026.12.06（週日）都蘭山定點觀察<br>
-          <span class="text-emerald-300 text-2xl sm:text-4xl block mt-2">走上迎風稜線 ╳ 探訪盛開「都蘭山金石榴」</span>
-        </h1>
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <span class="w-8 h-8 rounded-xl bg-teal-100 text-[#0D7377] flex items-center justify-center font-bold text-sm">💧</span>
+            <h3 class="font-serif text-lg font-bold text-[#1E3F33]">伏流水治理與植生保水</h3>
+          </div>
+          <p class="text-sm text-gray-700 leading-relaxed">
+            相較於建造經費龐大且易衍生藻類滋生問題的傳統水庫，屏東「二峰圳」採取擷取溪流伏流水的低干預模式，兼顧水質潔淨與下游生態；在植生面上，白肉榕以貼近基部與地面擴散的根系抓附土石，發揮關鍵的水土保持效能。
+          </p>
+        </div>
 
-        <p class="text-base sm:text-lg text-white/90 leading-relaxed">
-          十一月因為山區天氣不好，未能成行前往三角點；這個週日（12/6）年度壓軸場，我們恢復輕鬆深度觀察節奏——<strong>只走到迎風稜線（不前往三角點）</strong>！現在正是台灣特有珍稀植物<strong>「都蘭山金石榴」盛開的季節</strong>，跟著荒野台東分會施炳霖老師一起走上稜線，從容欣賞雲霧林間綻放的粉紅寶石！
+        <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 hover:shadow-md transition">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-sm">🌿</span>
+            <h3 class="font-serif text-lg font-bold text-[#1E3F33]">林木分解與生態迷思釐清</h3>
+          </div>
+          <p class="text-sm text-gray-700 leading-relaxed">
+            田野觀察澄清了護樹行動中「藤本必定纏死大樹」的誤解——飛龍掌血與黃藤多以倒鉤刺攀附並增加樹冠穩定性，真正包覆絞殺林木者為白榕／雀榕類；此外，木質素因分子結構緊密而不易被白蟻與甲蟲分解，若結合樹脂便會形成高比重的「沉木」。
+          </p>
+        </div>
+
+        <div class="bg-amber-50/70 rounded-2xl p-6 shadow-sm border border-amber-200 hover:shadow-md transition">
+          <div class="flex items-center gap-2.5 mb-2.5">
+            <span class="w-8 h-8 rounded-xl bg-[#C86D51] text-white flex items-center justify-center font-bold text-sm">🌱</span>
+            <h3 class="font-serif text-lg font-bold text-[#1E3F33]">民族植物學應用與「老藤葉」關鍵更正</h3>
+          </div>
+          <p class="text-sm text-gray-700 leading-relaxed">
+            原逐字稿中關於天然衛生與野外殺菌清潔的段落，經核對與確認後應歸屬於<strong>老藤葉</strong>（而非前段提及的「大頭茶」）。老藤葉嫩葉帶辣味，經搓揉具備天然殺菌與清潔功效，可用於傷口清洗、代替牙膏牙刷潔牙、清潔口罩及婦女衛生使用；紀錄亦點出臺灣法規僅開放「乾葉」、卻將新鮮葉片歸類於藥用或食療的制度落差。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 現場影像紀錄 -->
+    <section id="gallery" class="scroll-mt-24">
+      <div class="flex items-center gap-3 mb-6">
+        <span class="w-1.5 h-8 bg-[#0D7377] rounded-full"></span>
+        <div>
+          <span class="text-xs font-bold tracking-widest text-[#C86D51] uppercase">FIELD PHOTOGRAPHY</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33]">2026.12.06 田野現場實景影像</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        <figure class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition group cursor-pointer" onclick="openLightbox('photo_01.jpg', '施炳霖老師於林間觸摸樹幹，實地解說樹皮紋理與森林生態')">
+          <div class="aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="photo_01.jpg" alt="施炳霖老師解說林木生態" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          </div>
+          <figcaption class="p-4 text-xs sm:text-sm text-gray-700">
+            <strong class="text-[#1E3F33] block mb-0.5">林木紋理與生態解說</strong>
+            施炳霖老師於林間觸摸樹幹，帶領夥伴近距離觀察樹皮與共生環境。
+          </figcaption>
+        </figure>
+
+        <figure class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition group cursor-pointer" onclick="openLightbox('photo_02.jpg', '貼近基部與地面擴散抓附土石的根系，展現山林天然水土保持力量')">
+          <div class="aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="photo_02.jpg" alt="緊抓坡面土石的盤錯樹根" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          </div>
+          <figcaption class="p-4 text-xs sm:text-sm text-gray-700">
+            <strong class="text-[#1E3F33] block mb-0.5">抓附土石的保水根系</strong>
+            貼近基部與斜坡盤錯擴散的根系，穩固邊坡土石、涵養山林水源。
+          </figcaption>
+        </figure>
+
+        <figure class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition group cursor-pointer" onclick="openLightbox('photo_03.jpg', '穿著防滑雨鞋沿濕潤山徑緩步踏查的夥伴與領路背影')">
+          <div class="aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="photo_03.jpg" alt="穿著防滑雨鞋進行山徑踏查" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          </div>
+          <figcaption class="p-4 text-xs sm:text-sm text-gray-700">
+            <strong class="text-[#1E3F33] block mb-0.5">雨鞋踏查・慢步山林</strong>
+            穿著防滑雨鞋沿濕潤山徑緩步前進，感受綠意環繞的定觀節奏。
+          </figcaption>
+        </figure>
+
+        <figure class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition group cursor-pointer" onclick="openLightbox('photo_04.jpg', '雨後綻放的大頭茶白花與金黃花蕊，為秋冬山林帶來淡雅清香')">
+          <div class="aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="photo_04.jpg" alt="雨後盛開的大頭茶花朵" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          </div>
+          <figcaption class="p-4 text-xs sm:text-sm text-gray-700">
+            <strong class="text-[#1E3F33] block mb-0.5">大頭茶（秋冬觀花喬木）</strong>
+            雨後晶瑩的大頭茶白花與金黃花蕊，是秋冬林道上最優雅的風景。
+          </figcaption>
+        </figure>
+
+        <figure class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition group cursor-pointer" onclick="openLightbox('photo_05.jpg', '具明顯透明油點與細緻黃白小花的芸香科植物枝葉')">
+          <div class="aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="photo_05.jpg" alt="具透明油點的芸香科植物花葉" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          </div>
+          <figcaption class="p-4 text-xs sm:text-sm text-gray-700">
+            <strong class="text-[#1E3F33] block mb-0.5">芸香科植物油點與花序</strong>
+            葉片透光可見細密油點，呈現民族植物學中特殊氣味植物的辨識特徵。
+          </figcaption>
+        </figure>
+
+        <figure class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 hover:shadow-md transition group cursor-pointer" onclick="openLightbox('photo_06.jpg', '停棲於林間枯木表面的雙蜂微生態紀錄')">
+          <div class="aspect-[4/3] overflow-hidden bg-gray-100">
+            <img src="photo_06.jpg" alt="停棲於木頭上的兩隻蜂類昆蟲" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+          </div>
+          <figcaption class="p-4 text-xs sm:text-sm text-gray-700">
+            <strong class="text-[#1E3F33] block mb-0.5">枯木上的昆蟲微生態</strong>
+            停棲於木質表面的蜂類昆蟲，展現森林分解與生物多樣性的現場實景。
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 實地影音紀錄 (YouTube) -->
+    <section id="videos" class="scroll-mt-24 space-y-6">
+      <div class="text-center max-w-2xl mx-auto">
+        <span class="text-xs font-bold tracking-widest text-[#C86D51] uppercase">FIELD VIDEOS</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] mt-1">🎬 實地影音紀錄（YouTube）</h2>
+        <p class="text-sm text-gray-600 mt-2">跟著施炳霖老師的現場導覽影片，直擊都蘭山的地質、生態工事與植物智慧</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-8 bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 flex flex-col">
+          <div class="aspect-video w-full bg-black">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/DYqfac6Gl5A" title="2026.12.06 都蘭山定點觀察｜走進臺灣山林的地質、生態與植物智慧" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+          <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 class="font-serif font-bold text-[#1E3F33] text-base">2026.12.06 都蘭山定點觀察｜走進臺灣山林的地質、生態與植物智慧</h3>
+              <p class="text-xs text-gray-500 mt-1">完整踏查紀實（含都蘭共學堂片尾）</p>
+            </div>
+            <a href="https://youtu.be/DYqfac6Gl5A" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center justify-center gap-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+              <i class="fa-brands fa-youtube"></i> 在 YouTube 觀看
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 bg-white rounded-3xl overflow-hidden shadow-sm border border-gray-100 flex flex-col">
+          <div class="aspect-[9/16] max-h-[380px] mx-auto w-full bg-black">
+            <iframe class="w-full h-full" src="https://www.youtube.com/embed/PX2LD2-0D7k" title="施炳霖老師帶路：都蘭山隱藏的生態工事" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+          </div>
+          <div class="p-5 flex flex-col justify-between flex-1 gap-3">
+            <div>
+              <h3 class="font-serif font-bold text-[#1E3F33] text-base">施炳霖老師帶路：都蘭山隱藏的生態工事</h3>
+              <p class="text-xs text-gray-500 mt-1">現場精華短片（含都蘭共學堂片尾）</p>
+            </div>
+            <a href="https://youtu.be/PX2LD2-0D7k" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 bg-red-600 hover:bg-red-700 text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+              <i class="fa-brands fa-youtube"></i> 在 YouTube 觀看
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1. 臺灣地質構造、板塊動力與水資源治理 -->
+    <section id="geology" class="scroll-mt-24 space-y-8">
+      <div class="border-b border-gray-200 pb-4">
+        <span class="text-xs font-bold tracking-widest text-[#C86D51] uppercase">SECTION 01</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-black text-[#1E3F33] mt-1">1. 臺灣地質構造、板塊動力與水資源治理</h2>
+        <p class="text-sm sm:text-base text-gray-700 mt-2">
+          理解臺灣山林豐富的生物多樣性，必須先從其地質成因與水文條件切入。臺灣雖與全球多數沙漠位於同一緯度帶，卻憑藉劇烈的板塊造山運動塑造出截然不同的水氣攔截機制與地景能量。
+        </p>
+      </div>
+
+      <!-- 1.1 -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 space-y-5">
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1E3F33]">1.1 北回歸線氣候例外與板塊造山機制</h3>
+        <p class="text-sm sm:text-base text-gray-700">
+          全球北回歸線通過的陸地（如撒哈拉沙漠與墨西哥沙漠），多因盛行風或低於 1,000 公尺的氣流缺乏地形阻擋而難以留住水氣。然而，臺灣透過高山隆起徹底改寫了這項氣候常規。根據田野對話中的地質解析，臺灣的地體動力具備以下核心特徵與演變脈絡：
         </p>
 
-        <!-- Key Info Pills -->
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 text-left">
-          <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15">
-            <span class="text-amber-300 text-xs font-bold block mb-1"><i class="fa-regular fa-clock"></i> 集合時間</span>
-            <span class="text-lg font-extrabold text-white font-outfit">12/06 (日) 08:20</span>
-            <span class="text-xs text-emerald-200 block mt-0.5">08:30 準時併車上山</span>
+        <ul class="space-y-3 text-sm sm:text-base text-gray-700">
+          <li class="flex items-start gap-3 bg-[#F9F6F0] p-4 rounded-xl">
+            <i class="fa-solid fa-mountain text-[#1E3F33] mt-1 shrink-0"></i>
+            <div><strong>高山攔截水氣：</strong>臺灣本島中央隆起逾 3,000 至 4,000 公尺的山脈，有效攔截低層盛行風所攜帶的水氣，使臺灣避免淪為同緯度常見的乾燥沙漠。</div>
+          </li>
+          <li class="flex items-start gap-3 bg-[#F9F6F0] p-4 rounded-xl">
+            <i class="fa-solid fa-fire text-[#C86D51] mt-1 shrink-0"></i>
+            <div><strong>雙重造山與年輕地體：</strong>地球內部的地函岩漿持續進行不均勻的循環流動（類似夏威夷熱點因強放射性元素溶解地殼並噴發形成空隙而帶動流動）。臺灣早期經歷過約 7,000 萬年前的古臺灣「南澳造山」階段，而現今主體則是在約 400 萬年前由海底火山與板塊推擠形成，屬於地球上最年輕的造山帶之一。</div>
+          </li>
+          <li class="flex items-start gap-3 bg-[#F9F6F0] p-4 rounded-xl">
+            <i class="fa-solid fa-arrows-left-right-to-line text-[#0D7377] mt-1 shrink-0"></i>
+            <div><strong>活動板塊的邊緣張力：</strong>菲律賓海板塊在琉球海溝向下隱沒，背後受到太平洋大板塊持續推動，使臺灣處於地球板塊力量最強大的邊緣地帶，每年持續擠壓約數公分（如 2 公分）並導致幾乎全年有感地震。相對地，由印澳板塊向北鑽入歐亞板塊所推擠形成的喜馬拉雅山，因板塊體積過於龐大，目前能量已趨於平衡而少動。</div>
+          </li>
+          <li class="flex items-start gap-3 bg-[#F9F6F0] p-4 rounded-xl">
+            <i class="fa-solid fa-earth-asia text-emerald-700 mt-1 shrink-0"></i>
+            <div><strong>長期地形演變推測：</strong>依據板塊持續擠壓的趨勢推算，約 40 萬年後，綠島與蘭嶼可能逐漸向臺灣本島靠岸，屆時臺東一帶有望形成大型盆地，或因山體崩塌侵蝕而演變為較高的高原地形。</div>
+          </li>
+        </ul>
+
+        <blockquote class="border-l-4 border-[#C86D51] bg-amber-50/60 px-5 py-4 rounded-r-2xl text-gray-800 italic font-serif text-base sm:text-lg">
+          「臺灣這個地方很特別，它是地球能量集中的地方……因為這裡很多能量在這裡提供，這是為什麼臺灣這一塊土地看起來人很熱情、很有活力的主要原因。」
+        </blockquote>
+
+        <p class="text-sm sm:text-base text-gray-700">
+          對話者亦將這種地殼與板塊聚集的物理能量連結至人文現象，認為這股獨特的土地活力是吸引義大利、澳洲、美國等各國人士聚集（甚至形成宛如「聯合國」般的聚落）的重要背景因素。
+        </p>
+      </div>
+
+      <!-- 1.2 -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 space-y-5">
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1E3F33]">1.2 集水區保水與水利工程模式比較</h3>
+        <p class="text-sm sm:text-base text-gray-700">
+          儘管臺灣目前仍保有約 60% 的森林覆蓋率（對話中亦提及部分區域開發約 10%、或保留率僅約 16% 的局部現象），使整體水資源相對不虞匱乏，但地形陡峭與人口分布不均仍對蓄水造成嚴峻挑戰。東部人口較少，即便沒有大型水庫仍能滿足日常用水；西部則因人口密集且山高流急，降雨迅速流入海洋，迫使水利工程必須介入攔截。
+        </p>
+        <p class="text-sm sm:text-base text-gray-700">
+          針對水資源擷取方式，來源對傳統水庫與屏東「二峰圳」進行了明確的成效對比。在分析不同工程的環境代價與經濟效益時，兩者的核心差異如下表所示：
+        </p>
+
+        <div class="overflow-x-auto rounded-2xl border border-gray-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#1E3F33] text-white">
+                <th class="py-3.5 px-4 font-bold w-1/4">比較維度</th>
+                <th class="py-3.5 px-4 font-bold w-3/8">傳統水庫模式</th>
+                <th class="py-3.5 px-4 font-bold w-3/8 bg-[#0D7377]">屏東二峰圳（伏流水模式）</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200 bg-white">
+              <tr class="hover:bg-[#F9F6F0]/60">
+                <td class="py-3.5 px-4 font-bold text-[#1E3F33]">取水原理</td>
+                <td class="py-3.5 px-4 text-gray-700">攔斷地表河川並於上游大面積蓄水</td>
+                <td class="py-3.5 px-4 text-gray-800 bg-teal-50/40">於溪床下方擷取伏流水，順應重力與水泥結構導水</td>
+              </tr>
+              <tr class="hover:bg-[#F9F6F0]/60">
+                <td class="py-3.5 px-4 font-bold text-[#1E3F33]">環境與土地影響</td>
+                <td class="py-3.5 px-4 text-gray-700">須淹沒大面積土地；水體靜止易滋生藻類</td>
+                <td class="py-3.5 px-4 text-gray-800 bg-teal-50/40">毋須完全攔斷或淹沒地表，不影響原有溪流與下游取水</td>
+              </tr>
+              <tr class="hover:bg-[#F9F6F0]/60">
+                <td class="py-3.5 px-4 font-bold text-[#1E3F33]">水質表現</td>
+                <td class="py-3.5 px-4 text-gray-700">易受水體停留與藻類繁衍影響</td>
+                <td class="py-3.5 px-4 text-gray-800 bg-teal-50/40">經砂石過濾之伏流水水質極為乾淨</td>
+              </tr>
+              <tr class="hover:bg-[#F9F6F0]/60">
+                <td class="py-3.5 px-4 font-bold text-[#1E3F33]">建造經費</td>
+                <td class="py-3.5 px-4 text-gray-700">工程規模龐大，建造經費極高</td>
+                <td class="py-3.5 px-4 text-gray-800 bg-teal-50/40">構造相對精簡，建造經費明顯較低</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-5 text-sm sm:text-base text-gray-700">
+          <strong class="text-[#1E3F33]"><i class="fa-solid fa-tree mr-1.5 text-emerald-700"></i>植生保水補充：白肉榕的固土優勢</strong><br>
+          除了工程手段，天然植生同樣是山林保水的第一道防線。田野觀察特別指出<strong>白肉榕</strong>在固土上的獨特優勢：不同於一般榕樹會從高處樹枝長出大量氣生根（如印度利用此特性將榕樹氣根引導成「活橋」），白肉榕的根系主要在樹幹基部或靠近地面處分散開來，緊密抓附石頭與土壤，因此成為極佳的水土保持植物。
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. 山林生態互動、真菌分解與植物防禦機制 -->
+    <section id="ecology" class="scroll-mt-24 space-y-8">
+      <div class="border-b border-gray-200 pb-4">
+        <span class="text-xs font-bold tracking-widest text-[#C86D51] uppercase">SECTION 02</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-black text-[#1E3F33] mt-1">2. 山林生態互動、真菌分解與植物防禦機制</h2>
+        <p class="text-sm sm:text-base text-gray-700 mt-2">
+          山林並非靜態的物種集合，而是由礦物元素、植物結構、昆蟲取食與真菌分解共同編織的動態網絡。田野紀錄從微觀的化學組成到宏觀的林相演替，揭示了多項常被大眾誤解的生態機制。
+        </p>
+      </div>
+
+      <!-- 2.1 -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 space-y-4">
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1E3F33]">2.1 微量元素吸收與生物共處機制</h3>
+        <p class="text-sm sm:text-base text-gray-700">
+          生命體的生理維持與地質環境息息相關。地殼中蘊含各類稀有與微量元素，但不同植物因遺傳基因與生理構造的差異，對地殼元素的吸收與利用能力各不相同。因此，來源強調人類若要維持健康的生理狀態，必須攝取多樣化的植物，才能全面獲取不同植物所累積的特定元素。
+        </p>
+        <p class="text-sm sm:text-base text-gray-700 font-medium text-[#1E3F33]">在植物與動物的互動層面上，田野紀錄呈現了一種精密的「共處平衡」：</p>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-[#F9F6F0] p-5 rounded-2xl border border-gray-200/70">
+            <h4 class="font-bold text-[#1E3F33] mb-1.5"><i class="fa-solid fa-bug text-[#C86D51] mr-1.5"></i>植食昆蟲的節制取食</h4>
+            <p class="text-sm text-gray-700">
+              在假酸漿葉片上，常見一種跳躍方式類似跳蚤、但並非跳蚤的昆蟲啃食出均勻排列的小洞。這種取食模式讓昆蟲獲得養分，同時保留足夠的葉面進行光合作用，避免將宿主植物啃食致死。
+            </p>
           </div>
-          <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15">
-            <span class="text-emerald-300 text-xs font-bold block mb-1"><i class="fa-solid fa-location-dot"></i> 集合地點</span>
-            <span class="text-lg font-extrabold text-white">郡界福安堂廣場</span>
-            <span class="text-xs text-emerald-200 block mt-0.5">台11線 150.5K 土地公廟旁</span>
-          </div>
-          <div class="bg-white/10 backdrop-blur-md p-4 rounded-2xl border border-white/15">
-            <span class="text-sky-300 text-xs font-bold block mb-1"><i class="fa-solid fa-route"></i> 路線與報名</span>
-            <span class="text-lg font-extrabold text-white">只到稜線 ‧ 免報名</span>
-            <span class="text-xs text-emerald-200 block mt-0.5">免費自由參加（不進三角點）</span>
+          <div class="bg-[#F9F6F0] p-5 rounded-2xl border border-gray-200/70">
+            <h4 class="font-bold text-[#1E3F33] mb-1.5"><i class="fa-solid fa-shield-virus text-[#0D7377] mr-1.5"></i>植物與真菌多醣體的跨界共通性</h4>
+            <p class="text-sm text-gray-700">
+              假酸漿與皇宮菜等具有黏液質的植物富含「植物多醣體」，其生理特性與香菇等菇類所含的「真菌多醣體」相近。這類物質進入人體後，會由大腸內的細菌進行分解並協助腸道吸收，對強化腸胃道健康、抵禦酸鹼環境衝擊具有保護功能。
+            </p>
           </div>
         </div>
-
-        <div class="pt-4 flex flex-wrap justify-center gap-3.5">
-          <a href="https://maps.google.com/?q=台東縣東河鄉郡界福安堂" target="_blank" class="inline-flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-extrabold px-7 py-3.5 rounded-full shadow-lg transition">
-            <i class="fa-solid fa-map-location-dot"></i> 開啟郡界福安堂 Google 導航 ↗
-          </a>
-          <button onclick="copyInviteText()" class="inline-flex items-center gap-2 bg-white/15 hover:bg-white/25 text-white font-bold px-6 py-3.5 rounded-full border border-white/25 transition cursor-pointer">
-            <i class="fa-regular fa-copy text-amber-300"></i> 一鍵複製 LINE 揪團邀請文
-          </button>
-        </div>
       </div>
-    </div>
-  </section>
 
-  <!-- 4 Seasonal Highlights with Photos -->
-  <section class="py-16 max-w-5xl mx-auto px-4 sm:px-6">
-    <div class="text-center max-w-2xl mx-auto mb-12 space-y-2">
-      <span class="text-xs font-bold text-[#0D7377] bg-teal-50 px-3.5 py-1 rounded-full border border-teal-200">DECEMBER 6TH HIGHLIGHTS</span>
-      <h2 class="font-serif text-2xl sm:text-4xl font-bold text-[#1E3F33]">12/06 年度壓軸 ‧ 四大必看亮點</h2>
-      <p class="text-sm text-gray-600">不趕三角點路程，把時間留給迎風稜線上正值盛花期的都蘭山專屬植物奇蹟</p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-      <!-- Highlight 1 -->
-      <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
-        <div class="h-52 bg-cover bg-center relative" style="background-image: url('../photo1.jpg');">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
-          <span class="absolute bottom-3 left-4 bg-pink-600 text-white text-xs font-bold px-3 py-1 rounded-full">🌸 現正盛開中！</span>
-        </div>
-        <div class="p-6 sm:p-8 flex-1">
-          <h3 class="font-serif text-xl font-bold text-[#1E3F33] mb-2">1. 探訪盛開中的「都蘭山金石榴」</h3>
-          <p class="text-sm text-gray-600 leading-relaxed">以「都蘭山」為名的台灣特有珍稀野牡丹科植物（<em>Bredia dulanensis</em>），現在正是它花朵盛開最美的季節！只生長在迎風稜線雲霧帶的樹冠與岩壁下，粉紅花瓣配金黃花藥，是十二月上稜線最動人的重頭戲。</p>
+      <!-- 2.2 -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 space-y-4">
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1E3F33]">2.2 攀爬藤本的生態迷思釐清</h3>
+        <p class="text-sm sm:text-base text-gray-700">
+          在山林保護實務中，部分護樹團體常因擔憂藤蔓纏繞會「勒死」樹木而動手砍除藤本植物。然而，田野專家在觀察後指出了這項觀念上的盲點，並區分了真正具有威脅性的物種與無害的攀爬藤本：
+        </p>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div class="bg-emerald-50/60 p-5 rounded-2xl border border-emerald-200">
+            <span class="inline-block text-xs font-bold text-emerald-800 bg-emerald-100 px-2.5 py-0.5 rounded-full mb-2">共生攀附</span>
+            <h4 class="font-bold text-[#1E3F33] mb-1">倒鉤攀附而非絞殺</h4>
+            <p class="text-sm text-gray-700">諸如<strong>飛龍掌血</strong>（枝條橫長且具倒鉤刺，觸碰易勾傷皮膚或衣物）與<strong>黃藤</strong>（同樣具備細小毛刺與倒鉤，攀住後極難拔除）等藤本植物，並非以緊密纏繞的方式勒死宿主，而是利用倒鉤刺作為支點向上攀爬借光。</p>
+          </div>
+          <div class="bg-teal-50/60 p-5 rounded-2xl border border-teal-200">
+            <span class="inline-block text-xs font-bold text-teal-800 bg-teal-100 px-2.5 py-0.5 rounded-full mb-2">生態功能</span>
+            <h4 class="font-bold text-[#1E3F33] mb-1">樹冠穩定與動物棲地</h4>
+            <p class="text-sm text-gray-700">這些藤本在樹冠層間交錯穿梭，反而能為喬木增加結構穩定性，同時為鳥類等樹冠層動物提供活動、歇息與覓食的通道。</p>
+          </div>
+          <div class="bg-rose-50/60 p-5 rounded-2xl border border-rose-200">
+            <span class="inline-block text-xs font-bold text-rose-800 bg-rose-100 px-2.5 py-0.5 rounded-full mb-2">真正威脅</span>
+            <h4 class="font-bold text-[#1E3F33] mb-1">真正的絞殺者</h4>
+            <p class="text-sm text-gray-700">在林相中真正會將其他樹木完全包覆並導致其死亡的，主要是<strong>白榕</strong>或<strong>雀榕</strong>類樹木。</p>
+          </div>
         </div>
       </div>
 
-      <!-- Highlight 2 -->
-      <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
-        <div class="h-52 bg-cover bg-center relative" style="background-image: url('../photo3.jpg');">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
-          <span class="absolute bottom-3 left-4 bg-amber-600 text-white text-xs font-bold px-3 py-1 rounded-full">⛰️ 迎風稜線慢活觀察（不進三角點）</span>
+      <!-- 2.3 -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 space-y-4">
+        <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1E3F33]">2.3 纖維素與木質素的分解差異及「沉木」形成</h3>
+        <p class="text-sm sm:text-base text-gray-700">
+          倒木與枯枝落葉的分解是森林養分循環的核心，由真菌（如側耳科菇類，菌柄偏於一側；若居於正中則稱為傘菌）與白蟻等分解者主導。然而，木材內部的化學構造決定了其腐朽速度與最終去向：
+        </p>
+        <ul class="space-y-3 text-sm sm:text-base text-gray-700">
+          <li class="bg-[#F9F6F0] p-4 rounded-xl border-l-4 border-emerald-600">
+            <strong>纖維素（結構鬆散，易分解）：</strong>主要負責傳導水分，分子數量較少、排列較鬆散，因此白蟻容易取食並消化，真菌亦能迅速將其分解。
+          </li>
+          <li class="bg-[#F9F6F0] p-4 rounded-xl border-l-4 border-amber-700">
+            <strong>木質素（結構緊密，具保護性）：</strong>分子數量多且排列極為緊密，主要功能為提供結構支撐與保護。由於不易被消化，白蟻與甲蟲皆傾向避開木質素含量高的部位，使其成為木材中最後留存的堅硬部分。
+          </li>
+          <li class="bg-[#F9F6F0] p-4 rounded-xl border-l-4 border-[#C86D51]">
+            <strong>沉木的形成機制：</strong>當木質素含量極高，且樹木在特定部位（例如樹瘤）高度濃縮「樹脂」時，該區塊的比重會大幅提升並具備耐燃特性。這類木材投入水中後會直接下沉，即為市場上俗稱的「沉木」；來源中特別提及<strong>烏心石</strong>等具樹脂濃縮特徵的木材作為代表。
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- 3. 民族植物學與民俗利用實務 -->
+    <section id="ethnobotany" class="scroll-mt-24 space-y-8">
+      <div class="border-b border-gray-200 pb-4">
+        <span class="text-xs font-bold tracking-widest text-[#C86D51] uppercase">SECTION 03</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-black text-[#1E3F33] mt-1">3. 民族植物學與民俗利用實務（含老藤葉更正）</h2>
+        <p class="text-sm sm:text-base text-gray-700 mt-2">
+          臺灣山林不僅是生態教室，更承載了原住民族與早期民間社會的生活智慧。植物在飲食、醫療、衛生、工藝與儀式上各司其職，展現了高度的在地適應性。
+        </p>
+      </div>
+
+      <!-- 3.1 老藤葉更正 -->
+      <div class="bg-gradient-to-br from-amber-50 to-orange-50/60 rounded-3xl p-6 sm:p-8 shadow-sm border-2 border-amber-300/70 space-y-4">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="bg-[#C86D51] text-white text-xs font-bold px-3 py-1 rounded-full">重要物種更正</span>
+          <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1E3F33]">3.1 天然衛生與野外殺菌：老藤葉的應用與法規矛盾</h3>
         </div>
-        <div class="p-6 sm:p-8 flex-1">
-          <h3 class="font-serif text-xl font-bold text-[#1E3F33] mb-2">2. 登上迎風稜線 ‧ 從容飽覽山海風光</h3>
-          <p class="text-sm text-gray-600 leading-relaxed">11 月因天氣不好沒能去三角點，12 月壓軸場我們<strong>不趕三角點長程路線，只走到迎風稜線即從容觀察折返</strong>！讓每位夥伴都能在最舒適的節奏下，享受太平洋海風與稜線雲霧林之美。</p>
+        <p class="text-sm sm:text-base text-gray-800">
+          針對野外天然衛生與殺菌清潔植物的紀錄，原語音逐字稿因出現多處同音辨識誤差（例如將「老葉／老藤葉」誤記為「腦業」、將「殺菌」誤記為「三星」、將「婦女」誤記為「處女」、將「乾葉」誤記為「幹業」），且緊接在「大頭茶（大頭兒）」的討論之後，極易造成物種歸屬的混淆。經對話核實與脈絡釐清，該段記載之植物確定為<strong>老藤葉</strong>，其性質、用途與法規現況如下：
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">
+          <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80">
+            <h4 class="font-bold text-[#1E3F33] mb-1.5">🌶️ 性狀與適口性</h4>
+            <p class="text-sm text-gray-700">在野外採集觀察中，老藤葉的葉片帶有辛辣感，整體而言「嫩葉比較好吃」，老葉則顯得不夠嫩且辣味較明顯。</p>
+          </div>
+          <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80">
+            <h4 class="font-bold text-[#1E3F33] mb-1.5">🧼 天然殺菌與清潔實務</h4>
+            <p class="text-sm text-gray-700">老藤葉經搓揉後具備顯著的天然殺菌與清潔功能，在野外或傳統生活中用途廣泛，包括直接塗敷清洗傷口、清潔口罩、代替牙膏與牙刷進行口腔潔牙殺菌，以及作為婦女日常衛生清潔使用。</p>
+          </div>
+          <div class="bg-white/90 p-4 rounded-2xl border border-amber-200/80">
+            <h4 class="font-bold text-[#1E3F33] mb-1.5">⚖️ 乾葉與鮮葉的法規落差</h4>
+            <p class="text-sm text-gray-700">田野對話特別指出臺灣相關法規的矛盾之處——目前制度僅開放「乾葉」合法使用，而「新鮮葉片」卻被歸類於藥用範疇（或部分納入食療討論）；儘管民間與相關人士為爭取合法運用已努力數十年，法規限制依然是推廣該項傳統植物知識的主要阻礙。</p>
+          </div>
         </div>
       </div>
 
-      <!-- Highlight 3 -->
-      <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
-        <div class="h-52 bg-cover bg-center relative" style="background-image: url('../photo2.jpg');">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
-          <span class="absolute bottom-3 left-4 bg-emerald-700 text-white text-xs font-bold px-3 py-1 rounded-full">🌿 北回歸線空中活水庫</span>
-        </div>
-        <div class="p-6 sm:p-8 flex-1">
-          <h3 class="font-serif text-xl font-bold text-[#1E3F33] mb-2">3. 雲霧林苔蘚與附生蕨類空中花園</h3>
-          <p class="text-sm text-gray-600 leading-relaxed">一踏上迎風稜線，太平洋水氣凝結的「矮林霧林帶」便映入眼簾。巨木上的台灣山蘇、崖薑蕨與厚實苔蘚如綠色海綿般吸飽水分，展現海岸山脈涵養水源的生命奇蹟。</p>
-        </div>
-      </div>
-
-      <!-- Highlight 4 -->
-      <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden flex flex-col">
-        <div class="h-52 bg-cover bg-center relative" style="background-image: url('../photo4.jpg');">
-          <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"></div>
-          <span class="absolute bottom-3 left-4 bg-teal-700 text-white text-xs font-bold px-3 py-1 rounded-full">🔍 施炳霖老師全程解碼</span>
-        </div>
-        <div class="p-6 sm:p-8 flex-1">
-          <h3 class="font-serif text-xl font-bold text-[#1E3F33] mb-2">4. 植物防毒辨識心法與省力登山步態</h3>
-          <p class="text-sm text-gray-600 leading-relaxed">由荒野台東定觀組、綠光食物森林創辦人施炳霖老師親自領路，帶大家實地辨識幹花榕、假酸漿與曼陀羅「對生互生」防毒法則，並以省力步態從容走上稜線。</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Interactive Equipment Checklist -->
-  <section id="checklist" class="py-14 bg-white border-y border-gray-100">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6">
-      <div class="bg-[#1E3F33] text-white rounded-3xl p-6 sm:p-10 shadow-xl">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-white/15">
+      <!-- 3.2 原住民族與民間生活利用植物總覽 -->
+      <div id="plant-table" class="bg-white rounded-3xl p-6 sm:p-8 shadow-sm border border-gray-100 space-y-5 scroll-mt-24">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">RIDGE OBSERVATION CHECKLIST</span>
-            <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">🎒 12/06 稜線定觀行前裝備檢核表</h2>
-            <p class="text-xs sm:text-sm text-emerald-200 mt-1">本次只走到迎風稜線探訪都蘭山金石榴（不進三角點），出發前請勾選確認裝備！</p>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1E3F33]">3.2 原住民族與民間生活利用植物總覽</h3>
+            <p class="text-sm text-gray-600 mt-1">除老藤葉外，田野路線中亦記錄了多種與臺灣常民生活、原住民族文化及特定地理分布高度連結的植物：</p>
           </div>
-          <div class="bg-amber-400/20 border border-amber-300/40 text-amber-200 text-xs px-4 py-2.5 rounded-2xl">
-            ⚠️ <strong>最重要提醒：</strong>稜線山徑濕滑且有吸血螞蝗，<strong>請務必穿著防滑雨鞋</strong>！
+          <div class="relative shrink-0 sm:w-64">
+            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 text-xs"></i>
+            <input id="plantSearch" type="text" placeholder="搜尋植物名稱或用途..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-[#F9F6F0] border border-gray-200 rounded-full focus:outline-none focus:border-[#1E3F33]">
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mt-6 text-sm">
-          <label class="flex items-center gap-3 bg-white/10 hover:bg-white/15 p-3.5 rounded-2xl cursor-pointer transition">
-            <input type="checkbox" class="w-5 h-5 accent-amber-400 rounded">
-            <span>🥾 <strong>防滑雨鞋（必備！）</strong>＋厚長襪（防滑且防螞蝗）</span>
-          </label>
-          <label class="flex items-center gap-3 bg-white/10 hover:bg-white/15 p-3.5 rounded-2xl cursor-pointer transition">
-            <input type="checkbox" class="w-5 h-5 accent-amber-400 rounded">
-            <span>🍱 <strong>個人餐茶與飲水</strong>（1000ml 飲水、輕便午餐乾糧＆行動零食）</span>
-          </label>
-          <label class="flex items-center gap-3 bg-white/10 hover:bg-white/15 p-3.5 rounded-2xl cursor-pointer transition">
-            <input type="checkbox" class="w-5 h-5 accent-amber-400 rounded">
-            <span>🧥 <strong>稜線防風保暖與雨具</strong>（稜線風大微涼，請備防風外套、雨衣、帽子）</span>
-          </label>
-          <label class="flex items-center gap-3 bg-white/10 hover:bg-white/15 p-3.5 rounded-2xl cursor-pointer transition">
-            <input type="checkbox" class="w-5 h-5 accent-amber-400 rounded">
-            <span>🦯 <strong>登山輔助與個人藥品</strong>（登山杖、防蟲液、個人常備藥品）</span>
-          </label>
-          <label class="flex items-center gap-3 bg-white/10 hover:bg-white/15 p-3.5 rounded-2xl cursor-pointer transition">
-            <input type="checkbox" class="w-5 h-5 accent-amber-400 rounded">
-            <span>🔍 <strong>觀察紀錄工具</strong>（微距相機/手機、放大鏡、望遠鏡、筆記本）</span>
-          </label>
-          <label class="flex items-center gap-3 bg-white/10 hover:bg-white/15 p-3.5 rounded-2xl cursor-pointer transition">
-            <input type="checkbox" class="w-5 h-5 accent-amber-400 rounded">
-            <span>♻️ <strong>無痕山林工具</strong>（小垃圾袋、手套、垃圾夾）</span>
-          </label>
+        <div class="overflow-x-auto rounded-2xl border border-gray-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#1E3F33] text-white">
+                <th class="py-3.5 px-4 font-bold w-1/4">植物名稱</th>
+                <th class="py-3.5 px-4 font-bold w-1/3">形態與生態特徵</th>
+                <th class="py-3.5 px-4 font-bold">民族植物學與民間利用重點</th>
+              </tr>
+            </thead>
+            <tbody id="plantTableBody" class="divide-y divide-gray-200 bg-white">
+              <tr class="hover:bg-[#F9F6F0]/70">
+                <td class="py-3.5 px-4 font-bold text-[#1E3F33]">大頭茶</td>
+                <td class="py-3.5 px-4 text-gray-700">花期約於 10 至 11 月；若未遭雨水打落，花朵聚集時具淡雅清香</td>
+                <td class="py-3.5 px-4 text-gray-700">常見於林道與山區，為秋季重要的觀花喬木（註：不具前述老藤葉之殺菌潔牙用途）</td>
+              </tr>
+              <tr class="hover:bg-[#F9F6F0]/70">
+                <td class="py-3.5 px-4 font-bold text-[#1E3F33]">鵝掌柴（鴨腳木）</td>
+                <td class="py-3.5 px-4 text-gray-700">喬木，木質較粗且生長相對快速</td>
+                <td class="py-3.5 px-4 text-gray-700">早期臺灣木片便當盒的主要木材原料</td>
+              </tr>
+              <tr class="hover:bg-[#F9F6F0]/70">
+                <td class="py-3.5 px-4 font-bold text-[#1E3F33]">樹杞與芸香科「三葉」</td>
+                <td class="py-3.5 px-4 text-gray-700">樹杞為單葉（一節僅長一片）；三葉屬芸香科對生葉，具特殊強烈氣味</td>
+                <td class="py-3.5 px-4 text-gray-700">具強烈氣味之嫩葉可用於炒蛋或炒飯等家常料理</td>
+              </tr>
+              <tr class="hover:bg-[#F9F6F0]/70">
+                <td class="py-3.5 px-4 font-bold text-[#1E3F33]">海金沙</td>
+                <td class="py-3.5 px-4 text-gray-700">攀爬性蕨類，葉軸細長堅韌</td>
+                <td class="py-3.5 px-4 text-gray-700">原住民及社大花藝課程常用於固定花材或編織聖誕花環；乾燥且不受潮可保存 4 至 5 年，亦可代替繩索使用</td>
+              </tr>
+              <tr class="hover:bg-[#F9F6F0]/70">
+                <td class="py-3.5 px-4 font-bold text-[#1E3F33]">速生火柴用輕木</td>
+                <td class="py-3.5 px-4 text-gray-700">生長極為快速，約 20 年即可長成採伐，木質輕軟易燃</td>
+                <td class="py-3.5 px-4 text-gray-700">早年無打火機時代製作火柴桿的關鍵原料；砍伐後不需過多人工營造即可迅速再生</td>
+              </tr>
+              <tr class="hover:bg-[#F9F6F0]/70">
+                <td class="py-3.5 px-4 font-bold text-[#1E3F33]">烏心石</td>
+                <td class="py-3.5 px-4 text-gray-700">臺灣本島種質地極為堅硬耐用；蘭嶼品種受海風與環境影響，質地較軟且易腐爛</td>
+                <td class="py-3.5 px-4 text-gray-700">臺灣傳統高級家具用材；野外露營時取用約 1 公尺多的枝幹即可燃燒整晚至隔天早上仍有餘燼</td>
+              </tr>
+              <tr class="hover:bg-[#F9F6F0]/70">
+                <td class="py-3.5 px-4 font-bold text-[#1E3F33]">九芎</td>
+                <td class="py-3.5 px-4 text-gray-700">冬季葉片轉紅；樹幹質地極為堅硬</td>
+                <td class="py-3.5 px-4 text-gray-700">原住民母系社會中，男方下聘時必備的吉祥且耐用木頭；部落傳統會保留下段、取用上段以利持續萌發</td>
+              </tr>
+              <tr class="hover:bg-[#F9F6F0]/70">
+                <td class="py-3.5 px-4 font-bold text-[#1E3F33]">假酸漿</td>
+                <td class="py-3.5 px-4 text-gray-700">葉片富含黏液質（多醣體）；常遭山羌啃食</td>
+                <td class="py-3.5 px-4 text-gray-700">原住民族用於包覆傳統食物的重要葉材</td>
+              </tr>
+              <tr class="hover:bg-[#F9F6F0]/70">
+                <td class="py-3.5 px-4 font-bold text-[#1E3F33]">月桃與薑科植物</td>
+                <td class="py-3.5 px-4 text-gray-700">葉背具細毛；臺灣原生約 20 餘種（含南薑、紅球薑、野薑花等）</td>
+                <td class="py-3.5 px-4 text-gray-700">魯凱族等原住民會刻意矮化植株以利折斷採集嫩葉；日月潭布農族「馬斯林月桃生態園區」即種植近 18 至 20 種月桃</td>
+              </tr>
+              <tr class="hover:bg-[#F9F6F0]/70">
+                <td class="py-3.5 px-4 font-bold text-[#1E3F33]">火炭母草與土牛膝</td>
+                <td class="py-3.5 px-4 text-gray-700">土牛膝（紫金牛膝）具倒鉤易附著衣物，俗稱「猴不爬」</td>
+                <td class="py-3.5 px-4 text-gray-700">臺灣常見青草茶與苦茶的重要配方原料，民間亦用於護肝調理</td>
+              </tr>
+              <tr class="hover:bg-[#F9F6F0]/70">
+                <td class="py-3.5 px-4 font-bold text-[#1E3F33]">臺灣白匏子</td>
+                <td class="py-3.5 px-4 text-gray-700">葉背具顯著白色絨毛</td>
+                <td class="py-3.5 px-4 text-gray-700">早期原產於北部陽明山、大屯山及七星山一帶，為凱達格蘭族傳統製作弓箭及相關生活用具的重要材料</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
-
-        <p class="text-xs text-white/60 mt-6 pt-4 border-t border-white/10">
-          ※ 安全聲明：本活動為荒野台東分會常態義務性公益自然觀察，未替參與者辦理保險，個人戶外安全請自行負責。
-        </p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Past Observation Archives -->
-  <section class="py-14 max-w-5xl mx-auto px-4 sm:px-6">
-    <div class="text-center mb-8">
-      <h2 class="font-serif text-2xl font-bold text-[#1E3F33]">📚 先睹為快：歷次都蘭山定觀精彩實錄</h2>
-      <p class="text-xs sm:text-sm text-gray-500 mt-1">出發前先複習十月稜線初遇「都蘭山金石榴」與九月雲霧林的踏查筆記</p>
-    </div>
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-      <a href="../20261004/index.html" class="group bg-white p-6 rounded-3xl shadow-sm hover:shadow-md border border-gray-100 transition flex flex-col justify-between">
-        <div>
-          <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">2026.10.04 稜線踏查紀錄</span>
-          <h3 class="font-serif text-xl font-bold text-[#1E3F33] group-hover:text-[#C86D51] transition mt-3">登上迎風稜線：都蘭山金石榴初綻 ╳ 野外植物防毒法則</h3>
-          <p class="text-xs text-gray-600 mt-2 leading-relaxed">實地記錄台灣特有珍稀植物「都蘭山金石榴」，深入歸納假酸漿與曼陀羅「對生互生」防毒法則、幹花榕與省力登山力學。</p>
-        </div>
-        <span class="text-xs font-bold text-[#C86D51] mt-4 inline-flex items-center gap-1">閱讀 10/04 完整圖文紀錄 <i class="fa-solid fa-arrow-right"></i></span>
-      </a>
+    <!-- 4. 綜合研析與田野紀錄判讀建議 -->
+    <section id="conclusion" class="scroll-mt-24 space-y-6">
+      <div class="border-b border-gray-200 pb-4">
+        <span class="text-xs font-bold tracking-widest text-[#C86D51] uppercase">SECTION 04</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-black text-[#1E3F33] mt-1">4. 綜合研析與田野紀錄判讀建議</h2>
+      </div>
 
-      <a href="../20260906/index.html" class="group bg-white p-6 rounded-3xl shadow-sm hover:shadow-md border border-gray-100 transition flex flex-col justify-between">
-        <div>
-          <span class="text-xs font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-full">2026.09.06 初秋定觀紀錄</span>
-          <h3 class="font-serif text-xl font-bold text-[#1E3F33] group-hover:text-[#C86D51] transition mt-3">北回歸線活水庫：藤繫森林網絡 ╳ 魔目夜蛾落葉擬態</h3>
-          <p class="text-xs text-gray-600 mt-2 leading-relaxed">解密太平洋水氣如何餵養山蘇空中花園、九芎與藤本植物的共生纏繞，以及枯葉堆中神乎其技的魔目夜蛾偽裝術。</p>
+      <div class="bg-[#1E3F33] text-white rounded-3xl p-6 sm:p-9 shadow-lg space-y-6">
+        <p class="text-sm sm:text-base text-white/95 leading-relaxed">
+          綜合檢視三份來源紀錄，臺灣都蘭及周邊山林的生態價值，建立在「年輕活躍的板塊造山運動」、「高山攔截水氣與伏流水涵養」以及「多樣化植群與真菌分解循環」三者的緊密扣合之上；而原住民族與民間社會正是順應這套自然機制，發展出從伏流水利用、水土保持植栽到老藤葉殺菌、九芎聘禮與月桃利用等豐富的民族植物學知識。
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5">
+            <h3 class="font-serif font-bold text-amber-300 text-base mb-2">
+              <i class="fa-solid fa-spell-check mr-1.5"></i> 語音逐字稿之專業校對必要
+            </h3>
+            <p class="text-xs sm:text-sm text-white/90 leading-relaxed">
+              本批來源屬於現場走動與對話的語音轉文字紀錄，包含大量同音誤植（如「二峰圳」誤作「二峰峻」、「飛龍掌血」誤作「飛龍專線」、「大頭茶」誤作「大頭兒／大頭鍘」、「假酸漿」出現變體，以及本次已確認更正的「老藤葉」誤作「腦業」）。任何正式引用前，皆須比對植物學分類與田野脈絡進行人工校訂。
+            </p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5">
+            <h3 class="font-serif font-bold text-emerald-300 text-base mb-2">
+              <i class="fa-solid fa-scale-balanced mr-1.5"></i> 法規與實務應用的界線釐清
+            </h3>
+            <p class="text-xs sm:text-sm text-white/90 leading-relaxed">
+              針對老藤葉等具殺菌、清潔與食療潛力的傳統植物，報告雖紀錄了民間長年的實務經驗，但在公開推廣或商業應用上，仍須正視目前臺灣法規對「乾葉」與「鮮葉（歸屬藥用）」的區隔限制，避免觸及未經核准的醫療宣稱或法規紅線。
+            </p>
+          </div>
         </div>
-        <span class="text-xs font-bold text-[#C86D51] mt-4 inline-flex items-center gap-1">閱讀 09/06 完整圖文紀錄 <i class="fa-solid fa-arrow-right"></i></span>
-      </a>
-    </div>
-  </section>
+      </div>
+    </section>
+
+    <!-- Past Observation Archives -->
+    <section class="pt-4">
+      <div class="text-center mb-6">
+        <h2 class="font-serif text-xl sm:text-2xl font-bold text-[#1E3F33]">📚 歷次都蘭山定點觀察紀錄</h2>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+        <a href="../20261004/index.html" class="group bg-white p-6 rounded-3xl shadow-sm hover:shadow-md border border-gray-100 transition flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">2026.10.04 稜線踏查紀錄</span>
+            <h3 class="font-serif text-lg font-bold text-[#1E3F33] group-hover:text-[#C86D51] transition mt-3">登上迎風稜線：都蘭山金石榴初綻 ╳ 野外植物防毒法則</h3>
+          </div>
+          <span class="text-xs font-bold text-[#C86D51] mt-4 inline-flex items-center gap-1">閱讀 10/04 完整紀錄 <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+
+        <a href="../20260906/index.html" class="group bg-white p-6 rounded-3xl shadow-sm hover:shadow-md border border-gray-100 transition flex flex-col justify-between">
+          <div>
+            <span class="text-xs font-bold text-teal-700 bg-teal-50 px-3 py-1 rounded-full">2026.09.06 初秋定觀紀錄</span>
+            <h3 class="font-serif text-lg font-bold text-[#1E3F33] group-hover:text-[#C86D51] transition mt-3">北回歸線活水庫：藤繫森林網絡 ╳ 魔目夜蛾落葉擬態</h3>
+          </div>
+          <span class="text-xs font-bold text-[#C86D51] mt-4 inline-flex items-center gap-1">閱讀 09/06 完整紀錄 <i class="fa-solid fa-arrow-right"></i></span>
+        </a>
+      </div>
+    </section>
+
+  </main>
 
   <!-- Footer -->
   <footer class="bg-[#122820] text-white/75 py-10 border-t border-white/10 text-xs text-center space-y-2">
     <p class="font-serif font-bold text-white text-sm">荒野保護協會台東分會 ╳ 都蘭共學堂</p>
-    <p>聯絡諮詢：0908-853-322（阿鐘） ｜ 官方網站：<a href="../../courses/index.html" class="text-emerald-300 underline" onclick="if(document.referrer && document.referrer.indexOf(location.host) !== -1){ history.back(); return false; }"><i class="fa-solid fa-arrow-left"></i> 返回上一頁</a></p>
+    <p>
+      聯絡諮詢：0908-853-322（阿鐘） ｜
+      <a href="../index.html" class="text-amber-300 hover:underline">都蘭山年度總覽</a> ｜
+      <a href="https://jimchenlichung.github.io/LearnDulanWay/" class="text-emerald-300 hover:underline">返回共學堂首頁</a>
+    </p>
   </footer>
 
-  <!-- Toast -->
-  <div id="copyToast" class="fixed bottom-6 right-6 bg-[#1E3F33] text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl opacity-0 pointer-events-none transition duration-300 flex items-center gap-2 z-50">
-    <i class="fa-solid fa-circle-check text-emerald-400"></i>
-    <span>已複製 12/06 都蘭山定點觀察邀請文案！可直接貼至 LINE 或臉書。</span>
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="fixed inset-0 z-[100] bg-black/90 hidden items-center justify-center p-4" onclick="closeLightbox()">
+    <button class="absolute top-5 right-5 text-white/80 hover:text-white text-2xl" aria-label="關閉"><i class="fa-solid fa-xmark"></i></button>
+    <div class="max-w-4xl w-full text-center space-y-3" onclick="event.stopPropagation()">
+      <img id="lightboxImg" src="" alt="" class="max-h-[80vh] mx-auto rounded-2xl shadow-2xl object-contain">
+      <p id="lightboxCaption" class="text-sm text-white/90 font-medium"></p>
+    </div>
   </div>
 
   <script>
-    function copyInviteText() {
-      const text = `🌸【荒野台東 ╳ 都蘭共學堂】12/06（日）都蘭山定點自然觀察｜走上迎風稜線 × 探訪盛開「都蘭山金石榴」\n\n12/6 年度壓軸場我們計畫慢步走上迎風稜線（本次只到稜線，不前往三角點）！現在正是台灣特有珍稀植物「都蘭山金石榴」盛開的季節，歡迎跟著施炳霖老師一起上稜線賞花踏查！\n\n📅 日期：2026/12/06（週日）\n⏰ 時間：上午 08:20 集合、08:30 準時併車上山\n📍 地點：台東郡界福安堂廣場（台11線 150.5K 土地公廟旁）\n👨‍🏫 領路：施炳霖 老師（荒野台東定觀組 ‧ 綠光食物森林創辦人）\n💰 費用：完全免費、免事先報名（準時到場即可）\n🥾 必備：防滑雨鞋（防滑防螞蝗）、輕便午餐乾糧＆飲水 1000ml、防風保暖外套、雨具。\n\n🔗 活動專頁與行前裝備檢核表：\nhttps://dulanway.org/dulanshan/20261206/\n📲 洽詢專線：0908-853-322（阿鐘）`;
-      navigator.clipboard.writeText(text);
-      const toast = document.getElementById('copyToast');
-      toast.classList.remove('opacity-0');
-      setTimeout(() => toast.classList.add('opacity-0'), 2800);
+    // Reading progress bar
+    window.addEventListener('scroll', () => {
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+      document.getElementById('reading-progress').style.width = progress + '%';
+    });
+
+    // Plant table search filter
+    const searchInput = document.getElementById('plantSearch');
+    const tableRows = document.querySelectorAll('#plantTableBody tr');
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      tableRows.forEach(row => {
+        row.style.display = row.textContent.toLowerCase().includes(q) ? '' : 'none';
+      });
+    });
+
+    // Lightbox
+    function openLightbox(src, caption) {
+      const lb = document.getElementById('lightbox');
+      document.getElementById('lightboxImg').src = src;
+      document.getElementById('lightboxCaption').textContent = caption;
+      lb.classList.remove('hidden');
+      lb.classList.add('flex');
     }
+    function closeLightbox() {
+      const lb = document.getElementById('lightbox');
+      lb.classList.add('hidden');
+      lb.classList.remove('flex');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
   </script>
 </body>
 </html>
