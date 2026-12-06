@@ -1235,6 +1235,20 @@
     // Per-chunk 10-example continuous reading controller
     let singleChunkPlayingKey = null;
     let singleChunkTimer = null;
+    let singleChunkLoop = false;
+    let autoPlayOnNextCard = true;
+
+    function toggleSingleChunkLoop() {
+      singleChunkLoop = !singleChunkLoop;
+      showToast(singleChunkLoop ? '🔁 已開啟「單卡循環練習」（唸完 10 句自動重頭連讀）' : '已關閉單卡循環練習');
+      refreshCurrentView();
+    }
+
+    function toggleAutoPlayOnNextCard() {
+      autoPlayOnNextCard = !autoPlayOnNextCard;
+      showToast(autoPlayOnNextCard ? '⏭️ 已開啟「換下一句自動連讀」' : '已關閉換下一句自動連讀');
+      refreshCurrentView();
+    }
 
     function stopSingleChunkAutoPlay() {
       const prevKey = singleChunkPlayingKey;
@@ -1299,6 +1313,11 @@
       const runStep = () => {
         if (singleChunkPlayingKey !== key) return;
         if (idx >= steps.length) {
+          if (singleChunkLoop) {
+            idx = 0;
+            singleChunkTimer = setTimeout(runStep, 900);
+            return;
+          }
           stopSingleChunkAutoPlay();
           return;
         }
@@ -1389,12 +1408,20 @@
             </button>
           </div>
 
-          <!-- Per-Chunk Continuous Reading Button -->
-          <div class="mb-3">
+          <!-- Per-Chunk Continuous Reading Controls -->
+          <div class="mb-3 space-y-2">
             <button id="btn-card-ap-${cardApKey}" onclick="toggleSingleChunkAutoPlay(${item.id}, '${prefix}')" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl ${isCardApActive ? 'bg-amberwarm-600 hover:bg-amberwarm-500 animate-pulse' : 'bg-forest-600 hover:bg-forest-700'} text-white font-bold text-sm shadow-xs transition active:scale-95">
               <i data-lucide="${isCardApActive ? 'pause-circle' : 'play-circle'}" class="w-4 h-4"></i>
               <span>${isCardApActive ? '⏸️ 停止連讀本語塊' : `🔊 連續朗讀本語塊全部 ${exList.length} 句範例`}</span>
             </button>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="toggleSingleChunkLoop()" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border text-xs font-bold transition active:scale-95 ${singleChunkLoop ? 'bg-forest-50 border-forest-400 text-forest-800' : 'bg-cream-50 border-cream-200 text-gray-600 hover:bg-forest-50'}">
+                <span>🔁 循環連讀：${singleChunkLoop ? '開啟' : '關閉'}</span>
+              </button>
+              <button onclick="toggleAutoPlayOnNextCard()" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border text-xs font-bold transition active:scale-95 ${autoPlayOnNextCard ? 'bg-forest-50 border-forest-400 text-forest-800' : 'bg-cream-50 border-cream-200 text-gray-600 hover:bg-forest-50'}">
+                <span>⏭️ 下一句自動播：${autoPlayOnNextCard ? '開啟' : '關閉'}</span>
+              </button>
+            </div>
           </div>
 
           <!-- Examples Section -->
@@ -1519,17 +1546,25 @@ ${examplesHtml}
     }
 
     function prevCategoryCard() {
+      stopSingleChunkAutoPlay();
       stopSpeech();
       const list = getFilteredCategoryChunks();
       appState.catCardIndex = (appState.catCardIndex - 1 + list.length) % list.length;
       renderCategoryMode();
+      if (autoPlayOnNextCard && list.length) {
+        toggleSingleChunkAutoPlay(list[appState.catCardIndex].id, 'cat');
+      }
     }
 
     function nextCategoryCard() {
+      stopSingleChunkAutoPlay();
       stopSpeech();
       const list = getFilteredCategoryChunks();
       appState.catCardIndex = (appState.catCardIndex + 1) % list.length;
       renderCategoryMode();
+      if (autoPlayOnNextCard && list.length) {
+        toggleSingleChunkAutoPlay(list[appState.catCardIndex].id, 'cat');
+      }
     }
 
     // =========================================================================
