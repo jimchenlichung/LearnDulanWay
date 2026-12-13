@@ -1,0 +1,53 @@
+name: Daily 07:00 Taipei (December Course, English Practice)
+
+on:
+  schedule:
+    # 07:00 Asia/Taipei (UTC+8) = 23:00 UTC
+    - cron: '0 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  run-morning-tasks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r cloud_automation/requirements.txt
+
+      - name: 1. December Course Daily Post (12月英語共學)
+        continue-on-error: true
+        env:
+          GDRIVE_TOKEN_B64: ${{ secrets.GDRIVE_TOKEN_B64 }}
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+        run: python cloud_automation/run_december_course.py
+
+      - name: 2. English Practice Daily Post (英文寫作/練習)
+        if: ${{ secrets.GDRIVE_TOKEN_B64 != '' }}
+        continue-on-error: true
+        env:
+          GDRIVE_TOKEN_B64: ${{ secrets.GDRIVE_TOKEN_B64 }}
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          YOUTUBE_TOKEN_B64: ${{ secrets.YOUTUBE_TOKEN_B64 }}
+        run: python cloud_automation/run_english_practice.py
+
+      - name: Commit and push blog updates
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add blog/
+          if ! git diff --staged --quiet; then
+            git commit -m "chore: daily 07:00 cloud automation update"
+            git push
+          else
+            echo "No blog changes to commit."
+          fi
