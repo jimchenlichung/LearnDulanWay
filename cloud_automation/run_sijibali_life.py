@@ -28,6 +28,7 @@ from gdrive_helper import (
 from gemini_helper import generate_text
 from blog_helper import upsert_post
 from youtube_helper import upload_video
+from report_logger import log_execution
 
 TZ_TAIPEI = timezone(timedelta(hours=8))
 IGNORE_NAMES = {"使用說明.txt", "已發布紀錄.md"}
@@ -171,6 +172,7 @@ def main():
     old_log = read_text_file(drive, log_item) if log_item else "| 時間 | 主題 | 歸檔檔案 | 備註 |\n|---|---|---|---|\n"
     new_row = f"| {now.strftime('%Y-%m-%d %H:%M')} | {title} | `{', '.join(moved)}` | 官網 `https://dulanway.org/blog/#{post_id}` |\n"
     upsert_text_file(drive, folder_id, "已發布紀錄.md", old_log.rstrip() + "\n" + new_row)
+    log_execution("生活小事", "成功", f"{title}｜https://dulanway.org/blog/#{post_id}" + (f"｜{yt_url}" if yt_url else ""))
     print(f"[OK] 生活小事《{title}》發布與歸檔完成。")
 
 

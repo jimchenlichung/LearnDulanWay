@@ -24,5 +24,6 @@ jobs:
 
       - name: Run December Facebook Post (Day 24-30)
         env:
+          GDRIVE_TOKEN_B64: ${{ secrets.GDRIVE_TOKEN_B64 }}
           ZAPIER_WEBHOOK_URL: ${{ secrets.ZAPIER_WEBHOOK_URL }}
         run: python cloud_automation/run_december_fb.py

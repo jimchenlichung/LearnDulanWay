@@ -12,6 +12,7 @@ import re
 from datetime import datetime, timezone, timedelta
 from blog_helper import upsert_post
 from line_helper import send_line_messages
+from report_logger import log_execution
 
 TZ_TAIPEI = timezone(timedelta(hours=8))
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data", "december_course")
@@ -109,6 +110,7 @@ def main():
         ]
     }
     send_line_messages(line_text, quick_reply=quick_reply)
+    log_execution("12月英語共學", "成功", f"Day {day_num:02d}｜{short_topic}｜{blog_url}")
     print(f"[OK] Day {day_num:02d} 發布完成。")
 
 

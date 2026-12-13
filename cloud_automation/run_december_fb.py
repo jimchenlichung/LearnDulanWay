@@ -8,6 +8,7 @@ import argparse
 import os
 import requests
 from datetime import datetime, timezone, timedelta
+from report_logger import log_execution
 
 TZ_TAIPEI = timezone(timedelta(hours=8))
 FB_DIR = os.path.join(os.path.dirname(__file__), "data", "december_fb")
@@ -47,6 +48,7 @@ def main():
     }
     r = requests.post(webhook, json=payload, timeout=30)
     r.raise_for_status()
+    log_execution("四季八里臉書發文", "成功", f"12月英語共學 Day {day_num:02d}")
     print(f"[OK] 已透過 Zapier 發布 Day {day_num:02d} 臉書貼文 (status={r.status_code})")
 
 

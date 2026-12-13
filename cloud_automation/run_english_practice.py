@@ -22,6 +22,7 @@ from gdrive_helper import (
 from blog_helper import upsert_post
 from line_helper import send_line_messages
 from youtube_helper import upload_video
+from report_logger import log_execution
 
 TZ_TAIPEI = timezone(timedelta(hours=8))
 IGNORE_NAMES = {
@@ -129,6 +130,7 @@ def main():
     old_log = read_text_file(drive, log_item) if log_item else "| 時間 | 主題 | 歸檔檔案 | 發布狀態 |\n|---|---|---|---|\n"
     new_row = f"| {now.strftime('%Y-%m-%d %H:%M')} | 英文練習｜{title} | `{', '.join(moved)}` | 官網 `{blog_url}` |\n"
     upsert_text_file(drive, folder_id, "已發布紀錄.md", old_log.rstrip() + "\n" + new_row)
+    log_execution("英文寫作／練習", "成功", f"{title}｜{blog_url}" + (f"｜{yt_url}" if yt_url else ""))
     print(f"[OK] 已發布英文練習《{title}》並歸檔 {len(moved)} 個檔案。")
 
 

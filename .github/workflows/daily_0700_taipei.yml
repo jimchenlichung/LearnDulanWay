@@ -27,6 +27,7 @@ jobs:
       - name: 1. December Course Daily Post (12月英語共學)
         continue-on-error: true
         env:
+          GDRIVE_TOKEN_B64: ${{ secrets.GDRIVE_TOKEN_B64 }}
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
         run: python cloud_automation/run_december_course.py
 
