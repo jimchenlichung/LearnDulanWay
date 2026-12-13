@@ -1,0 +1,28 @@
+name: Daily 19:00 Taipei (Sijibali Facebook Post 12/24-12/30)
+
+on:
+  schedule:
+    # 19:00 Asia/Taipei (UTC+8) = 11:00 UTC
+    - cron: '0 11 * * *'
+  workflow_dispatch:
+
+jobs:
+  run-fb-post:
+    runs-on: ubuntu-latest
+    if: ${{ secrets.ZAPIER_WEBHOOK_URL != '' }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r cloud_automation/requirements.txt
+
+      - name: Run December Facebook Post (Day 24-30)
+        env:
+          ZAPIER_WEBHOOK_URL: ${{ secrets.ZAPIER_WEBHOOK_URL }}
+        run: python cloud_automation/run_december_fb.py
