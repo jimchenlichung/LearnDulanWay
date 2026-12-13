@@ -1,4 +1,4 @@
-name: Daily 07:00 Taipei (Notes, December Course, English Practice)
+name: Daily 07:00 Taipei (December Course, English Practice)
 
 on:
   schedule:
@@ -24,21 +24,13 @@ jobs:
       - name: Install dependencies
         run: pip install -r cloud_automation/requirements.txt
 
-      - name: 1. Daily Notes Organizer (每日隨手記整理)
-        if: ${{ secrets.GDRIVE_TOKEN_B64 != '' && secrets.GEMINI_API_KEY != '' }}
-        continue-on-error: true
-        env:
-          GDRIVE_TOKEN_B64: ${{ secrets.GDRIVE_TOKEN_B64 }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-        run: python cloud_automation/run_daily_notes.py
-
-      - name: 2. December Course Daily Post (12月英語共學)
+      - name: 1. December Course Daily Post (12月英語共學)
         continue-on-error: true
         env:
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
         run: python cloud_automation/run_december_course.py
 
-      - name: 3. English Practice Daily Post (英文寫作/練習)
+      - name: 2. English Practice Daily Post (英文寫作/練習)
         if: ${{ secrets.GDRIVE_TOKEN_B64 != '' }}
         continue-on-error: true
         env:
