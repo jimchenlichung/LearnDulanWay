@@ -9,7 +9,6 @@ on:
 jobs:
   run-fb-post:
     runs-on: ubuntu-latest
-    if: ${{ secrets.ZAPIER_WEBHOOK_URL != '' }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -26,4 +25,9 @@ jobs:
         env:
           GDRIVE_TOKEN_B64: ${{ secrets.GDRIVE_TOKEN_B64 }}
           ZAPIER_WEBHOOK_URL: ${{ secrets.ZAPIER_WEBHOOK_URL }}
-        run: python cloud_automation/run_december_fb.py
+        run: |
+          if [ -n "$ZAPIER_WEBHOOK_URL" ]; then
+            python cloud_automation/run_december_fb.py
+          else
+            echo "[SKIP] ZAPIER_WEBHOOK_URL not set"
+          fi

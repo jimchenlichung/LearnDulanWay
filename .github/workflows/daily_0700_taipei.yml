@@ -32,13 +32,17 @@ jobs:
         run: python cloud_automation/run_december_course.py
 
       - name: 2. English Practice Daily Post (英文寫作/練習)
-        if: ${{ secrets.GDRIVE_TOKEN_B64 != '' }}
         continue-on-error: true
         env:
           GDRIVE_TOKEN_B64: ${{ secrets.GDRIVE_TOKEN_B64 }}
           LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
           YOUTUBE_TOKEN_B64: ${{ secrets.YOUTUBE_TOKEN_B64 }}
-        run: python cloud_automation/run_english_practice.py
+        run: |
+          if [ -n "$GDRIVE_TOKEN_B64" ]; then
+            python cloud_automation/run_english_practice.py
+          else
+            echo "[SKIP] GDRIVE_TOKEN_B64 not set"
+          fi
 
       - name: Commit and push blog updates
         run: |
