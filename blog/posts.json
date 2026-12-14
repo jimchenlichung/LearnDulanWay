@@ -1,5 +1,19 @@
 [
   {
+    "id": "post-2026-12-14-muse-workflow-test",
+    "date": "2026-12-14",
+    "title": "生活小事｜語音輸入完成短文、短片與跨平台發佈測試",
+    "content": "大家好，我是阿鐘。今天我用語音輸入，請 Muse 幫我完成了一篇短文，並上傳到 Google 雲端硬碟，存放在我指定的資料夾裡。\n\n接著，我請它把這篇文章分享到臉書，又幫我製作了一支約 20 秒的短片。這支短片其實是把 10 秒的畫面重複播放一次，再配上旁白和字幕，是一種比較節省用量的方法。\n\n短片完成後，它也幫我自動上傳到 YouTube，再把影片網址寫入我的雲端試算表「YouTube目錄」裡面，方便日後查閱。\n\n現在我再請它把這些資訊整理好，上傳到都蘭共學堂的官網部落格，測試看看這一整條流程是不是都能順利完成：語音口述、存入雲端、發表臉書、製作短片、上傳 YouTube、記錄試算表，最後再回到官網。\n\n📺 YouTube 短影片：https://www.youtube.com/shorts/WyRSxQ9giT0\n\n🌐 都蘭共學堂官方網站：https://dulanway.org/",
+    "youtube_url": "https://www.youtube.com/shorts/WyRSxQ9giT0",
+    "youtube_id": "WyRSxQ9giT0",
+    "tags": [
+      "生活小事",
+      "Muse",
+      "都蘭共學堂",
+      "阿鐘"
+    ]
+  },
+  {
     "id": "post-2026-12-14-muse-google-test",
     "date": "2026-12-14",
     "title": "生活小事｜初次使用 Muse 測試 Google 連接",
