@@ -1,115 +1,106 @@
-<!DOCTYPE html>
-<html lang="zh-TW" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>🌿 生活小事・慢活日誌｜阿鐘的都蘭山海隨筆 - 都蘭共學堂</title>
-  <meta name="description" content="四季八里自然莊園 × 都蘭共學堂《生活小事》每日慢活隨筆部落格。由阿鐘（陳豊鍾）記錄都蘭山海、晨間散步、飛鳥草木與生活藝術的溫柔哲思。">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            dulan: {
-              forest: '#1E3F33',
-              dark: '#122820',
-              sand: '#F9F6F0',
-              clay: '#C86D51',
-              teal: '#0D7377'
-            }
-          },
-          fontFamily: {
-            sans: ['Noto Sans TC', 'sans-serif'],
-            serif: ['Noto Serif TC', 'serif']
-          }
-        }
-      }
-    }
-  </script>
-</head>
-<body class="font-sans text-gray-800 bg-[#F9F6F0] antialiased min-h-screen flex flex-col">
+<html><body><main id='blogList'>
 
-  <!-- Top Navigation -->
-  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md shadow-sm border-b border-gray-100">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
-      <div class="flex items-center gap-3">
-        <a href="https://dulanway.org/" class="inline-flex items-center gap-2 text-xs sm:text-sm font-bold text-[#1E3F33] bg-[#F9F6F0] hover:bg-emerald-50 px-4 py-2 rounded-full border border-[#1E3F33]/15 transition">
-          <i class="fa-solid fa-arrow-left"></i> 返回共學堂首頁
-        </a>
-      </div>
-      <div class="text-right">
-        <span class="font-serif text-lg font-bold text-[#1E3F33] block leading-none">生活小事・慢活日誌</span>
-        <span class="text-[10px] text-[#C86D51] tracking-widest uppercase block mt-1">Dulan Daily Life & Art of Living</span>
-      </div>
-    </div>
-  </header>
-
-  <!-- Hero Banner -->
-  <section class="bg-gradient-to-br from-[#1E3F33] via-[#122820] to-[#0D7377] text-white py-14 sm:py-20">
-    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center space-y-5">
-      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 text-emerald-200 text-xs sm:text-sm font-semibold border border-white/20">
-        🌿 四季八里自然莊園 ╳ 每日早晨 09:00 自動同步專欄
-      </span>
-      <h1 class="font-serif text-3xl sm:text-5xl font-bold leading-tight">
-        《生活小事》都蘭慢活日誌
-      </h1>
-      <p class="text-sm sm:text-lg text-white/85 max-w-2xl mx-auto leading-relaxed">
-        向林語堂《生活的藝術》致敬。在都蘭的晨露、飛鳥、石縫綠葉與太平洋海風之間，記錄阿鐘每天清晨散步的會心一笑與生命感悟。
-      </p>
-      <div class="pt-2 flex flex-wrap items-center justify-center gap-3 text-xs text-emerald-200">
-        <span class="bg-white/10 px-3.5 py-1.5 rounded-full">📚 目前已收錄 <strong>15</strong> 篇隨筆</span>
-        <a href="https://www.facebook.com/LongstayTAITUNG" target="_blank" class="bg-white/15 hover:bg-white/25 text-white px-3.5 py-1.5 rounded-full transition">
-          <i class="fa-brands fa-facebook mr-1"></i> 四季八里自然莊園粉專 ↗
-        </a>
-        <a href="https://www.youtube.com/@%E9%83%BD%E8%98%AD%E5%85%B1%E5%AD%B8%E5%A0%82" target="_blank" class="bg-white/15 hover:bg-white/25 text-white px-3.5 py-1.5 rounded-full transition">
-          <i class="fa-brands fa-youtube mr-1 text-red-400"></i> 都蘭共學堂 YouTube ↗
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- Search Bar -->
-  <section class="max-w-4xl mx-auto w-full px-4 sm:px-6 -mt-6 relative z-10">
-    <div class="bg-white rounded-2xl shadow-lg border border-gray-100 p-3 sm:p-4 flex items-center gap-3">
-      <i class="fa-solid fa-magnifying-glass text-gray-400 pl-2"></i>
-      <input id="searchInput" type="text" oninput="filterPosts()" placeholder="搜尋《生活小事》文章關鍵字（例如：石頭、小蜘蛛、北紅尾鴝、都蘭...）" class="w-full text-sm sm:text-base text-gray-700 placeholder-gray-400 focus:outline-none">
-      <button id="clearBtn" onclick="clearSearch()" class="hidden text-xs text-gray-400 hover:text-gray-600 px-2 py-1">清除</button>
-    </div>
-  </section>
-
-  <!-- Articles List -->
-  <main class="max-w-4xl mx-auto w-full px-4 sm:px-6 py-10 space-y-8 flex-1" id="postsContainer">
-    
-        <!-- Article: post-2026-12-14-muse-workflow-test -->
-        <article id="post-2026-12-14-muse-workflow-test" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="生活小事｜語音輸入完成短文、短片與跨平台發佈測試 大家好，我是阿鐘。今天我用語音輸入，請 muse 幫我完成了一篇短文，並上傳到 google 雲端硬碟，存放在我指定的資料夾裡。
-
-接著，我請它把這篇文章分享到臉書，又幫我製作了一支約 20 秒的短片。這支短片其實是把 10 秒的畫面重複播放一次，再配上旁白和字幕，是一種比較節省用量的方法。
-
-短片完成後，它也幫我自動上傳到 youtube，再把影片網址寫入我的雲端試算表「youtube目錄」裡面，方便日後查閱。
-
-現在我再請它把這些資訊整理好，上傳到都蘭共學堂的官網部落格，測試看看這一整條流程是不是都能順利完成：語音口述、存入雲端、發表臉書、製作短片、上傳 youtube、記錄試算表，最後再回到官網。
-
-📺 youtube 短影片：https://www.youtube.com/shorts/wyrsxq9git0
-
-🌐 都蘭共學堂官方網站：https://dulanway.org/ 生活小事 muse 都蘭共學堂 阿鐘">
+        <!-- Article: post-2026-12-15-en-1819 -->
+        <article id="post-2026-12-15-en-1819" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="英文練習｜像水滴一樣累積改變（growing like a drop of water） 像水滴一樣累積改變（growing like a drop of water） * 日期：2026年12月1日 * 靈感來源：youtube 影片 work only for yourself 與晨間聽讀心得 * 單元分類：都蘭共學堂（learn dulan way）英文寫作練習 watching this video is a wonderful lesson for me. it reminds me that real change does not happen overnight. instead of waiting for motivation, we just need to focus on ourselves and do the right things every single day. 觀看這支影片對我來說是一堂很棒的課。它提醒了我，真正的改變不會在一夕之間發生。與其等待動力出現，我們只需要專注在自己身上，每天堅持做正確的小事。 like a small drop of water falling on a stone, one tiny action may seem small at first. however, when we practice a little every day—such as listening to english, writing a short story, or building a good micro-habit—those drops slowly create real strength. 就像一滴小水珠落在石頭上，一開始一個微小的行動看起來或許不起眼。然而，當我們每天練習一點點——例如每天聽英文、寫一小段故事，或建立一個好微習慣——這些水滴就會慢慢累積出真正的力量。 we do not need to be perfect; we just need to keep going. after one month, or after one year, we will look back and see a brand-new version of ourselves. 我們不需要做到完美，只需要持續前進。一個月後，或是一年後，當我們回頭看時，就會看見一個全新的自己。 📘 12月英語共學課表與講義：https://dulanway.org/december/ 💬 70歲學英文・免費會話練習 app：https://dulanway.org/english/ 🌐 都蘭共學堂官方網站：https://dulanway.org/ 英文練習 啟動大腦新迴路 都蘭共學堂 阿鐘">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] text-xs font-bold">
-              <span>🌿 生活小事・都蘭慢活隨筆</span>
-              <span>｜</span>
-              <time datetime="2026-12-14">2026-12-14</time>
+              <span>🌿 生活小事・都蘭慢活隨筆</span><span>｜</span><time datetime="2026-12-15">2026-12-15</time>
             </div>
             <span class="text-xs text-gray-400 font-medium">✍️ 作者：阿鐘（陳豊鍾）</span>
           </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] leading-snug mb-6">
+            <a href="#post-2026-12-15-en-1819" class="hover:text-[#C86D51] transition">英文練習｜像水滴一樣累積改變（Growing Like a Drop of Water）</a>
+          </h2>
+          
+            <div class="mb-6 overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]">
+              <img src="images/post-2026-12-15-en-1819_1.jpg" alt="英文練習｜像水滴一樣累積改變（Growing Like a Drop of Water）" class="w-full max-h-[520px] object-cover hover:scale-[1.01] transition duration-500" loading="lazy">
+            </div>
+          <div class="prose max-w-none mt-2"><p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">像水滴一樣累積改變（Growing Like a Drop of Water）</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">* 日期：2026年12月1日</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">* 靈感來源：YouTube 影片 Work Only for Yourself 與晨間聽讀心得</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">* 單元分類：都蘭共學堂（Learn Dulan Way）英文寫作練習</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">Watching this video is a wonderful lesson for me. It reminds me that real change does not happen overnight. Instead of waiting for motivation, we just need to focus on ourselves and do the right things every single day.</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">觀看這支影片對我來說是一堂很棒的課。它提醒了我，真正的改變不會在一夕之間發生。與其等待動力出現，我們只需要專注在自己身上，每天堅持做正確的小事。</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">Like a small drop of water falling on a stone, one tiny action may seem small at first. However, when we practice a little every day—such as listening to English, writing a short story, or building a good micro-habit—those drops slowly create real strength.</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">就像一滴小水珠落在石頭上，一開始一個微小的行動看起來或許不起眼。然而，當我們每天練習一點點——例如每天聽英文、寫一小段故事，或建立一個好微習慣——這些水滴就會慢慢累積出真正的力量。</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">We do not need to be perfect; we just need to keep going. After one month, or after one year, we will look back and see a brand-new version of ourselves.</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">我們不需要做到完美，只需要持續前進。一個月後，或是一年後，當我們回頭看時，就會看見一個全新的自己。</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">📘 12月英語共學課表與講義：https://dulanway.org/december/</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">💬 70歲學英文・免費會話練習 App：https://dulanway.org/English/</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">🌐 都蘭共學堂官方網站：https://dulanway.org/</p></div>
+          <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-2"><span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#英文練習</span>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#啟動大腦新迴路</span>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭共學堂</span>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#阿鐘</span></div>
+            <button onclick="copyArticleLink('post-2026-12-15-en-1819')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C86D51] hover:text-[#1E3F33] bg-[#F9F6F0] px-3.5 py-2 rounded-full border border-[#C86D51]/20 transition cursor-pointer">
+              <i class="fa-solid fa-link"></i> 複製文章連結
+            </button>
+          </div>
+        </article>
 
+        <!-- Article: december-day-15 -->
+        <article id="december-day-15" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="12月英語共學 day 15｜聽見真實世界的聲音（啟動大腦新迴路） 📅 課程進度：12月免費特別企劃《啟動大腦新迴路：小習慣 × ai × 快樂學英文 × 線上靜心》第 15 天（2026-12-15） 📺 今日 youtube 教學影片：https://youtu.be/b2cpvwme8pm 📘 12月免費課程 30 天完整課表與影片總覽：https://dulanway.org/december/#day-15 【day 15 論述】聽見真實世界的聲音：雙師的溫柔拆解 一、 真人老師的陪伴，給大腦不同的安全感 ai 雖然方便，但真實的人類聲音帶著溫度與生命力。在都蘭共學堂裡，怡秀老師與阿華老師最擅長的，不是塞給你一堆艱深的文法規則，而是用最有耐心的節奏，把複雜的發音與句型拆解成「你一看就懂」的小積木。 二、 不求全部聽懂，只抓「最順耳的 1 句」 聽到真人講英文時，千萬不要因為有幾個字聽不懂就開始慌張（一慌張，beta 壓力波又回來了）。今天練習「抓重點」——只要從老師的示範裡，挑出那「最順耳、最有感覺的 1 句」帶回家就夠了。 三、 day 15 的三個微行動 1. 極簡心法：放下「必須全部聽懂」的執念，能抓到 1 句喜歡的，今天就是大豐收。 2. ai 零壓力陪練：聽一段怡秀老師或阿華老師的示範，挑出最喜歡的那 1 句，請 ai 放慢速度陪你跟唸 3 次。 3. 靜心與打卡：晚上靜心時，回想老師溫暖鼓勵的語氣，讓這份被支持的安全感留在心裡，完成第 15 天打卡。 結語 半個月了！你已經從獨自對著手機，慢慢聽見真實世界溫柔的聲音，這就是自信正在生長的證明。 🔗 返回 12 月英語共學專頁看全部 30 天課表：https://dulanway.org/december/ 🧘 每晚雙段式線上共學：20:30–20:55 線上英語視訊共學（輪流扮演英文老師破冰演練）｜20:55–21:20 亞特蘭提斯神聖幾何揚升靜心（line「打卡共學堂小習慣」群組 / 官網視訊會議室 https://dulanway.org/meet/ ） #12月英語學習線上 #啟動大腦新迴路 #小習慣 #googlegemini #都蘭共學堂 #阿鐘 12月英語學習線上 啟動大腦新迴路 小習慣 googlegemini 都蘭共學堂">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] text-xs font-bold">
+              <span>🌿 生活小事・都蘭慢活隨筆</span><span>｜</span><time datetime="2026-12-15">2026-12-15</time>
+            </div>
+            <span class="text-xs text-gray-400 font-medium">✍️ 作者：阿鐘（陳豊鍾）</span>
+          </div>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] leading-snug mb-6">
+            <a href="#december-day-15" class="hover:text-[#C86D51] transition">12月英語共學 Day 15｜聽見真實世界的聲音（啟動大腦新迴路）</a>
+          </h2>
+          
+            <div class="mb-6">
+              <div class="relative w-full overflow-hidden rounded-2xl shadow-md border border-emerald-900/10 bg-black" style="padding-top: 56.25%;">
+                <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/b2CpvwmE8PM" title="12月英語共學 Day 15｜聽見真實世界的聲音（啟動大腦新迴路）" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+              </div>
+              <div class="mt-2 flex items-center justify-between text-xs text-gray-500 px-1">
+                <span>🎬 《生活小事》YouTube 影音故事</span>
+                <a href="https://youtu.be/b2CpvwmE8PM" target="_blank" class="text-[#0D7377] hover:underline font-semibold">在 YouTube 開啟 ↗</a>
+              </div>
+            </div>
+          <div class="prose max-w-none mt-2"><p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">📅 課程進度：12月免費特別企劃《啟動大腦新迴路：小習慣 × AI × 快樂學英文 × 線上靜心》第 15 天（2026-12-15）</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">📺 今日 YouTube 教學影片：https://youtu.be/b2CpvwmE8PM</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">📘 12月免費課程 30 天完整課表與影片總覽：https://dulanway.org/december/#day-15</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">【Day 15 論述】聽見真實世界的聲音：雙師的溫柔拆解</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">一、 真人老師的陪伴，給大腦不同的安全感</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">AI 雖然方便，但真實的人類聲音帶著溫度與生命力。在都蘭共學堂裡，怡秀老師與阿華老師最擅長的，不是塞給你一堆艱深的文法規則，而是用最有耐心的節奏，把複雜的發音與句型拆解成「你一看就懂」的小積木。</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">二、 不求全部聽懂，只抓「最順耳的 1 句」</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">聽到真人講英文時，千萬不要因為有幾個字聽不懂就開始慌張（一慌張，Beta 壓力波又回來了）。今天練習「抓重點」——只要從老師的示範裡，挑出那「最順耳、最有感覺的 1 句」帶回家就夠了。</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">三、 Day 15 的三個微行動</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">1. 極簡心法：放下「必須全部聽懂」的執念，能抓到 1 句喜歡的，今天就是大豐收。</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">2. AI 零壓力陪練：聽一段怡秀老師或阿華老師的示範，挑出最喜歡的那 1 句，請 AI 放慢速度陪你跟唸 3 次。</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">3. 靜心與打卡：晚上靜心時，回想老師溫暖鼓勵的語氣，讓這份被支持的安全感留在心裡，完成第 15 天打卡。</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">結語</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">半個月了！你已經從獨自對著手機，慢慢聽見真實世界溫柔的聲音，這就是自信正在生長的證明。</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">🔗 返回 12 月英語共學專頁看全部 30 天課表：https://dulanway.org/december/</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">🧘 每晚雙段式線上共學：20:30–20:55 線上英語視訊共學（輪流扮演英文老師破冰演練）｜20:55–21:20 亞特蘭提斯神聖幾何揚升靜心（LINE「打卡共學堂小習慣」群組 / 官網視訊會議室 https://dulanway.org/meet/ ）</p>
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">#12月英語學習線上 #啟動大腦新迴路 #小習慣 #GoogleGemini #都蘭共學堂 #阿鐘</p></div>
+          <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap gap-2"><span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#12月英語學習線上</span>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#啟動大腦新迴路</span>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#小習慣</span>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#GoogleGemini</span>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭共學堂</span></div>
+            <button onclick="copyArticleLink('december-day-15')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C86D51] hover:text-[#1E3F33] bg-[#F9F6F0] px-3.5 py-2 rounded-full border border-[#C86D51]/20 transition cursor-pointer">
+              <i class="fa-solid fa-link"></i> 複製文章連結
+            </button>
+          </div>
+        </article>
+
+        <!-- Article: post-2026-12-14-muse-workflow-test -->
+        <article id="post-2026-12-14-muse-workflow-test" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="生活小事｜語音輸入完成短文、短片與跨平台發佈測試  生活小事 muse 都蘭共學堂 阿鐘">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] text-xs font-bold">
+              <span>🌿 生活小事・都蘭慢活隨筆</span><span>｜</span><time datetime="2026-12-14">2026-12-14</time>
+            </div>
+            <span class="text-xs text-gray-400 font-medium">✍️ 作者：阿鐘（陳豊鍾）</span>
+          </div>
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] leading-snug mb-6">
             <a href="#post-2026-12-14-muse-workflow-test" class="hover:text-[#C86D51] transition">生活小事｜語音輸入完成短文、短片與跨平台發佈測試</a>
           </h2>
-
+          
             <div class="mb-6">
               <div class="relative w-full overflow-hidden rounded-2xl shadow-md border border-emerald-900/10 bg-black" style="padding-top: 56.25%;">
                 <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/WyRSxQ9giT0" title="生活小事｜語音輸入完成短文、短片與跨平台發佈測試" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
@@ -119,23 +110,12 @@
                 <a href="https://www.youtube.com/shorts/WyRSxQ9giT0" target="_blank" class="text-[#0D7377] hover:underline font-semibold">在 YouTube 開啟 ↗</a>
               </div>
             </div>
-
-          <div class="prose max-w-none mt-2">
-            <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家好，我是阿鐘。今天我用語音輸入，請 Muse 幫我完成了一篇短文，並上傳到 Google 雲端硬碟，存放在我指定的資料夾裡。</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">接著，我請它把這篇文章分享到臉書，又幫我製作了一支約 20 秒的短片。這支短片其實是把 10 秒的畫面重複播放一次，再配上旁白和字幕，是一種比較節省用量的方法。</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">短片完成後，它也幫我自動上傳到 YouTube，再把影片網址寫入我的雲端試算表「YouTube目錄」裡面，方便日後查閱。</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">現在我再請它把這些資訊整理好，上傳到都蘭共學堂的官網部落格，測試看看這一整條流程是不是都能順利完成：語音口述、存入雲端、發表臉書、製作短片、上傳 YouTube、記錄試算表，最後再回到官網。</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">📺 YouTube 短影片：https://www.youtube.com/shorts/WyRSxQ9giT0</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">🌐 都蘭共學堂官方網站：https://dulanway.org/</p>
-          </div>
-
+          <div class="prose max-w-none mt-2"></div>
           <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
+            <div class="flex flex-wrap gap-2"><span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#Muse</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭共學堂</span>
-<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#阿鐘</span>
-            </div>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#阿鐘</span></div>
             <button onclick="copyArticleLink('post-2026-12-14-muse-workflow-test')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C86D51] hover:text-[#1E3F33] bg-[#F9F6F0] px-3.5 py-2 rounded-full border border-[#C86D51]/20 transition cursor-pointer">
               <i class="fa-solid fa-link"></i> 複製文章連結
             </button>
@@ -143,20 +123,17 @@
         </article>
 
         <!-- Article: post-2026-12-14-muse-google-test -->
-        <article id="post-2026-12-14-muse-google-test" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="生活小事｜初次使用 muse 測試 google 連接 大家好，我是阿鐘！我今天開始使用 muse，它是 meta 公司的一個產品。我正在測試它與我的 google 系統之間的連接性是否完善。現在我請它幫我把這些內容存進「生活小事」資料夾，作為之後發表到臉書的素材。 生活小事 muse 都蘭共學堂 阿鐘">
+        <article id="post-2026-12-14-muse-google-test" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="生活小事｜初次使用 muse 測試 google 連接 大家好，我是阿鐘！我今天開始使用 muse，它是 meta 公司的一個產品。我正在測試它與我的 google 系統之間的連接性是否完善。現在我請它幫我把這些內容存進「生活小事」資料夾，作為之後發表到臉書的素材。 📺 youtube 短影片：https://www.youtube.com/shorts/wyrsxq9git0 🌐 都蘭共學堂官方網站：https://dulanway.org/ 生活小事 muse 都蘭共學堂 阿鐘">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] text-xs font-bold">
-              <span>🌿 生活小事・都蘭慢活隨筆</span>
-              <span>｜</span>
-              <time datetime="2026-12-14">2026-12-14</time>
+              <span>🌿 生活小事・都蘭慢活隨筆</span><span>｜</span><time datetime="2026-12-14">2026-12-14</time>
             </div>
             <span class="text-xs text-gray-400 font-medium">✍️ 作者：阿鐘（陳豊鍾）</span>
           </div>
-
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] leading-snug mb-6">
             <a href="#post-2026-12-14-muse-google-test" class="hover:text-[#C86D51] transition">生活小事｜初次使用 Muse 測試 Google 連接</a>
           </h2>
-
+          
             <div class="mb-6">
               <div class="relative w-full overflow-hidden rounded-2xl shadow-md border border-emerald-900/10 bg-black" style="padding-top: 56.25%;">
                 <iframe class="absolute top-0 left-0 w-full h-full" src="https://www.youtube.com/embed/WyRSxQ9giT0" title="生活小事｜初次使用 Muse 測試 Google 連接" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
@@ -166,20 +143,14 @@
                 <a href="https://www.youtube.com/shorts/WyRSxQ9giT0" target="_blank" class="text-[#0D7377] hover:underline font-semibold">在 YouTube 開啟 ↗</a>
               </div>
             </div>
-
-          <div class="prose max-w-none mt-2">
-            <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家好，我是阿鐘！我今天開始使用 Muse，它是 Meta 公司的一個產品。我正在測試它與我的 Google 系統之間的連接性是否完善。現在我請它幫我把這些內容存進「生活小事」資料夾，作為之後發表到臉書的素材。</p>
+          <div class="prose max-w-none mt-2"><p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家好，我是阿鐘！我今天開始使用 Muse，它是 Meta 公司的一個產品。我正在測試它與我的 Google 系統之間的連接性是否完善。現在我請它幫我把這些內容存進「生活小事」資料夾，作為之後發表到臉書的素材。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">📺 YouTube 短影片：https://www.youtube.com/shorts/WyRSxQ9giT0</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">🌐 都蘭共學堂官方網站：https://dulanway.org/</p>
-          </div>
-
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">🌐 都蘭共學堂官方網站：https://dulanway.org/</p></div>
           <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
+            <div class="flex flex-wrap gap-2"><span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#Muse</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭共學堂</span>
-<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#阿鐘</span>
-            </div>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#阿鐘</span></div>
             <button onclick="copyArticleLink('post-2026-12-14-muse-google-test')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C86D51] hover:text-[#1E3F33] bg-[#F9F6F0] px-3.5 py-2 rounded-full border border-[#C86D51]/20 transition cursor-pointer">
               <i class="fa-solid fa-link"></i> 複製文章連結
             </button>
@@ -190,21 +161,15 @@
         <article id="post-2026-12-03-en-0835" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="英文練習｜學習如何學習與ai 2026-12-03 英文寫作：學習如何學習與 ai（learning how to learn with ai） this morning, i woke up early and meditated just like yesterday. after that, i watched an inspiring english video about investing in myself, and today&#x27;s key lesson is learning how to learn. 今天早上，我像昨天一樣早起靜心。之後我看了一部關於「投資自己」的英文影片，今天的核心課題就是「學習如何學習」。 as the video shared, learning how to learn is the master skill that unlocks all other skills. for me, ai is the wonderful tool that makes this possible. 就像影片裡分享的，「學習如何學習」是能解鎖所有其他技能的核心能力。對我來說，ai 就是讓這件事成真的絕佳工具。 it is there for me 24 hours a day, always patient, and it helps me understand and remember anything i need. to me, ai is truly the magic tool of this year. 它 24 小時陪伴在我身邊，總是非常友善有耐心，還能幫我理解並記住任何需要的知識。對我來說，ai 真的是今年最神奇的魔法工具。 --- 亮點句型小筆記： 1. the master skill that unlocks all other skills：解鎖所有其他技能的核心能力 2. makes this possible：讓這件事成為可能 3. it is there for me 24 hours a day：它全天候 24 小時都在我身邊支持我 📘 12月英語共學課表與講義：https://dulanway.org/december/ 💬 70歲學英文・免費會話練習 app：https://dulanway.org/english/ 🌐 都蘭共學堂官方網站：https://dulanway.org/ 生活小事 都蘭慢活 四季八里自然莊園 生活的藝術">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] text-xs font-bold">
-              <span>🌿 生活小事・都蘭慢活隨筆</span>
-              <span>｜</span>
-              <time datetime="2026-12-03">2026-12-03</time>
+              <span>🌿 生活小事・都蘭慢活隨筆</span><span>｜</span><time datetime="2026-12-03">2026-12-03</time>
             </div>
             <span class="text-xs text-gray-400 font-medium">✍️ 作者：阿鐘（陳豊鍾）</span>
           </div>
-
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] leading-snug mb-6">
             <a href="#post-2026-12-03-en-0835" class="hover:text-[#C86D51] transition">英文練習｜學習如何學習與AI</a>
           </h2>
-
           
-
-          <div class="prose max-w-none mt-2">
-            <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">2026-12-03 英文寫作：學習如何學習與 AI（Learning How to Learn with AI）</p>
+          <div class="prose max-w-none mt-2"><p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">2026-12-03 英文寫作：學習如何學習與 AI（Learning How to Learn with AI）</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">This morning, I woke up early and meditated just like yesterday. After that, I watched an inspiring English video about investing in myself, and today&#x27;s key lesson is learning how to learn.</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">今天早上，我像昨天一樣早起靜心。之後我看了一部關於「投資自己」的英文影片，今天的核心課題就是「學習如何學習」。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">As the video shared, learning how to learn is the master skill that unlocks all other skills. For me, AI is the wonderful tool that makes this possible.</p>
@@ -218,16 +183,12 @@
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">3. It is there for me 24 hours a day：它全天候 24 小時都在我身邊支持我</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">📘 12月英語共學課表與講義：https://dulanway.org/december/</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">💬 70歲學英文・免費會話練習 App：https://dulanway.org/English/</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">🌐 都蘭共學堂官方網站：https://dulanway.org/</p>
-          </div>
-
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">🌐 都蘭共學堂官方網站：https://dulanway.org/</p></div>
           <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
+            <div class="flex flex-wrap gap-2"><span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭慢活</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#四季八里自然莊園</span>
-<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span>
-            </div>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span></div>
             <button onclick="copyArticleLink('post-2026-12-03-en-0835')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C86D51] hover:text-[#1E3F33] bg-[#F9F6F0] px-3.5 py-2 rounded-full border border-[#C86D51]/20 transition cursor-pointer">
               <i class="fa-solid fa-link"></i> 複製文章連結
             </button>
@@ -238,17 +199,13 @@
         <article id="december-day-03" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="12月英語共學 day 03｜1個字的勝利（啟動大腦新迴路） 📅 課程進度：12月免費特別企劃《啟動大腦新迴路：小習慣 × ai × 快樂學英文 × 線上靜心》第 3 天（2026-12-03） 📺 今日 youtube 教學影片：https://youtu.be/pef7akfr_ag 📘 12月免費課程 30 天完整課表與影片總覽：https://dulanway.org/december/#day-03 【day 3 論述】1 個字的勝利：生活裡的英文小貼紙 一、 貪多，是三分鐘熱度的元兇 很多人戒除舊習或學英文失敗，都是因為第一週就想「一次背 50 個單字」。當目標大到讓大腦感到威脅，它就會啟動逃避機制，把你拉回舊的舒適圈。 「小習慣」的精髓只有一句話：小到不可能失敗。 今天我們不背整張單字表，只認識你眼前「1 個」真實存在的東西。 二、 把學習拉回真實的觸感 當英文不再是課本上冰冷的鉛字，而是你每天拿在手上的水杯、茶杯，大腦就會透過視覺與觸覺建立立體的神經連結。這不是死背，而是把語言變成你生活的一部分。 三、 day 3 的三個微行動 1. 極簡心法：今天只許自己記 1 個字，記住了就是 100 分，多背反而犯規。 2. ai 零壓力陪練：拍一張桌上水杯或茶杯的照片傳給 ai，請它教你唸這個單字（如 water 或 tea），跟著唸 2 遍。 3. 靜心與打卡：白天每次喝水時在心裡默唸一次這個字；晚上連線靜心放鬆，完成打卡領取今日奧修禪卡祝福。 結語 不要小看這 1 個字的勝利，你正在用最溫柔的方式，重新訓練大腦「每天都能成功」的慣性。 🔗 返回 12 月英語共學專頁看全部 30 天課表：https://dulanway.org/december/ 🧘 每晚雙段式線上共學：20:30–20:55 線上英語視訊共學（輪流扮演英文老師破冰演練，2026/12/6 起改採預約制，須事先預約，無預約則不上線）｜20:55–21:20 亞特蘭提斯神聖幾何揚升靜心（line「打卡共學堂小習慣」群組 / 官網視訊會議室 https://dulanway.org/meet/ ） 12月英語學習線上 啟動大腦新迴路 小習慣 googlegemini 都蘭共學堂 阿鐘">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] text-xs font-bold">
-              <span>🌿 生活小事・都蘭慢活隨筆</span>
-              <span>｜</span>
-              <time datetime="2026-12-03">2026-12-03</time>
+              <span>🌿 生活小事・都蘭慢活隨筆</span><span>｜</span><time datetime="2026-12-03">2026-12-03</time>
             </div>
             <span class="text-xs text-gray-400 font-medium">✍️ 作者：阿鐘（陳豊鍾）</span>
           </div>
-
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] leading-snug mb-6">
             <a href="#december-day-03" class="hover:text-[#C86D51] transition">12月英語共學 Day 03｜1個字的勝利（啟動大腦新迴路）</a>
           </h2>
-
           
             <div class="mb-6">
               <div class="relative w-full overflow-hidden rounded-2xl shadow-md border border-emerald-900/10 bg-black" style="padding-top: 56.25%;">
@@ -259,9 +216,7 @@
                 <a href="https://youtu.be/peF7akfr_Ag" target="_blank" class="text-[#0D7377] hover:underline font-semibold">在 YouTube 開啟 ↗</a>
               </div>
             </div>
-
-          <div class="prose max-w-none mt-2">
-            <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">📅 課程進度：12月免費特別企劃《啟動大腦新迴路：小習慣 × AI × 快樂學英文 × 線上靜心》第 3 天（2026-12-03）</p>
+          <div class="prose max-w-none mt-2"><p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">📅 課程進度：12月免費特別企劃《啟動大腦新迴路：小習慣 × AI × 快樂學英文 × 線上靜心》第 3 天（2026-12-03）</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">📺 今日 YouTube 教學影片：https://youtu.be/peF7akfr_Ag</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">📘 12月免費課程 30 天完整課表與影片總覽：https://dulanway.org/december/#day-03</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">【Day 3 論述】1 個字的勝利：生活裡的英文小貼紙</p>
@@ -277,18 +232,14 @@
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">結語</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">不要小看這 1 個字的勝利，你正在用最溫柔的方式，重新訓練大腦「每天都能成功」的慣性。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">🔗 返回 12 月英語共學專頁看全部 30 天課表：https://dulanway.org/december/</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">🧘 每晚雙段式線上共學：20:30–20:55 線上英語視訊共學（輪流扮演英文老師破冰演練，2026/12/6 起改採預約制，須事先預約，無預約則不上線）｜20:55–21:20 亞特蘭提斯神聖幾何揚升靜心（LINE「打卡共學堂小習慣」群組 / 官網視訊會議室 https://dulanway.org/meet/ ）</p>
-          </div>
-
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">🧘 每晚雙段式線上共學：20:30–20:55 線上英語視訊共學（輪流扮演英文老師破冰演練，2026/12/6 起改採預約制，須事先預約，無預約則不上線）｜20:55–21:20 亞特蘭提斯神聖幾何揚升靜心（LINE「打卡共學堂小習慣」群組 / 官網視訊會議室 https://dulanway.org/meet/ ）</p></div>
           <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#12月英語學習線上</span>
+            <div class="flex flex-wrap gap-2"><span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#12月英語學習線上</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#啟動大腦新迴路</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#小習慣</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#GoogleGemini</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭共學堂</span>
-<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#阿鐘</span>
-            </div>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#阿鐘</span></div>
             <button onclick="copyArticleLink('december-day-03')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C86D51] hover:text-[#1E3F33] bg-[#F9F6F0] px-3.5 py-2 rounded-full border border-[#C86D51]/20 transition cursor-pointer">
               <i class="fa-solid fa-link"></i> 複製文章連結
             </button>
@@ -299,21 +250,15 @@
         <article id="post-2026-12-02-en-0919" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="英文練習｜掌控大腦與自我掌控 this morning, i woke up early and meditated with a youtube video about how to control the brain. 今天早上，我早起並跟著一支關於如何掌控大腦的 youtube 影片一起冥想。 the topic of controlling the brain is very helpful for me. 「掌控大腦」這個主題對我非常有幫助。 it teaches me how to control my thoughts and myself. 它教我如何掌控自己的想法與自我。 when we observe our thoughts calmly instead of reacting right away, our mind becomes clearer and steadier. 當我們平靜地覺察想法而不是立刻起情緒反應時，我們的心會變得更清晰、更穩定。 if i can control myself, i can achieve success step by step. 如果我能掌控自己，我就能一步一步走向成功。 參考影片：http://www.youtube.com/watch?v=r9c0nyaurmi 📘 12月英語共學課表與講義：https://dulanway.org/december/ 💬 70歲學英文・免費會話練習 app：https://dulanway.org/english/ 🌐 都蘭共學堂官方網站：https://dulanway.org/ 生活小事 都蘭慢活 四季八里自然莊園 生活的藝術">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] text-xs font-bold">
-              <span>🌿 生活小事・都蘭慢活隨筆</span>
-              <span>｜</span>
-              <time datetime="2026-12-02">2026-12-02</time>
+              <span>🌿 生活小事・都蘭慢活隨筆</span><span>｜</span><time datetime="2026-12-02">2026-12-02</time>
             </div>
             <span class="text-xs text-gray-400 font-medium">✍️ 作者：阿鐘（陳豊鍾）</span>
           </div>
-
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] leading-snug mb-6">
             <a href="#post-2026-12-02-en-0919" class="hover:text-[#C86D51] transition">英文練習｜掌控大腦與自我掌控</a>
           </h2>
-
           
-
-          <div class="prose max-w-none mt-2">
-            <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">This morning, I woke up early and meditated with a YouTube video about how to control the brain.</p>
+          <div class="prose max-w-none mt-2"><p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">This morning, I woke up early and meditated with a YouTube video about how to control the brain.</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">今天早上，我早起並跟著一支關於如何掌控大腦的 YouTube 影片一起冥想。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">The topic of controlling the brain is very helpful for me.</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">「掌控大腦」這個主題對我非常有幫助。</p>
@@ -326,16 +271,12 @@
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">參考影片：http://www.youtube.com/watch?v=r9C0NyAuRMI</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">📘 12月英語共學課表與講義：https://dulanway.org/december/</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">💬 70歲學英文・免費會話練習 App：https://dulanway.org/English/</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">🌐 都蘭共學堂官方網站：https://dulanway.org/</p>
-          </div>
-
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">🌐 都蘭共學堂官方網站：https://dulanway.org/</p></div>
           <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
+            <div class="flex flex-wrap gap-2"><span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭慢活</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#四季八里自然莊園</span>
-<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span>
-            </div>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span></div>
             <button onclick="copyArticleLink('post-2026-12-02-en-0919')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C86D51] hover:text-[#1E3F33] bg-[#F9F6F0] px-3.5 py-2 rounded-full border border-[#C86D51]/20 transition cursor-pointer">
               <i class="fa-solid fa-link"></i> 複製文章連結
             </button>
@@ -346,39 +287,26 @@
         <article id="post-2026-12-02-2" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="無糖冷凍西洋橄欖 大家早安，我是阿鐘！ 昨天才剛收成了一大籮西洋橄欖，沒想到夜裡一陣風吹過，今早樹下又灑落了一地翠綠。看著這些大自然的饋贈，阿鐘使出省力又順手的「智慧採收法」，三兩下就把落果通通收進鍋裡，一點兒也不浪費。 以往處理橄欖，總習慣加糖或蜂蜜醃漬；但這回我們決定走極簡路線，只將橄欖簡單燙熟、細心去籽，不加任何糖與蜂蜜，直接裝袋送進冷凍庫保存。把果實最純粹的酸香原味鎖在冰霜裡，日後無論要入菜、打精力湯或泡茶，隨時都能輕鬆取用。 順應風的節奏撿拾落果，再用減法留住食物的本真，這大概就是莊園生活裡最踏實的智慧了。 你家冰箱裡，是不是也藏著幾樣自己動手保存的季節美味呢？歡迎在留言區跟阿鐘分享喔！ 生活小事 都蘭慢活 四季八里自然莊園 都蘭共學堂 生活的藝術">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] text-xs font-bold">
-              <span>🌿 生活小事・都蘭慢活隨筆</span>
-              <span>｜</span>
-              <time datetime="2026-12-02">2026-12-02</time>
+              <span>🌿 生活小事・都蘭慢活隨筆</span><span>｜</span><time datetime="2026-12-02">2026-12-02</time>
             </div>
             <span class="text-xs text-gray-400 font-medium">✍️ 作者：阿鐘（陳豊鍾）</span>
           </div>
-
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] leading-snug mb-6">
             <a href="#post-2026-12-02-2" class="hover:text-[#C86D51] transition">無糖冷凍西洋橄欖</a>
           </h2>
-
-          
-            <div class="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-12-02_無糖冷凍西洋橄欖_1.jpg" alt="無糖冷凍西洋橄欖" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
-<div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-12-02_無糖冷凍西洋橄欖_2.jpg" alt="無糖冷凍西洋橄欖" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
-            </div>
-
-          <div class="prose max-w-none mt-2">
-            <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家早安，我是阿鐘！</p>
+          <div class="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4"><div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-12-02_無糖冷凍西洋橄欖_1.jpg" alt="無糖冷凍西洋橄欖" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
+<div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-12-02_無糖冷凍西洋橄欖_2.jpg" alt="無糖冷凍西洋橄欖" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div></div>
+          <div class="prose max-w-none mt-2"><p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家早安，我是阿鐘！</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">昨天才剛收成了一大籮西洋橄欖，沒想到夜裡一陣風吹過，今早樹下又灑落了一地翠綠。看著這些大自然的饋贈，阿鐘使出省力又順手的「智慧採收法」，三兩下就把落果通通收進鍋裡，一點兒也不浪費。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">以往處理橄欖，總習慣加糖或蜂蜜醃漬；但這回我們決定走極簡路線，只將橄欖簡單燙熟、細心去籽，不加任何糖與蜂蜜，直接裝袋送進冷凍庫保存。把果實最純粹的酸香原味鎖在冰霜裡，日後無論要入菜、打精力湯或泡茶，隨時都能輕鬆取用。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">順應風的節奏撿拾落果，再用減法留住食物的本真，這大概就是莊園生活裡最踏實的智慧了。</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">你家冰箱裡，是不是也藏著幾樣自己動手保存的季節美味呢？歡迎在留言區跟阿鐘分享喔！</p>
-          </div>
-
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">你家冰箱裡，是不是也藏著幾樣自己動手保存的季節美味呢？歡迎在留言區跟阿鐘分享喔！</p></div>
           <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
+            <div class="flex flex-wrap gap-2"><span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭慢活</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#四季八里自然莊園</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭共學堂</span>
-<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span>
-            </div>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span></div>
             <button onclick="copyArticleLink('post-2026-12-02-2')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C86D51] hover:text-[#1E3F33] bg-[#F9F6F0] px-3.5 py-2 rounded-full border border-[#C86D51]/20 transition cursor-pointer">
               <i class="fa-solid fa-link"></i> 複製文章連結
             </button>
@@ -389,38 +317,28 @@
         <article id="post-2026-12-02" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="用ai種菜的方法 大家早安，我是阿鐘！ 以前在菜圃裡種菜，總得靠經驗慢慢摸索，如今在都蘭過日子，我多了一位隨傳隨到的「ai 農夫顧問」。清晨在廚房切完香菜，手裡剩下一把五公分長的根莖，主根幾乎被拔除了，我不確定這樣還能不能重新種活，隨手拍了張照片問問 ai。 沒想到 ai 立刻化身貼身園藝教練，一眼就看出莖基部的生長點還完好無缺，接著像老友叮嚀般提醒我：水位只要淹過根鬚一公分就好，別泡爛了嫩莖，放在陰涼通風處每天換水，等一週後冒出白根就能下土。 科技未必都是冷冰冰的，當它走進菜圃與廚房，便成了最懂生活的隨身錦囊。用手機拍張照，就能替餐桌邊角料找到重生的門路，這大概就是現代版「用 ai 種菜」最可愛的樂趣吧。 你最近也曾用 ai 幫你解決過哪些生活或種植上的小難題嗎？ 生活小事 都蘭慢活 四季八里自然莊園 都蘭共學堂 生活的藝術">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] text-xs font-bold">
-              <span>🌿 生活小事・都蘭慢活隨筆</span>
-              <span>｜</span>
-              <time datetime="2026-12-02">2026-12-02</time>
+              <span>🌿 生活小事・都蘭慢活隨筆</span><span>｜</span><time datetime="2026-12-02">2026-12-02</time>
             </div>
             <span class="text-xs text-gray-400 font-medium">✍️ 作者：阿鐘（陳豊鍾）</span>
           </div>
-
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] leading-snug mb-6">
             <a href="#post-2026-12-02" class="hover:text-[#C86D51] transition">用AI種菜的方法</a>
           </h2>
-
           
             <div class="mb-6 overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]">
               <img src="images/2026-12-02_用AI種菜的方法_1.jpg" alt="用AI種菜的方法" class="w-full max-h-[520px] object-cover hover:scale-[1.01] transition duration-500" loading="lazy">
             </div>
-
-          <div class="prose max-w-none mt-2">
-            <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家早安，我是阿鐘！</p>
+          <div class="prose max-w-none mt-2"><p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家早安，我是阿鐘！</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">以前在菜圃裡種菜，總得靠經驗慢慢摸索，如今在都蘭過日子，我多了一位隨傳隨到的「AI 農夫顧問」。清晨在廚房切完香菜，手裡剩下一把五公分長的根莖，主根幾乎被拔除了，我不確定這樣還能不能重新種活，隨手拍了張照片問問 AI。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">沒想到 AI 立刻化身貼身園藝教練，一眼就看出莖基部的生長點還完好無缺，接著像老友叮嚀般提醒我：水位只要淹過根鬚一公分就好，別泡爛了嫩莖，放在陰涼通風處每天換水，等一週後冒出白根就能下土。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">科技未必都是冷冰冰的，當它走進菜圃與廚房，便成了最懂生活的隨身錦囊。用手機拍張照，就能替餐桌邊角料找到重生的門路，這大概就是現代版「用 AI 種菜」最可愛的樂趣吧。</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">你最近也曾用 AI 幫你解決過哪些生活或種植上的小難題嗎？</p>
-          </div>
-
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">你最近也曾用 AI 幫你解決過哪些生活或種植上的小難題嗎？</p></div>
           <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
+            <div class="flex flex-wrap gap-2"><span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭慢活</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#四季八里自然莊園</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭共學堂</span>
-<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span>
-            </div>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span></div>
             <button onclick="copyArticleLink('post-2026-12-02')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C86D51] hover:text-[#1E3F33] bg-[#F9F6F0] px-3.5 py-2 rounded-full border border-[#C86D51]/20 transition cursor-pointer">
               <i class="fa-solid fa-link"></i> 複製文章連結
             </button>
@@ -431,26 +349,17 @@
         <article id="post-2026-11-30-en-0916" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="英文練習｜12月1日啟動英語課程學習重要公告與三大line入口總整合 📣【都蘭共學堂｜重要公告：12月1日正式啟動「英語課程學習」！】 大家早安，我是阿鐘！明天 12 月 1 日起，我們為期 30 天的「啟動大腦新迴路：小習慣 × google gemini × 快樂學英文 × 線上靜心」免費線上共學就要正式啟動了！為了讓大家全心投入這場三天學會開口、七天養成好習慣的生命實驗，請夥伴們留意以下兩項重要變動與三大 line 共學入口指引： ━━━━━━━━━━━━━━━━━━ 📌 一、12月1日起兩大重要變動 ━━━━━━━━━━━━━━━━━━ 1️⃣ 【打卡歸零、重新累計】： 12 月 1 日起，所有夥伴先前的打卡次數將統一「歸零重新計算」！讓大家站在同一個全新起跑點，完整記錄這 30 天英語小習慣的每一分成長與奧修禪卡祝福。 2️⃣ 【暫停非英文學習的文章】： 整個 12 月份共學期間，我們將暫停發布非英文學習類的一般文章，全神貫注於每日英語微練習、大腦重塑與開口破冰，不分散大家的注意力！ ━━━━━━━━━━━━━━━━━━ 📲 二、line 共學堂三大入口（請依您的習慣自由選擇） ━━━━━━━━━━━━━━━━━━ 1️⃣ 【line 官方帳號（官網）：都蘭共學堂小習慣】 👉 加入網址：https://line.me/r/ti/p/@050qooge （或搜尋 id：@050qooge） • 適合對象：不喜歡個人資訊或對話公開的夥伴，可採用這個 1 對 1 專屬入口。 • 提供服務：個人私密打卡、ai 學伴詢問、抽取 79 張奧修禪卡祝福、查詢 day1～day30 每日英語課表等完整服務。 2️⃣ 【line 群組：打卡共學堂小習慣】 👉 加入網址：https://line.me/r/ti/g/vggfkygvsw • 適合對象：喜歡夥伴同行、公開交流與互相打氣的夥伴。 • 提供服務：公開的共學資訊，詢問相關事項大家都能看到、互相交流支持！同樣內建「打卡、詢問、奧修禪卡服務、day1～day30 課表查詢」（功能與 line 官網完全相同），且每晚 20:30 英語角色扮演共學（2026/12/6 起改為預約制，須事先預約，若無預約則不上線）與 20:55 線上靜心都在此群組通話舉行！ 3️⃣ 【line 開放社群：都蘭共學堂】 👉 加入網址：https://line.me/ti/g2/-wqg7m__gxjrrtv59ejyxdmzrjqyybdyjem91a （🔑 入群密碼：dulan） • 適合對象：喜歡自由分享生活點滴與多元話題的夥伴。 • 提供服務：任何張貼分享都 ok！（⚠️ 溫馨提醒：若張貼內容違背善良風俗或涉及敏感個人資訊，line 公司系統將會自動移除張貼）。 ━━━━━━━━━━━━━━━━━━ 🌐 三、最後的總整合：都蘭共學堂官方網站 ━━━━━━━━━━━━━━━━━━ 👉 官方網站總入口：https://dulanway.org 👉 12月英語共學專區：https://dulanway.org/december/ 👉 官網部落格典藏：https://dulanway.org/blog/ • 雲端永久典藏：都蘭共學堂網站（dulanway.org）會完整收集並儲存所有張貼的學習資料與活動紀錄，全數安全儲存於 github 雲端。 • 專屬永久網頁：每一個在都蘭共學堂舉辦的課程與活動，我們都會為它設計個別的「永久性專屬網頁」，詳細介紹活動內容、指導老師與專業專長，成為大家隨時可以回頭查閱的數位知識寶庫！ 讓我們一起在 12 月 1 日早晨，打開系統、邁出第一步，啟動大腦新迴路！ 都蘭共學堂 12月英語共學 啟動大腦新迴路 小習慣學英文 打卡歸零重新累計 dulanway">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] text-xs font-bold">
-              <span>🌿 生活小事・都蘭慢活隨筆</span>
-              <span>｜</span>
-              <time datetime="2026-11-30">2026-11-30</time>
+              <span>🌿 生活小事・都蘭慢活隨筆</span><span>｜</span><time datetime="2026-11-30">2026-11-30</time>
             </div>
             <span class="text-xs text-gray-400 font-medium">✍️ 作者：阿鐘（陳豊鍾）</span>
           </div>
-
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] leading-snug mb-6">
             <a href="#post-2026-11-30-en-0916" class="hover:text-[#C86D51] transition">英文練習｜12月1日啟動英語課程學習重要公告與三大LINE入口總整合</a>
           </h2>
-
-          
-            <div class="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-30_英文練習12月1日啟動英語課程學習重_1.jpg" alt="英文練習｜12月1日啟動英語課程學習重要公告與三大LINE入口總整合" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
+          <div class="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4"><div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-30_英文練習12月1日啟動英語課程學習重_1.jpg" alt="英文練習｜12月1日啟動英語課程學習重要公告與三大LINE入口總整合" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
 <div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-30_英文練習12月1日啟動英語課程學習重_2.jpg" alt="英文練習｜12月1日啟動英語課程學習重要公告與三大LINE入口總整合" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
-<div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-30_英文練習12月1日啟動英語課程學習重_3.jpg" alt="英文練習｜12月1日啟動英語課程學習重要公告與三大LINE入口總整合" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
-            </div>
-
-          <div class="prose max-w-none mt-2">
-            <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">📣【都蘭共學堂｜重要公告：12月1日正式啟動「英語課程學習」！】</p>
+<div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-30_英文練習12月1日啟動英語課程學習重_3.jpg" alt="英文練習｜12月1日啟動英語課程學習重要公告與三大LINE入口總整合" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div></div>
+          <div class="prose max-w-none mt-2"><p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">📣【都蘭共學堂｜重要公告：12月1日正式啟動「英語課程學習」！】</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家早安，我是阿鐘！明天 12 月 1 日起，我們為期 30 天的「啟動大腦新迴路：小習慣 × Google Gemini × 快樂學英文 × 線上靜心」免費線上共學就要正式啟動了！為了讓大家全心投入這場三天學會開口、七天養成好習慣的生命實驗，請夥伴們留意以下兩項重要變動與三大 LINE 共學入口指引：</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">━━━━━━━━━━━━━━━━━━</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">📌 一、12月1日起兩大重要變動</p>
@@ -482,18 +391,14 @@
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">👉 官網部落格典藏：https://dulanway.org/blog/</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">• 雲端永久典藏：都蘭共學堂網站（dulanway.org）會完整收集並儲存所有張貼的學習資料與活動紀錄，全數安全儲存於 GitHub 雲端。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">• 專屬永久網頁：每一個在都蘭共學堂舉辦的課程與活動，我們都會為它設計個別的「永久性專屬網頁」，詳細介紹活動內容、指導老師與專業專長，成為大家隨時可以回頭查閱的數位知識寶庫！</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">讓我們一起在 12 月 1 日早晨，打開系統、邁出第一步，啟動大腦新迴路！</p>
-          </div>
-
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">讓我們一起在 12 月 1 日早晨，打開系統、邁出第一步，啟動大腦新迴路！</p></div>
           <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭共學堂</span>
+            <div class="flex flex-wrap gap-2"><span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭共學堂</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#12月英語共學</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#啟動大腦新迴路</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#小習慣學英文</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#打卡歸零重新累計</span>
-<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#dulanway</span>
-            </div>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#dulanway</span></div>
             <button onclick="copyArticleLink('post-2026-11-30-en-0916')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C86D51] hover:text-[#1E3F33] bg-[#F9F6F0] px-3.5 py-2 rounded-full border border-[#C86D51]/20 transition cursor-pointer">
               <i class="fa-solid fa-link"></i> 複製文章連結
             </button>
@@ -504,17 +409,13 @@
         <article id="post-2026-11-30" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="倒地鈴：平凡草叢裡的白色愛心 大家早安，我是阿鐘！今天在都蘭的小徑散步時，草叢邊掛著一顆顆綠油油的小燈籠，微風吹來輕輕晃動，像極了小時候吹漲的小氣球，又像隨時會響起清脆鈴聲的小鈴鐺。 這植物有個很有戲的名字，叫做「倒地鈴」。別看它現在外表圓滾滾、一臉無害的模樣，裡頭其實藏著一個只有時間才解得開的浪漫秘密。 等這層薄薄的綠色氣囊慢慢熟透、乾枯裂開後，裡頭會露出幾顆黑褐色的小種子，而每顆種子的正中央，都印著一顆清晰的白色小愛心。大自然真是位低調的魔術師，把最溫柔的記號，悄悄包進最樸實的草叢裡，不急著炫耀，只等有緣人停下腳步細看。 年輕時我們總愛追逐熱鬧與掌聲，到了這個年紀才慢慢懂得，生活裡最動人的風景，往往就像這顆倒地鈴一樣，外頭看著平淡無奇，掰開來卻全是滿滿的心意。 你最近在路邊或家附近，有沒有遇見什麼讓你會心一笑的小植物或小驚喜呢？歡迎留言跟阿鐘分享喔！ 生活小事 都蘭慢活 四季八里自然莊園 都蘭共學堂 生活的藝術">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] text-xs font-bold">
-              <span>🌿 生活小事・都蘭慢活隨筆</span>
-              <span>｜</span>
-              <time datetime="2026-11-30">2026-11-30</time>
+              <span>🌿 生活小事・都蘭慢活隨筆</span><span>｜</span><time datetime="2026-11-30">2026-11-30</time>
             </div>
             <span class="text-xs text-gray-400 font-medium">✍️ 作者：阿鐘（陳豊鍾）</span>
           </div>
-
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] leading-snug mb-6">
             <a href="#post-2026-11-30" class="hover:text-[#C86D51] transition">倒地鈴：平凡草叢裡的白色愛心</a>
           </h2>
-
           
             <div class="mb-6">
               <div class="relative w-full overflow-hidden rounded-2xl shadow-md border border-emerald-900/10 bg-black" style="padding-top: 56.25%;">
@@ -524,28 +425,19 @@
                 <span>🎬 《生活小事》YouTube 影音故事</span>
                 <a href="https://youtu.be/JWk9ixOSrSE" target="_blank" class="text-[#0D7377] hover:underline font-semibold">在 YouTube 開啟 ↗</a>
               </div>
-            </div>
-            <div class="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-30_倒地鈴平凡草叢裡的白色愛心_1.jpg" alt="倒地鈴：平凡草叢裡的白色愛心" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
-<div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-30_倒地鈴平凡草叢裡的白色愛心_2.jpg" alt="倒地鈴：平凡草叢裡的白色愛心" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
-            </div>
-
-          <div class="prose max-w-none mt-2">
-            <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家早安，我是阿鐘！今天在都蘭的小徑散步時，草叢邊掛著一顆顆綠油油的小燈籠，微風吹來輕輕晃動，像極了小時候吹漲的小氣球，又像隨時會響起清脆鈴聲的小鈴鐺。</p>
+            </div><div class="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4"><div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-30_倒地鈴平凡草叢裡的白色愛心_1.jpg" alt="倒地鈴：平凡草叢裡的白色愛心" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
+<div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-30_倒地鈴平凡草叢裡的白色愛心_2.jpg" alt="倒地鈴：平凡草叢裡的白色愛心" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div></div>
+          <div class="prose max-w-none mt-2"><p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家早安，我是阿鐘！今天在都蘭的小徑散步時，草叢邊掛著一顆顆綠油油的小燈籠，微風吹來輕輕晃動，像極了小時候吹漲的小氣球，又像隨時會響起清脆鈴聲的小鈴鐺。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">這植物有個很有戲的名字，叫做「倒地鈴」。別看它現在外表圓滾滾、一臉無害的模樣，裡頭其實藏著一個只有時間才解得開的浪漫秘密。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">等這層薄薄的綠色氣囊慢慢熟透、乾枯裂開後，裡頭會露出幾顆黑褐色的小種子，而每顆種子的正中央，都印著一顆清晰的白色小愛心。大自然真是位低調的魔術師，把最溫柔的記號，悄悄包進最樸實的草叢裡，不急著炫耀，只等有緣人停下腳步細看。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">年輕時我們總愛追逐熱鬧與掌聲，到了這個年紀才慢慢懂得，生活裡最動人的風景，往往就像這顆倒地鈴一樣，外頭看著平淡無奇，掰開來卻全是滿滿的心意。</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">你最近在路邊或家附近，有沒有遇見什麼讓你會心一笑的小植物或小驚喜呢？歡迎留言跟阿鐘分享喔！</p>
-          </div>
-
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">你最近在路邊或家附近，有沒有遇見什麼讓你會心一笑的小植物或小驚喜呢？歡迎留言跟阿鐘分享喔！</p></div>
           <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
+            <div class="flex flex-wrap gap-2"><span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭慢活</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#四季八里自然莊園</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭共學堂</span>
-<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span>
-            </div>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span></div>
             <button onclick="copyArticleLink('post-2026-11-30')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C86D51] hover:text-[#1E3F33] bg-[#F9F6F0] px-3.5 py-2 rounded-full border border-[#C86D51]/20 transition cursor-pointer">
               <i class="fa-solid fa-link"></i> 複製文章連結
             </button>
@@ -556,17 +448,13 @@
         <article id="post-2026-11-29-4" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="修剪日日春遇見夾竹桃天蛾 大家早安，我是阿鐘！ 清晨在莊園的院子裡修剪日日春，原本只是想替花草理個清爽的髮型，沒想到剪刀才剛舉起來，枝條上竟然趴著一個胖嘟嘟、綠油油的小東東。它那渾圓飽滿的身軀與葉片幾乎融為一體，若不是動了一動，還真差點被我當成肥美的嫩葉給一併修剪了。 湊近一瞧，這小傢伙身上還畫著一對藍白相間的大假眼，鼓起胸膛裝作一副小綠蛇的威武模樣，彷彿在對我說：「這叢日日春我包場了，請勿打擾！」原來它就是大名鼎鼎的夾竹桃天蛾幼蟲，正趁著化蛹前大快朵頤呢。 在都蘭過日子，連修剪花木都像在拆盲盒。既然它如此賞光，阿鐘便順勢放下剪刀，把這截枝條留給這位胖房客慢慢享用，權當作是莊園招待的一頓早午餐吧。 你在整理家裡盆栽時，也曾遇過這樣不請自來的可愛小房客嗎？ 生活小事 都蘭慢活 四季八里自然莊園 都蘭共學堂 生活的藝術">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] text-xs font-bold">
-              <span>🌿 生活小事・都蘭慢活隨筆</span>
-              <span>｜</span>
-              <time datetime="2026-11-29">2026-11-29</time>
+              <span>🌿 生活小事・都蘭慢活隨筆</span><span>｜</span><time datetime="2026-11-29">2026-11-29</time>
             </div>
             <span class="text-xs text-gray-400 font-medium">✍️ 作者：阿鐘（陳豊鍾）</span>
           </div>
-
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] leading-snug mb-6">
             <a href="#post-2026-11-29-4" class="hover:text-[#C86D51] transition">修剪日日春遇見夾竹桃天蛾</a>
           </h2>
-
           
             <div class="mb-6">
               <div class="relative w-full overflow-hidden rounded-2xl shadow-md border border-emerald-900/10 bg-black" style="padding-top: 56.25%;">
@@ -580,23 +468,17 @@
             <div class="mb-6 overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]">
               <img src="images/2026-11-29_修剪日日春遇見夾竹桃天蛾_1.jpg" alt="修剪日日春遇見夾竹桃天蛾" class="w-full max-h-[520px] object-cover hover:scale-[1.01] transition duration-500" loading="lazy">
             </div>
-
-          <div class="prose max-w-none mt-2">
-            <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家早安，我是阿鐘！</p>
+          <div class="prose max-w-none mt-2"><p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家早安，我是阿鐘！</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">清晨在莊園的院子裡修剪日日春，原本只是想替花草理個清爽的髮型，沒想到剪刀才剛舉起來，枝條上竟然趴著一個胖嘟嘟、綠油油的小東東。它那渾圓飽滿的身軀與葉片幾乎融為一體，若不是動了一動，還真差點被我當成肥美的嫩葉給一併修剪了。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">湊近一瞧，這小傢伙身上還畫著一對藍白相間的大假眼，鼓起胸膛裝作一副小綠蛇的威武模樣，彷彿在對我說：「這叢日日春我包場了，請勿打擾！」原來它就是大名鼎鼎的夾竹桃天蛾幼蟲，正趁著化蛹前大快朵頤呢。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">在都蘭過日子，連修剪花木都像在拆盲盒。既然它如此賞光，阿鐘便順勢放下剪刀，把這截枝條留給這位胖房客慢慢享用，權當作是莊園招待的一頓早午餐吧。</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">你在整理家裡盆栽時，也曾遇過這樣不請自來的可愛小房客嗎？</p>
-          </div>
-
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">你在整理家裡盆栽時，也曾遇過這樣不請自來的可愛小房客嗎？</p></div>
           <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
+            <div class="flex flex-wrap gap-2"><span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭慢活</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#四季八里自然莊園</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭共學堂</span>
-<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span>
-            </div>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span></div>
             <button onclick="copyArticleLink('post-2026-11-29-4')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C86D51] hover:text-[#1E3F33] bg-[#F9F6F0] px-3.5 py-2 rounded-full border border-[#C86D51]/20 transition cursor-pointer">
               <i class="fa-solid fa-link"></i> 複製文章連結
             </button>
@@ -607,17 +489,13 @@
         <article id="post-2026-11-29-3" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="跨越太平洋的溫柔祝福：在鳳凰城開出一朵療癒的花（無極園 serene guide） 大家早安，我是阿鐘！常看我文章的朋友都知道，我這個七十歲老頭子最近正拼命用小習慣學英文，為的就是明年要去美國看我的外孫們。今天清晨在都蘭泡茶時，我打開電腦，把一個對我來說意義很特別的網站——「無極園（serene guide）」，放進了我們都蘭共學堂的首頁裡。 說起這個「無極園」，裡面那兩位溫柔的療癒師不是別人，正是定居在美國亞利桑那州鳳凰城（phoenix）的家人：一位是孩子的媽——嚴招弟（judi yen），另一位則是我引以為傲的女兒——陳祈君（june kares）。 人活到七十歲，回頭看生命裡的緣分，真的會充滿感恩。走過人生大半輩子的風雨與生老病死，judi 在鳳凰城找到了她安頓身心的方式，成為認證的希塔療癒導師，為許多在生命轉折處迷惘的人，打造了一處可以安心停靠的港灣；而我的女兒祈君，在美國做了二十多年的軟體工程與團隊管理，居然把工程師「找bug、看透系統本質」的本事，結合了能量與經絡調理，幫許多外國朋友解開了困擾幾十年的老背痛與心結。 看著她們母女倆在太平洋的另一端，把人生的歷練與科學思維化作幫助別人的力量，我在都蘭的山海之間，心裡有著說不出的感動與驕傲。我們一家人，一個在台灣台東教大家用 ai 與大自然慢活，兩個在美國鳳凰城引領大家看見內在、釋放疼痛，雖然隔著半個地球，做的卻是同一件事——陪著大家活出自在的自己。 💡 無極園（serene guide）能為你帶來的三個禮物： 1️⃣ 傾聽身體與情緒的訊號：總覺得心裡卡卡的、明明很努力卻很疲累？那些都是身體在提醒我們該停下來整理自己了。 2️⃣ 科學與心靈的跨界整合：結合希塔療癒、普拉納療法、情緒密碼、身體密碼與靈氣療法，像幫心靈的老房子開窗通風，重塑健康的信念。 3️⃣ 跨國零距離的免費 30 分鐘體驗：不管你在台灣還是海外，都能直接線上預約 judi 或我女兒祈君（june）的免費 30 分鐘一對一體驗對話（中英文皆可）。 💬 【換你跟我分享】 看著家人與孩子活出自己的光彩，大概是人生下半場最棒的禮物了！你最近有沒有哪個時刻，也想給自己緊繃的身心放個假、找人好好聊一聊呢？歡迎在留言區跟阿鐘分享！👇 🌐 無極園官網：sereneguide.com 生活小事 無極園 sereneguide 鳳凰城 希塔療癒 情緒密碼 家人是最好的禮物 都蘭慢活 四季八里自然莊園 都蘭共學堂 生活的藝術">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] text-xs font-bold">
-              <span>🌿 生活小事・都蘭慢活隨筆</span>
-              <span>｜</span>
-              <time datetime="2026-11-29">2026-11-29</time>
+              <span>🌿 生活小事・都蘭慢活隨筆</span><span>｜</span><time datetime="2026-11-29">2026-11-29</time>
             </div>
             <span class="text-xs text-gray-400 font-medium">✍️ 作者：阿鐘（陳豊鍾）</span>
           </div>
-
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] leading-snug mb-6">
             <a href="#post-2026-11-29-3" class="hover:text-[#C86D51] transition">跨越太平洋的溫柔祝福：在鳳凰城開出一朵療癒的花（無極園 Serene Guide）</a>
           </h2>
-
           
             <div class="mb-6">
               <div class="relative w-full overflow-hidden rounded-2xl shadow-md border border-emerald-900/10 bg-black" style="padding-top: 56.25%;">
@@ -627,14 +505,9 @@
                 <span>🎬 《生活小事》YouTube 影音故事</span>
                 <a href="https://youtu.be/4wNd6t73mto" target="_blank" class="text-[#0D7377] hover:underline font-semibold">在 YouTube 開啟 ↗</a>
               </div>
-            </div>
-            <div class="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-29_跨越太平洋的溫柔祝福在鳳凰城開出一朵_1.jpg" alt="跨越太平洋的溫柔祝福：在鳳凰城開出一朵療癒的花（無極園 Serene Guide）" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
-<div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-29_跨越太平洋的溫柔祝福在鳳凰城開出一朵_2.jpg" alt="跨越太平洋的溫柔祝福：在鳳凰城開出一朵療癒的花（無極園 Serene Guide）" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
-            </div>
-
-          <div class="prose max-w-none mt-2">
-            <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家早安，我是阿鐘！常看我文章的朋友都知道，我這個七十歲老頭子最近正拼命用小習慣學英文，為的就是明年要去美國看我的外孫們。今天清晨在都蘭泡茶時，我打開電腦，把一個對我來說意義很特別的網站——「無極園（Serene Guide）」，放進了我們都蘭共學堂的首頁裡。</p>
+            </div><div class="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4"><div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-29_跨越太平洋的溫柔祝福在鳳凰城開出一朵_1.jpg" alt="跨越太平洋的溫柔祝福：在鳳凰城開出一朵療癒的花（無極園 Serene Guide）" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
+<div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-29_跨越太平洋的溫柔祝福在鳳凰城開出一朵_2.jpg" alt="跨越太平洋的溫柔祝福：在鳳凰城開出一朵療癒的花（無極園 Serene Guide）" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div></div>
+          <div class="prose max-w-none mt-2"><p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家早安，我是阿鐘！常看我文章的朋友都知道，我這個七十歲老頭子最近正拼命用小習慣學英文，為的就是明年要去美國看我的外孫們。今天清晨在都蘭泡茶時，我打開電腦，把一個對我來說意義很特別的網站——「無極園（Serene Guide）」，放進了我們都蘭共學堂的首頁裡。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">說起這個「無極園」，裡面那兩位溫柔的療癒師不是別人，正是定居在美國亞利桑那州鳳凰城（Phoenix）的家人：一位是孩子的媽——嚴招弟（Judi Yen），另一位則是我引以為傲的女兒——陳祈君（June Kares）。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">人活到七十歲，回頭看生命裡的緣分，真的會充滿感恩。走過人生大半輩子的風雨與生老病死，Judi 在鳳凰城找到了她安頓身心的方式，成為認證的希塔療癒導師，為許多在生命轉折處迷惘的人，打造了一處可以安心停靠的港灣；而我的女兒祈君，在美國做了二十多年的軟體工程與團隊管理，居然把工程師「找Bug、看透系統本質」的本事，結合了能量與經絡調理，幫許多外國朋友解開了困擾幾十年的老背痛與心結。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">看著她們母女倆在太平洋的另一端，把人生的歷練與科學思維化作幫助別人的力量，我在都蘭的山海之間，心裡有著說不出的感動與驕傲。我們一家人，一個在台灣台東教大家用 AI 與大自然慢活，兩個在美國鳳凰城引領大家看見內在、釋放疼痛，雖然隔著半個地球，做的卻是同一件事——陪著大家活出自在的自己。</p>
@@ -644,12 +517,9 @@
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">3️⃣ 跨國零距離的免費 30 分鐘體驗：不管你在台灣還是海外，都能直接線上預約 Judi 或我女兒祈君（June）的免費 30 分鐘一對一體驗對話（中英文皆可）。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">💬 【換你跟我分享】</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">看著家人與孩子活出自己的光彩，大概是人生下半場最棒的禮物了！你最近有沒有哪個時刻，也想給自己緊繃的身心放個假、找人好好聊一聊呢？歡迎在留言區跟阿鐘分享！👇</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">🌐 無極園官網：sereneguide.com</p>
-          </div>
-
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">🌐 無極園官網：sereneguide.com</p></div>
           <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
+            <div class="flex flex-wrap gap-2"><span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#無極園</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#SereneGuide</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#鳳凰城</span>
@@ -659,8 +529,7 @@
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭慢活</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#四季八里自然莊園</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭共學堂</span>
-<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span>
-            </div>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span></div>
             <button onclick="copyArticleLink('post-2026-11-29-3')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C86D51] hover:text-[#1E3F33] bg-[#F9F6F0] px-3.5 py-2 rounded-full border border-[#C86D51]/20 transition cursor-pointer">
               <i class="fa-solid fa-link"></i> 複製文章連結
             </button>
@@ -671,17 +540,13 @@
         <article id="post-2026-11-29-2" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="山珠豆：晨間散步的害羞邂逅 大家早安，我是阿鐘！今天在都蘭散步，看見一朵沾滿露珠的淡紫色小花，忍不住笑了出來，心想這模樣怎麼看都有點像人體器官，突然覺得自己這把年紀還保有這麼「色色」又活潑的聯想力，實在挺可愛的。 大自然本來就是孕育生命的舞台，花朵的結構原本就肩負著繁衍與吸引訪客的任務，只是人類的眼睛總愛在草木之間找尋熟悉的影子。看穿這一點，反而覺得日常散步多了幾分輕鬆與幽默，不必太正經，笑一笑就過去了。 你今天在散步或喝茶時，有沒有也遇見什麼讓人會心一笑的小畫面呢？ 生活小事 都蘭慢活 四季八里自然莊園 都蘭共學堂 生活的藝術">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] text-xs font-bold">
-              <span>🌿 生活小事・都蘭慢活隨筆</span>
-              <span>｜</span>
-              <time datetime="2026-11-29">2026-11-29</time>
+              <span>🌿 生活小事・都蘭慢活隨筆</span><span>｜</span><time datetime="2026-11-29">2026-11-29</time>
             </div>
             <span class="text-xs text-gray-400 font-medium">✍️ 作者：阿鐘（陳豊鍾）</span>
           </div>
-
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] leading-snug mb-6">
             <a href="#post-2026-11-29-2" class="hover:text-[#C86D51] transition">山珠豆：晨間散步的害羞邂逅</a>
           </h2>
-
           
             <div class="mb-6">
               <div class="relative w-full overflow-hidden rounded-2xl shadow-md border border-emerald-900/10 bg-black" style="padding-top: 56.25%;">
@@ -695,21 +560,15 @@
             <div class="mb-6 overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]">
               <img src="images/2026-11-29_山珠豆晨間散步的害羞邂逅_1.jpg" alt="山珠豆：晨間散步的害羞邂逅" class="w-full max-h-[520px] object-cover hover:scale-[1.01] transition duration-500" loading="lazy">
             </div>
-
-          <div class="prose max-w-none mt-2">
-            <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家早安，我是阿鐘！今天在都蘭散步，看見一朵沾滿露珠的淡紫色小花，忍不住笑了出來，心想這模樣怎麼看都有點像人體器官，突然覺得自己這把年紀還保有這麼「色色」又活潑的聯想力，實在挺可愛的。</p>
+          <div class="prose max-w-none mt-2"><p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家早安，我是阿鐘！今天在都蘭散步，看見一朵沾滿露珠的淡紫色小花，忍不住笑了出來，心想這模樣怎麼看都有點像人體器官，突然覺得自己這把年紀還保有這麼「色色」又活潑的聯想力，實在挺可愛的。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大自然本來就是孕育生命的舞台，花朵的結構原本就肩負著繁衍與吸引訪客的任務，只是人類的眼睛總愛在草木之間找尋熟悉的影子。看穿這一點，反而覺得日常散步多了幾分輕鬆與幽默，不必太正經，笑一笑就過去了。</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">你今天在散步或喝茶時，有沒有也遇見什麼讓人會心一笑的小畫面呢？</p>
-          </div>
-
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">你今天在散步或喝茶時，有沒有也遇見什麼讓人會心一笑的小畫面呢？</p></div>
           <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
+            <div class="flex flex-wrap gap-2"><span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭慢活</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#四季八里自然莊園</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭共學堂</span>
-<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span>
-            </div>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span></div>
             <button onclick="copyArticleLink('post-2026-11-29-2')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C86D51] hover:text-[#1E3F33] bg-[#F9F6F0] px-3.5 py-2 rounded-full border border-[#C86D51]/20 transition cursor-pointer">
               <i class="fa-solid fa-link"></i> 複製文章連結
             </button>
@@ -720,17 +579,13 @@
         <article id="post-2026-11-29-1" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="偷走絕妙靈感的都蘭燕子 大家早安，我是阿鐘！今天一早散步到都蘭巴釐溪出海口的海邊，海風輕輕吹過，幾隻燕子就在溪水與海浪交會的上空忽高忽低地飛舞。牠們張開翅膀貼著水面滑行，模樣輕巧得像是在大口吸收太平洋的朝氣與清風。 仔細一瞧才發現，燕子哪裡只是在看海，牠們忙著在空中捕食隨風飛舞的小蟲，順便把整片山海交界的開闊一併吞進肚子裡。這讓我想起自己剛才沿著巴釐溪走過來時，腦袋裡本來閃過一個絕妙的靈感，結果看燕子看得出了神，轉眼間就把想說的話忘得一乾二淨。 人到了一定年紀，記性偶爾像溪口海邊的燕子一樣飛走抓不回來，倒也不是什麼壞事。與其整天焦慮自己吸收了多少大道理，不如學學眼前的燕子，把都蘭的溪聲、海風和這份悠閒好好收進心底，這便是生活最真實的滋味了。 今天早晨，你家附近也迎來什麼可愛的小訪客，或是讓你會心一笑的小事嗎？歡迎在底下留言跟阿鐘分享喔！ 生活小事 都蘭慢活 四季八里自然莊園 都蘭共學堂 生活的藝術">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] text-xs font-bold">
-              <span>🌿 生活小事・都蘭慢活隨筆</span>
-              <span>｜</span>
-              <time datetime="2026-11-29">2026-11-29</time>
+              <span>🌿 生活小事・都蘭慢活隨筆</span><span>｜</span><time datetime="2026-11-29">2026-11-29</time>
             </div>
             <span class="text-xs text-gray-400 font-medium">✍️ 作者：阿鐘（陳豊鍾）</span>
           </div>
-
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] leading-snug mb-6">
             <a href="#post-2026-11-29-1" class="hover:text-[#C86D51] transition">偷走絕妙靈感的都蘭燕子</a>
           </h2>
-
           
             <div class="mb-6">
               <div class="relative w-full overflow-hidden rounded-2xl shadow-md border border-emerald-900/10 bg-black" style="padding-top: 56.25%;">
@@ -740,28 +595,19 @@
                 <span>🎬 《生活小事》YouTube 影音故事</span>
                 <a href="https://youtu.be/mzPyMyoKsE0" target="_blank" class="text-[#0D7377] hover:underline font-semibold">在 YouTube 開啟 ↗</a>
               </div>
-            </div>
-            <div class="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-29_偷走絕妙靈感的都蘭燕子_1.jpg" alt="偷走絕妙靈感的都蘭燕子" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
+            </div><div class="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4"><div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-29_偷走絕妙靈感的都蘭燕子_1.jpg" alt="偷走絕妙靈感的都蘭燕子" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
 <div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-29_偷走絕妙靈感的都蘭燕子_2.jpg" alt="偷走絕妙靈感的都蘭燕子" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
-<div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-29_偷走絕妙靈感的都蘭燕子_3.jpg" alt="偷走絕妙靈感的都蘭燕子" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
-            </div>
-
-          <div class="prose max-w-none mt-2">
-            <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家早安，我是阿鐘！今天一早散步到都蘭巴釐溪出海口的海邊，海風輕輕吹過，幾隻燕子就在溪水與海浪交會的上空忽高忽低地飛舞。牠們張開翅膀貼著水面滑行，模樣輕巧得像是在大口吸收太平洋的朝氣與清風。</p>
+<div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-29_偷走絕妙靈感的都蘭燕子_3.jpg" alt="偷走絕妙靈感的都蘭燕子" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div></div>
+          <div class="prose max-w-none mt-2"><p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家早安，我是阿鐘！今天一早散步到都蘭巴釐溪出海口的海邊，海風輕輕吹過，幾隻燕子就在溪水與海浪交會的上空忽高忽低地飛舞。牠們張開翅膀貼著水面滑行，模樣輕巧得像是在大口吸收太平洋的朝氣與清風。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">仔細一瞧才發現，燕子哪裡只是在看海，牠們忙著在空中捕食隨風飛舞的小蟲，順便把整片山海交界的開闊一併吞進肚子裡。這讓我想起自己剛才沿著巴釐溪走過來時，腦袋裡本來閃過一個絕妙的靈感，結果看燕子看得出了神，轉眼間就把想說的話忘得一乾二淨。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">人到了一定年紀，記性偶爾像溪口海邊的燕子一樣飛走抓不回來，倒也不是什麼壞事。與其整天焦慮自己吸收了多少大道理，不如學學眼前的燕子，把都蘭的溪聲、海風和這份悠閒好好收進心底，這便是生活最真實的滋味了。</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">今天早晨，你家附近也迎來什麼可愛的小訪客，或是讓你會心一笑的小事嗎？歡迎在底下留言跟阿鐘分享喔！</p>
-          </div>
-
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">今天早晨，你家附近也迎來什麼可愛的小訪客，或是讓你會心一笑的小事嗎？歡迎在底下留言跟阿鐘分享喔！</p></div>
           <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
+            <div class="flex flex-wrap gap-2"><span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭慢活</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#四季八里自然莊園</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭共學堂</span>
-<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span>
-            </div>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span></div>
             <button onclick="copyArticleLink('post-2026-11-29-1')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C86D51] hover:text-[#1E3F33] bg-[#F9F6F0] px-3.5 py-2 rounded-full border border-[#C86D51]/20 transition cursor-pointer">
               <i class="fa-solid fa-link"></i> 複製文章連結
             </button>
@@ -772,17 +618,13 @@
         <article id="post-2026-11-28" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="70歲那年，石頭教我的一堂課 大家早安，我是阿鐘！清晨在都蘭散步時，路邊一塊灰撲撲的大石頭上，竟悄悄冒出了三片嫩綠的紅瓜葉子。它還沒開花，也沒急著結果，就只是舒展著這三片綠意，在微涼的晨風裡輕輕晃動。 人到了七十歲，有時還是免不了性子急，看什麼都想立刻見到花開結果。盯著石縫裡這三片小小的綠葉，不禁莞爾一笑，原來大自然從不趕進度，扎穩根、長好葉子，本身就是一件頂快樂的事。 生活裡的許多滋味，往往不在最後的盛開，而在這一點一滴冒出新綠的過程。今天不妨也放慢腳步，好好欣賞自己眼下長出的那三片小綠葉吧！ 你最近在散步或生活裡，有沒有發現什麼剛冒出頭的小綠意呢？歡迎在留言區跟阿鐘分享！ 生活小事 都蘭慢活 四季八里自然莊園 都蘭共學堂 生活的藝術">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] text-xs font-bold">
-              <span>🌿 生活小事・都蘭慢活隨筆</span>
-              <span>｜</span>
-              <time datetime="2026-11-28">2026-11-28</time>
+              <span>🌿 生活小事・都蘭慢活隨筆</span><span>｜</span><time datetime="2026-11-28">2026-11-28</time>
             </div>
             <span class="text-xs text-gray-400 font-medium">✍️ 作者：阿鐘（陳豊鍾）</span>
           </div>
-
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] leading-snug mb-6">
             <a href="#post-2026-11-28" class="hover:text-[#C86D51] transition">70歲那年，石頭教我的一堂課</a>
           </h2>
-
           
             <div class="mb-6">
               <div class="relative w-full overflow-hidden rounded-2xl shadow-md border border-emerald-900/10 bg-black" style="padding-top: 56.25%;">
@@ -792,27 +634,18 @@
                 <span>🎬 《生活小事》YouTube 影音故事</span>
                 <a href="https://youtu.be/Zm_LAXS3shQ" target="_blank" class="text-[#0D7377] hover:underline font-semibold">在 YouTube 開啟 ↗</a>
               </div>
-            </div>
-            <div class="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-28_70歲那年石頭教我的一堂課_1.jpg" alt="70歲那年，石頭教我的一堂課" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
-<div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-28_70歲那年石頭教我的一堂課_2.jpg" alt="70歲那年，石頭教我的一堂課" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
-            </div>
-
-          <div class="prose max-w-none mt-2">
-            <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家早安，我是阿鐘！清晨在都蘭散步時，路邊一塊灰撲撲的大石頭上，竟悄悄冒出了三片嫩綠的紅瓜葉子。它還沒開花，也沒急著結果，就只是舒展著這三片綠意，在微涼的晨風裡輕輕晃動。</p>
+            </div><div class="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4"><div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-28_70歲那年石頭教我的一堂課_1.jpg" alt="70歲那年，石頭教我的一堂課" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
+<div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-28_70歲那年石頭教我的一堂課_2.jpg" alt="70歲那年，石頭教我的一堂課" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div></div>
+          <div class="prose max-w-none mt-2"><p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家早安，我是阿鐘！清晨在都蘭散步時，路邊一塊灰撲撲的大石頭上，竟悄悄冒出了三片嫩綠的紅瓜葉子。它還沒開花，也沒急著結果，就只是舒展著這三片綠意，在微涼的晨風裡輕輕晃動。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">人到了七十歲，有時還是免不了性子急，看什麼都想立刻見到花開結果。盯著石縫裡這三片小小的綠葉，不禁莞爾一笑，原來大自然從不趕進度，扎穩根、長好葉子，本身就是一件頂快樂的事。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">生活裡的許多滋味，往往不在最後的盛開，而在這一點一滴冒出新綠的過程。今天不妨也放慢腳步，好好欣賞自己眼下長出的那三片小綠葉吧！</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">你最近在散步或生活裡，有沒有發現什麼剛冒出頭的小綠意呢？歡迎在留言區跟阿鐘分享！</p>
-          </div>
-
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">你最近在散步或生活裡，有沒有發現什麼剛冒出頭的小綠意呢？歡迎在留言區跟阿鐘分享！</p></div>
           <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
+            <div class="flex flex-wrap gap-2"><span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭慢活</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#四季八里自然莊園</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭共學堂</span>
-<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span>
-            </div>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span></div>
             <button onclick="copyArticleLink('post-2026-11-28')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C86D51] hover:text-[#1E3F33] bg-[#F9F6F0] px-3.5 py-2 rounded-full border border-[#C86D51]/20 transition cursor-pointer">
               <i class="fa-solid fa-link"></i> 複製文章連結
             </button>
@@ -823,25 +656,16 @@
         <article id="dulanshan-2026-12-06" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="12/06 都蘭山定點觀察年度壓軸預告：走上迎風稜線（不進三角點）× 探訪盛開中的「都蘭山金石榴」 十一月初因為山區天氣不好，我們的都蘭山定點觀察不得不取消，也沒能到達三角點。經過一個月的風雨洗禮與休養，十二月的都蘭山空氣格外清朗，這個週日（12月6日）年度壓軸場，我們不趕三角點的長程路，而是恢復輕鬆深度的步伐——只走到「迎風稜線」（不前往三角點），把時間留給山林裡最美的風景！ 🌺 現在，正是「都蘭山金石榴」盛開的季節！ 這趟走上迎風稜線最讓人期待的重頭戲，就是去探訪以「都蘭山」命名的台灣特有珍稀植物——「都蘭山金石榴」（bredia dulanensis）。它只生長在迎風稜線雲霧繚繞的矮林與岩壁下，現在正值盛開花期，粉紅色的花瓣襯著金黃色花藥，在翠綠的苔蘚霧林間顯得格外嬌豔動人。 🌱 12月6日（週日）活動與集合資訊： • 集合時間：上午 08:20 集合 ｜ 08:30 準時併車上山 • 集合地點：台東東河・郡界福安堂廣場（台11線 150.5k 土地公廟旁） • 觀察路線：步道口慢步至迎風稜線（本次只到稜線，不前往三角點） • 導覽領路：荒野保護協會台東分會・施炳霖老師 • 參與方式：完全免費・免事先報名（穿妥防滑雨鞋、備妥輕便午餐乾糧與 1000ml 飲水準時到場即可！） • 專屬活動網頁與裝備檢核表：https://dulanway.org/dulanshan/20261206/ 都蘭山定點觀察 都蘭山金石榴 都蘭山稜線 荒野保護協會台東分會 施炳霖老師 都蘭共學堂">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] text-xs font-bold">
-              <span>🌿 生活小事・都蘭慢活隨筆</span>
-              <span>｜</span>
-              <time datetime="2026-11-28">2026-11-28</time>
+              <span>🌿 生活小事・都蘭慢活隨筆</span><span>｜</span><time datetime="2026-11-28">2026-11-28</time>
             </div>
             <span class="text-xs text-gray-400 font-medium">✍️ 作者：阿鐘（陳豊鍾）</span>
           </div>
-
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] leading-snug mb-6">
             <a href="#dulanshan-2026-12-06" class="hover:text-[#C86D51] transition">12/06 都蘭山定點觀察年度壓軸預告：走上迎風稜線（不進三角點）× 探訪盛開中的「都蘭山金石榴」</a>
           </h2>
-
-          
-            <div class="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-28_1206都蘭山定點觀察年度壓軸預告走_1.jpg" alt="12/06 都蘭山定點觀察年度壓軸預告：走上迎風稜線（不進三角點）× 探訪盛開中的「都蘭山金石榴」" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
-<div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-28_1206都蘭山定點觀察年度壓軸預告走_2.jpg" alt="12/06 都蘭山定點觀察年度壓軸預告：走上迎風稜線（不進三角點）× 探訪盛開中的「都蘭山金石榴」" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
-            </div>
-
-          <div class="prose max-w-none mt-2">
-            <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">十一月初因為山區天氣不好，我們的都蘭山定點觀察不得不取消，也沒能到達三角點。經過一個月的風雨洗禮與休養，十二月的都蘭山空氣格外清朗，這個週日（12月6日）年度壓軸場，我們不趕三角點的長程路，而是恢復輕鬆深度的步伐——只走到「迎風稜線」（不前往三角點），把時間留給山林裡最美的風景！</p>
+          <div class="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4"><div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-28_1206都蘭山定點觀察年度壓軸預告走_1.jpg" alt="12/06 都蘭山定點觀察年度壓軸預告：走上迎風稜線（不進三角點）× 探訪盛開中的「都蘭山金石榴」" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div>
+<div class="overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]"><img src="images/2026-11-28_1206都蘭山定點觀察年度壓軸預告走_2.jpg" alt="12/06 都蘭山定點觀察年度壓軸預告：走上迎風稜線（不進三角點）× 探訪盛開中的「都蘭山金石榴」" class="w-full h-64 sm:h-72 object-cover hover:scale-[1.02] transition duration-500" loading="lazy"></div></div>
+          <div class="prose max-w-none mt-2"><p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">十一月初因為山區天氣不好，我們的都蘭山定點觀察不得不取消，也沒能到達三角點。經過一個月的風雨洗禮與休養，十二月的都蘭山空氣格外清朗，這個週日（12月6日）年度壓軸場，我們不趕三角點的長程路，而是恢復輕鬆深度的步伐——只走到「迎風稜線」（不前往三角點），把時間留給山林裡最美的風景！</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">🌺 現在，正是「都蘭山金石榴」盛開的季節！</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">這趟走上迎風稜線最讓人期待的重頭戲，就是去探訪以「都蘭山」命名的台灣特有珍稀植物——「都蘭山金石榴」（Bredia dulanensis）。它只生長在迎風稜線雲霧繚繞的矮林與岩壁下，現在正值盛開花期，粉紅色的花瓣襯著金黃色花藥，在翠綠的苔蘚霧林間顯得格外嬌豔動人。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">🌱 12月6日（週日）活動與集合資訊：</p>
@@ -850,18 +674,14 @@
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">• 觀察路線：步道口慢步至迎風稜線（本次只到稜線，不前往三角點）</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">• 導覽領路：荒野保護協會台東分會・施炳霖老師</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">• 參與方式：完全免費・免事先報名（穿妥防滑雨鞋、備妥輕便午餐乾糧與 1000ml 飲水準時到場即可！）</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">• 專屬活動網頁與裝備檢核表：https://dulanway.org/dulanshan/20261206/</p>
-          </div>
-
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">• 專屬活動網頁與裝備檢核表：https://dulanway.org/dulanshan/20261206/</p></div>
           <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭山定點觀察</span>
+            <div class="flex flex-wrap gap-2"><span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭山定點觀察</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭山金石榴</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭山稜線</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#荒野保護協會台東分會</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#施炳霖老師</span>
-<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭共學堂</span>
-            </div>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭共學堂</span></div>
             <button onclick="copyArticleLink('dulanshan-2026-12-06')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C86D51] hover:text-[#1E3F33] bg-[#F9F6F0] px-3.5 py-2 rounded-full border border-[#C86D51]/20 transition cursor-pointer">
               <i class="fa-solid fa-link"></i> 複製文章連結
             </button>
@@ -872,17 +692,13 @@
         <article id="post-2026-11-27" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="被晨露逼迫搬家的小蜘蛛 大家早安，我是阿鐘！ 今天早晨的都蘭天空灰濛濛的，少了陽光的催化，整個莊園彷彿按下了靜音鍵，連風吹過樹梢都顯得格外沉靜。我帶著我們家十五歲的老夥計邊境牧羊犬「小湖」出門散步，一人一狗在微涼的晨光裡慢慢晃蕩，倒也別有一番清幽。 散步經過菜園時，一抹小小的身影吸引了我的目光。是隻長得十分標緻的小蜘蛛！照理說，這類織網的蜘蛛平時總愛規規矩矩躲在網子底下守株待兔，偏偏今天晨露太重，網子下方凝結了一排晶瑩剔透的水珠，把牠的「地下室」全給佔滿了。 沒辦法，這位小房東只好委屈自己搬到網子上面來透透氣。看著牠站在水珠上頭一臉無奈又鎮定的模樣，我忍不住掏出手機幫牠拍了張照。生命就是這麼有趣，環境變了，換個位置照樣能安然自處。 你今天早上出門時，有沒有在路邊或陽台發現什麼可愛的小生物呢？歡迎在底下留言跟我分享喔！ 生活小事 都蘭慢活 四季八里自然莊園 都蘭共學堂 生活的藝術">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] text-xs font-bold">
-              <span>🌿 生活小事・都蘭慢活隨筆</span>
-              <span>｜</span>
-              <time datetime="2026-11-27">2026-11-27</time>
+              <span>🌿 生活小事・都蘭慢活隨筆</span><span>｜</span><time datetime="2026-11-27">2026-11-27</time>
             </div>
             <span class="text-xs text-gray-400 font-medium">✍️ 作者：阿鐘（陳豊鍾）</span>
           </div>
-
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] leading-snug mb-6">
             <a href="#post-2026-11-27" class="hover:text-[#C86D51] transition">被晨露逼迫搬家的小蜘蛛</a>
           </h2>
-
           
             <div class="mb-6">
               <div class="relative w-full overflow-hidden rounded-2xl shadow-md border border-emerald-900/10 bg-black" style="padding-top: 56.25%;">
@@ -896,23 +712,17 @@
             <div class="mb-6 overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]">
               <img src="images/2026-11-27_被晨露逼迫搬家的小蜘蛛_1.jpg" alt="被晨露逼迫搬家的小蜘蛛" class="w-full max-h-[520px] object-cover hover:scale-[1.01] transition duration-500" loading="lazy">
             </div>
-
-          <div class="prose max-w-none mt-2">
-            <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家早安，我是阿鐘！</p>
+          <div class="prose max-w-none mt-2"><p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家早安，我是阿鐘！</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">今天早晨的都蘭天空灰濛濛的，少了陽光的催化，整個莊園彷彿按下了靜音鍵，連風吹過樹梢都顯得格外沉靜。我帶著我們家十五歲的老夥計邊境牧羊犬「小湖」出門散步，一人一狗在微涼的晨光裡慢慢晃蕩，倒也別有一番清幽。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">散步經過菜園時，一抹小小的身影吸引了我的目光。是隻長得十分標緻的小蜘蛛！照理說，這類織網的蜘蛛平時總愛規規矩矩躲在網子底下守株待兔，偏偏今天晨露太重，網子下方凝結了一排晶瑩剔透的水珠，把牠的「地下室」全給佔滿了。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">沒辦法，這位小房東只好委屈自己搬到網子上面來透透氣。看著牠站在水珠上頭一臉無奈又鎮定的模樣，我忍不住掏出手機幫牠拍了張照。生命就是這麼有趣，環境變了，換個位置照樣能安然自處。</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">你今天早上出門時，有沒有在路邊或陽台發現什麼可愛的小生物呢？歡迎在底下留言跟我分享喔！</p>
-          </div>
-
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">你今天早上出門時，有沒有在路邊或陽台發現什麼可愛的小生物呢？歡迎在底下留言跟我分享喔！</p></div>
           <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
+            <div class="flex flex-wrap gap-2"><span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭慢活</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#四季八里自然莊園</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭共學堂</span>
-<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span>
-            </div>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span></div>
             <button onclick="copyArticleLink('post-2026-11-27')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C86D51] hover:text-[#1E3F33] bg-[#F9F6F0] px-3.5 py-2 rounded-full border border-[#C86D51]/20 transition cursor-pointer">
               <i class="fa-solid fa-link"></i> 複製文章連結
             </button>
@@ -923,24 +733,18 @@
         <article id="post-2026-11-26" class="blog-card bg-white rounded-3xl shadow-md hover:shadow-xl transition duration-300 border border-gray-100 overflow-hidden p-6 sm:p-10" data-search="遠從西伯利亞飛來的專屬模特兒：北紅尾鴝 大家晚安，我是阿鐘！ 這幾天迎來今年第三波寒流，暖冬的關係倒也沒冷到讓人打哆嗦，反倒是莊園欄杆上多了一位稀客——一隻遠從西伯利亞飛來避冬的「北紅尾鴝」。 說來也巧，早在兩年前的十一月我也曾遇過牠的同鄉，無奈當時手腳慢了半拍，照片拍得模模糊糊，只留下一團可愛的影子。沒想到今天這位小貴賓大方得很，乖乖停在欄杆上擺好姿勢，彷彿專程飛來幫我補考攝影學分似的。 💡 帶著星辰與磁場旅行的小生命 我們出門旅遊還得查手機、開導航、擔心迷路，這隻巴掌大的小鳥卻只憑著與生俱來的地球磁場感應與夜空星辰，就這樣跨海千里、準時赴約。 人類總愛把日子過得緊緊繃繃，倒不如學學這位小訪客，順著時節起飛，遇見好風景就停在欄杆上歇歇腳、曬曬太陽。 🌅 同在一片天空下的美好巧合 近距離看著牠靈動的眼神，心裡突然覺得很踏實。原來我們從來不是大自然的旁觀者，而是跟這群遠道而來的候鳥一樣，共享著同一陣海風、同一片冬陽，也共享著這份奇妙的生命連結。 願你今天也能偶遇一件讓你會心一笑的小驚喜！ 💬 【換你跟我分享】 你最近在散步或窗邊，有沒有遇見什麼可愛的小動物或大自然小驚喜呢？歡迎在下方留言跟我聊聊！👇 生活小事 北紅尾鴝 都蘭慢活 四季八里自然莊園 都蘭共學堂 生活的藝術">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
             <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1E3F33]/10 text-[#1E3F33] text-xs font-bold">
-              <span>🌿 生活小事・都蘭慢活隨筆</span>
-              <span>｜</span>
-              <time datetime="2026-11-26">2026-11-26</time>
+              <span>🌿 生活小事・都蘭慢活隨筆</span><span>｜</span><time datetime="2026-11-26">2026-11-26</time>
             </div>
             <span class="text-xs text-gray-400 font-medium">✍️ 作者：阿鐘（陳豊鍾）</span>
           </div>
-
           <h2 class="font-serif text-2xl sm:text-3xl font-bold text-[#1E3F33] leading-snug mb-6">
             <a href="#post-2026-11-26" class="hover:text-[#C86D51] transition">遠從西伯利亞飛來的專屬模特兒：北紅尾鴝</a>
           </h2>
-
           
             <div class="mb-6 overflow-hidden rounded-2xl shadow-sm border border-gray-100 bg-[#F9F6F0]">
               <img src="images/2026-11-26_遠從西伯利亞飛來的專屬模特兒北紅尾鴝_1.jpg" alt="遠從西伯利亞飛來的專屬模特兒：北紅尾鴝" class="w-full max-h-[520px] object-cover hover:scale-[1.01] transition duration-500" loading="lazy">
             </div>
-
-          <div class="prose max-w-none mt-2">
-            <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家晚安，我是阿鐘！</p>
+          <div class="prose max-w-none mt-2"><p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">大家晚安，我是阿鐘！</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">這幾天迎來今年第三波寒流，暖冬的關係倒也沒冷到讓人打哆嗦，反倒是莊園欄杆上多了一位稀客——一隻遠從西伯利亞飛來避冬的「北紅尾鴝」。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">說來也巧，早在兩年前的十一月我也曾遇過牠的同鄉，無奈當時手腳慢了半拍，照片拍得模模糊糊，只留下一團可愛的影子。沒想到今天這位小貴賓大方得很，乖乖停在欄杆上擺好姿勢，彷彿專程飛來幫我補考攝影學分似的。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">💡 帶著星辰與磁場旅行的小生命</p>
@@ -950,69 +754,17 @@
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">近距離看著牠靈動的眼神，心裡突然覺得很踏實。原來我們從來不是大自然的旁觀者，而是跟這群遠道而來的候鳥一樣，共享著同一陣海風、同一片冬陽，也共享著這份奇妙的生命連結。</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">願你今天也能偶遇一件讓你會心一笑的小驚喜！</p>
 <p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">💬 【換你跟我分享】</p>
-<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">你最近在散步或窗邊，有沒有遇見什麼可愛的小動物或大自然小驚喜呢？歡迎在下方留言跟我聊聊！👇</p>
-          </div>
-
+<p class="text-gray-700 leading-relaxed text-base sm:text-[17px] mb-4">你最近在散步或窗邊，有沒有遇見什麼可愛的小動物或大自然小驚喜呢？歡迎在下方留言跟我聊聊！👇</p></div>
           <div class="mt-6 pt-5 border-t border-gray-100 flex flex-wrap items-center justify-between gap-4">
-            <div class="flex flex-wrap gap-2">
-              <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
+            <div class="flex flex-wrap gap-2"><span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活小事</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#北紅尾鴝</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭慢活</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#四季八里自然莊園</span>
 <span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#都蘭共學堂</span>
-<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span>
-            </div>
+<span class="inline-block bg-[#F9F6F0] text-[#1E3F33] text-xs font-medium px-3 py-1 rounded-full border border-[#1E3F33]/15">#生活的藝術</span></div>
             <button onclick="copyArticleLink('post-2026-11-26')" class="inline-flex items-center gap-1.5 text-xs font-bold text-[#C86D51] hover:text-[#1E3F33] bg-[#F9F6F0] px-3.5 py-2 rounded-full border border-[#C86D51]/20 transition cursor-pointer">
               <i class="fa-solid fa-link"></i> 複製文章連結
             </button>
           </div>
         </article>
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-[#122820] text-white/80 py-10 border-t border-white/10 mt-12">
-    <div class="max-w-4xl mx-auto px-4 text-center space-y-3 text-xs sm:text-sm">
-      <p class="font-serif font-bold text-white text-base">都蘭共學堂 ╳ 四季八里自然莊園</p>
-      <p class="text-white/60">服務處：台東縣東河鄉都蘭村舊部 14 之 2 號 ｜ 聯絡電話：0908-853-322</p>
-      <div class="flex justify-center gap-4 pt-2">
-        <a href="https://dulanway.org/" class="text-emerald-300 hover:underline">返回共學堂首頁</a>
-        <span>·</span>
-        <a href="https://www.facebook.com/LongstayTAITUNG" target="_blank" class="text-emerald-300 hover:underline">Facebook 粉專</a>
-        <span>·</span>
-        <a href="https://learndulan.wordpress.com" target="_blank" class="text-white/60 hover:underline">舊版 WordPress 備份</a>
-      </div>
-      <p class="text-white/40 text-xs pt-2">© 2026 都蘭共學堂 LearnDulanWay. All rights reserved.</p>
-    </div>
-  </footer>
-
-  <!-- Toast Notification -->
-  <div id="copyToast" class="fixed bottom-6 right-6 bg-[#1E3F33] text-white text-xs font-bold px-4 py-3 rounded-2xl shadow-xl opacity-0 pointer-events-none transition duration-300 flex items-center gap-2 z-50">
-    <i class="fa-solid fa-circle-check text-emerald-400"></i>
-    <span>已複製文章專屬連結！</span>
-  </div>
-
-  <script>
-    function filterPosts() {
-      const q = (document.getElementById('searchInput').value || '').trim().toLowerCase();
-      const clearBtn = document.getElementById('clearBtn');
-      clearBtn.classList.toggle('hidden', !q);
-      const cards = document.querySelectorAll('.blog-card');
-      cards.forEach(card => {
-        const text = card.getAttribute('data-search') || '';
-        card.style.display = (!q || text.includes(q)) ? '' : 'none';
-      });
-    }
-    function clearSearch() {
-      document.getElementById('searchInput').value = '';
-      filterPosts();
-    }
-    function copyArticleLink(id) {
-      const url = window.location.origin + window.location.pathname + '#' + id;
-      navigator.clipboard.writeText(url);
-      const toast = document.getElementById('copyToast');
-      toast.classList.remove('opacity-0');
-      setTimeout(() => toast.classList.add('opacity-0'), 2200);
-    }
-  </script>
-</body>
-</html>
+</main></body></html>
