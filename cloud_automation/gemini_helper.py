@@ -4,7 +4,7 @@ import os
 import requests
 
 
-def generate_text(prompt, model="gemini-2.5-flash", temperature=0.5):
+def generate_text(prompt, model="gemini-3.5-flash-lite", temperature=0.5):
     """Call Gemini generateContent REST API using GEMINI_API_KEY env var."""
     api_key = os.environ.get("GEMINI_API_KEY", "").strip()
     if not api_key:
