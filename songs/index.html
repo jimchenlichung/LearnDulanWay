@@ -78,7 +78,7 @@
           <span>🎤</span> 1. Tina 雅婷（藍雅婷） <span class="bg-amber-400 text-[#122820] text-[11px] px-2 py-0.5 rounded-full font-extrabold">6 首</span>
         </button>
         <button onclick="switchCreator('azhong')" id="tab-azhong" class="creator-tab inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition cursor-pointer">
-          <span>🌊</span> 2. 都蘭阿鐘（陳豊鍾）
+          <span>🌊</span> 2. 都蘭阿鐘（陳豊鍾） <span class="bg-amber-400 text-[#122820] text-[11px] px-2 py-0.5 rounded-full font-extrabold">1 首</span>
         </button>
         <button onclick="switchCreator('ahua')" id="tab-ahua" class="creator-tab inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-white/15 hover:bg-white/25 text-white border border-white/20 transition cursor-pointer">
           <span>🎸</span> 3. 夠夠阿華
@@ -327,9 +327,49 @@
         </div>
         <div class="shrink-0">
           <span class="inline-flex items-center gap-2 bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold px-4 py-2.5 rounded-2xl">
-            <i class="fa-solid fa-wand-magic-sparkles"></i> 作品專區已就緒・持續收錄上架中
+            <i class="fa-solid fa-wand-magic-sparkles"></i> 已收錄 1 首原創歌曲・持續收錄上架中
           </span>
         </div>
+      </div>
+
+
+      <!-- 阿鐘歌曲 Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Song 1: 阿福去海邊 -->
+        <article class="bg-[#F9F6F0]/70 rounded-2xl border border-[#1E3F33]/10 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="aspect-video bg-black relative">
+              <a href="https://suno.com/s/YB6Y4mBCHL4m2RYf" target="_blank" rel="noopener">
+                <img src="https://cdn2.suno.ai/image_large_e8bdd592-693c-4cca-ae31-d7e8795d2dcc.jpeg?width=720" alt="阿福去海邊" class="w-full h-full object-cover" loading="lazy">
+              </a>
+            </div>
+            <div class="p-6 space-y-3">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">🌊 都蘭海邊晨間散步｜Suno 生成歌曲</span>
+                <a href="https://suno.com/s/YB6Y4mBCHL4m2RYf" target="_blank" rel="noopener" class="text-xs text-[#C86D51] hover:underline font-bold">Suno 聆聽 ↗</a>
+              </div>
+              <h3 class="font-serif text-xl sm:text-2xl font-bold text-[#1E3F33]">
+                1. 《阿福去海邊》
+              </h3>
+              <p class="text-gray-600 text-sm leading-relaxed">
+                清晨與阿福漫步去海邊，金色的陽光照滿都蘭山。以下是我原來的歌詞，Suno 生成版的唱法略有不同，請以原詞為準，也希望生成版盡量接近原詞。
+              </p>
+              <p class="text-gray-700 text-sm leading-loose">
+                今天的早晨，我與阿福漫步去海邊<br>
+                金色的陽光，照滿了都蘭山<br>
+                東北季風向南吹，澎湃海浪奔向沙灘<br>
+                美麗的海灣，充滿了我心中<br>
+                啦啦啦！啦啦啦！
+              </p>
+            </div>
+          </div>
+          <div class="px-6 py-3.5 bg-white/80 border-t border-gray-100 flex items-center justify-between text-xs text-gray-500">
+            <span>✍️ 創作者：都蘭阿鐘（陳豊鍾）</span>
+            <button onclick="copySongLink('https://suno.com/s/YB6Y4mBCHL4m2RYf')" class="text-[#1E3F33] hover:text-[#C86D51] font-bold cursor-pointer">
+              <i class="fa-solid fa-share-nodes"></i> 複製歌曲連結
+            </button>
+          </div>
+        </article>
       </div>
 
       <div class="bg-[#F9F6F0] rounded-2xl p-8 text-center space-y-4 border border-dashed border-[#1E3F33]/20">
