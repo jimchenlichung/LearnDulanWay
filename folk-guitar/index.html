@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>歡樂年華 (崔苔菁版) - 民謠吉他慢速練習 APP</title>
+    <!-- 載入 Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Noto Sans TC 與 Inter 字體 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans TC', 'Inter', sans-serif;
+            background-color: #181411; /* 深胡桃木底色，護眼且有木吉他氛圍 */
+            color: #F5EFE6;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* 自訂滑桿樣式，方便手指觸控 */
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background: transparent;
+            cursor: pointer;
+        }
+        input[type="range"]::-webkit-slider-runnable-track {
+            background: #3D332B;
+            height: 12px;
+            border-radius: 999px;
+        }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            margin-top: -8px;
+            background-color: #F59E0B;
+            height: 28px;
+            width: 28px;
+            border-radius: 50%;
+            border: 3px solid #FFFBEB;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+        }
+        /* 節拍燈呼吸動畫 */
+        .beat-active {
+            transform: scale(1.18);
+            box-shadow: 0 0 24px rgba(245, 158, 11, 0.85);
+        }
+        .beat-accent {
+            box-shadow: 0 0 28px rgba(239, 68, 68, 0.9);
+        }
+        /* 卡片高亮動畫 */
+        .chord-card-active {
+            border-color: #F59E0B !important;
+            background: linear-gradient(145deg, #2D241E, #3A2E25) !important;
+            box-shadow: 0 10px 30px -5px rgba(245, 158, 11, 0.35);
+            transform: translateY(-4px);
+        }
+        .chord-card-next {
+            border-color: #64748B !important;
+            background-color: #241E1A !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between p-3 sm:p-6">
+
+    <!-- 頂部標題與狀態列 -->
+    <header class="max-w-5xl w-full mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#241E1A] border border-[#3D332B] rounded-2xl p-4 shadow-lg">
+        <div>
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="bg-amber-500/20 text-amber-400 text-xs font-bold px-2.5 py-1 rounded-full border border-amber-500/30">新手慢速跟彈模式</span>
+                <span class="text-stone-400 text-xs">4/4 拍 · 每拍向下刷弦 (登登登登)</span>
+                <!-- 新增曲目切換按鈕 -->
+                <div class="flex items-center gap-1 ml-1 bg-[#181411] p-1 rounded-xl border border-[#3D332B]">
+                    <button id="btn-song-happy" onclick="selectSong('happy')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-600 text-white transition">歡樂年華</button>
+                    <button id="btn-song-xmas" onclick="selectSong('xmas')" class="px-2.5 py-1 rounded-lg text-xs font-bold text-stone-400 hover:text-stone-200 transition">🎄 O Christmas Tree</button>
+                </div>
+            </div>
+            <h1 id="song-title-display" class="text-2xl sm:text-3xl font-black text-amber-50 mt-1 tracking-wide">
+                🎸 歡樂年華 <span class="text-base sm:text-lg font-medium text-stone-400">崔苔菁原唱版 (C大調新手譜)</span>
+            </h1>
+        </div>
+
+        <!-- 段落切換按鈕 -->
+        <div class="flex flex-wrap gap-2">
+            <button id="btn-section-all" onclick="setPracticeMode('all')" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-amber-600 text-white shadow transition">
+                全曲循環 (A+B段)
+            </button>
+            <button id="btn-section-A" onclick="setPracticeMode('A')" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-[#322923] text-stone-300 hover:bg-[#3E332C] border border-[#4A3D34] transition">
+                只練 A 段 (主歌)
+            </button>
+            <button id="btn-section-B" onclick="setPracticeMode('B')" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-[#322923] text-stone-300 hover:bg-[#3E332C] border border-[#4A3D34] transition">
+                只練 B 段 (副歌)
+            </button>
+        </div>
+    </header>
+
+    <!-- 主要視覺練琴區 -->
+    <main class="max-w-5xl w-full mx-auto my-4 flex-1 flex flex-col gap-4">
+
+        <!-- 節拍燈號與狀態提示橫幅 -->
+        <section class="bg-[#241E1A] border border-[#3D332B] rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4 shadow-lg">
+            <!-- 狀態提示文字 -->
+            <div class="text-center md:text-left">
+                <div id="status-badge" class="inline-block text-sm font-bold text-amber-400 mb-1">
+                    準備就緒 · 按下方綠色按鈕開始
+                </div>
+                <div id="lyric-display" class="text-2xl sm:text-3xl font-extrabold text-white tracking-wider">
+                    我們都是好朋友，讓我們來牽著手
+                </div>
+            </div>
+
+            <!-- 4 顆大節拍燈 (登、登、登、登) -->
+            <div class="flex flex-col items-center">
+                <div class="flex items-center gap-3 sm:gap-5">
+                    <div id="beat-1" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#322923] border-2 border-[#4A3D34] flex flex-col items-center justify-center transition-all duration-100">
+                        <span class="text-lg sm:text-xl font-black text-stone-300">1</span>
+                        <span class="text-[10px] text-stone-400">重拍</span>
+                    </div>
+                    <div id="beat-2" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#322923] border-2 border-[#4A3D34] flex flex-col items-center justify-center transition-all duration-100">
+                        <span class="text-lg sm:text-xl font-black text-stone-300">2</span>
+                        <span class="text-[10px] text-stone-400">登</span>
+                    </div>
+                    <div id="beat-3" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#322923] border-2 border-[#4A3D34] flex flex-col items-center justify-center transition-all duration-100">
+                        <span class="text-lg sm:text-xl font-black text-stone-300">3</span>
+                        <span class="text-[10px] text-stone-400">登</span>
+                    </div>
+                    <div id="beat-4" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#322923] border-2 border-[#4A3D34] flex flex-col items-center justify-center transition-all duration-100">
+                        <span class="text-lg sm:text-xl font-black text-stone-300">4</span>
+                        <span class="text-[10px] text-stone-400">準備換</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 四張和弦指法卡並列區 (當前樂句的 4 個小節) -->
+        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="chord-cards-container">
+            <!-- 由 JavaScript 動態渲染 4 張和弦卡片 -->
+        </section>
+
+        <!-- 下一句歌詞與和弦預告條 -->
+        <section class="bg-[#201A16] border border-[#352C25] rounded-xl px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-2 text-sm">
+            <div class="flex items-center gap-2 text-stone-400">
+                <span class="bg-stone-700/60 text-stone-200 px-2 py-0.5 rounded font-bold text-xs">下一句預告</span>
+                <span id="next-lyric-preview" class="text-stone-200 font-medium text-base">美好時光莫錯過，留住歡笑在心頭</span>
+            </div>
+            <div id="next-chords-preview" class="text-amber-400/90 font-bold tracking-wider">
+                C → Am → Fmaj7 → G7
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 底部控制面板 (速度 BPM 與 播放控制) -->
+    <footer class="max-w-5xl w-full mx-auto bg-[#241E1A] border border-[#3D332B] rounded-2xl p-4 sm:p-5 shadow-xl">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-5">
+            
+            <!-- 播放 / 暫停 / 單句循環按鈕 -->
+            <div class="flex items-center gap-3 w-full md:w-auto justify-center">
+                <button id="btn-play-toggle" onclick="togglePlay()" class="flex-1 md:flex-initial flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black text-lg px-7 py-3.5 rounded-xl shadow-lg transition cursor-pointer">
+                    <span id="play-icon">▶</span>
+                    <span id="play-text">開始跟彈</span>
+                </button>
+
+                <button id="btn-loop-line" onclick="toggleLoopCurrentLine()" class="flex items-center justify-center gap-1.5 bg-[#322923] hover:bg-[#3E332C] text-stone-300 border border-[#4A3D34] font-bold text-sm px-4 py-3.5 rounded-xl transition cursor-pointer" title="重複循環目前這一句">
+                    <span>🔁</span>
+                    <span id="loop-line-text">單句循環：關</span>
+                </button>
+
+                <button onclick="prevLine()" class="bg-[#322923] hover:bg-[#3E332C] text-stone-300 border border-[#4A3D34] font-bold px-3.5 py-3.5 rounded-xl transition cursor-pointer" title="上一句">
+                    ⏮
+                </button>
+                <button onclick="nextLine()" class="bg-[#322923] hover:bg-[#3E332C] text-stone-300 border border-[#4A3D34] font-bold px-3.5 py-3.5 rounded-xl transition cursor-pointer" title="下一句">
+                    ⏭
+                </button>
+            </div>
+
+            <!-- 速度調整滑桿 (40 ~ 115 BPM，預設 60 BPM) -->
+            <div class="w-full md:w-1/2 flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                    <span class="text-sm font-bold text-stone-300">練習速度 (每分鐘拍數)</span>
+                    <div class="flex items-center gap-2">
+                        <button onclick="changeBpm(-5)" class="w-8 h-8 rounded-lg bg-[#322923] text-amber-400 font-bold hover:bg-[#3E332C] border border-[#4A3D34]">-</button>
+                        <span class="text-xl font-black text-amber-400 w-24 text-center"><span id="bpm-value">60</span> <span class="text-xs font-normal text-stone-400">BPM</span></span>
+                        <button onclick="changeBpm(5)" class="w-8 h-8 rounded-lg bg-[#322923] text-amber-400 font-bold hover:bg-[#3E332C] border border-[#4A3D34]">+</button>
+                    </div>
+                </div>
+                <input type="range" id="bpm-slider" min="40" max="115" value="60" oninput="setBpm(this.value)" class="w-full">
+                <div class="flex justify-between text-[11px] text-stone-400 px-1">
+                    <span>40 極慢拆解</span>
+                    <span class="text-amber-400/80 font-bold">60 新手推薦</span>
+                    <span>85 適中</span>
+                    <span>110 崔苔菁原速</span>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <script>
+        /**
+         * ==========================================
+         * 1. 和弦資料庫與指法圖 SVG 產生器
+         * ==========================================
+         * 弦序由第 6 弦 (最粗低音 E) 到 第 1 弦 (最細高音 E)
+         * frets: -1 代表不彈(X), 0 代表空弦(O), 1~4 代表按第幾格
+         * fingers: 0 代表不按, 1=食指, 2=中指, 3=無名指, 4=小指
+         */
+        const CHORDS = {
+            'C': {
+                name: 'C',
+                fullName: 'C 大三和弦',
+                tip: '無名指按第5弦3格，中指按第4弦2格，食指按第2弦1格',
+                frets: [-1, 3, 2, 0, 1, 0],
+                fingers: [0, 3, 2, 0, 1, 0],
+                freqs: [null, 130.81, 164.81, 196.00, 261.63, 329.63]
+            },
+            'Am': {
+                name: 'Am',
+                fullName: 'A 小三和弦',
+                tip: '從 C 和弦換過來超簡單！只要把「無名指」移到第3弦2格就好',
+                frets: [-1, 0, 2, 2, 1, 0],
+                fingers: [0, 0, 2, 3, 1, 0],
+                freqs: [null, 110.00, 164.81, 220.00, 261.63, 329.63]
+            },
+            'Fmaj7': {
+                name: 'Fmaj7',
+                fullName: 'F 大七和弦 (新手免封閉版)',
+                tip: '從 Am 往下階梯移動！食指不動，中指移第3弦2格，無名指第4弦3格',
+                frets: [-1, -1, 3, 2, 1, 0],
+                fingers: [0, 0, 3, 2, 1, 0],
+                freqs: [null, null, 174.61, 220.00, 261.63, 329.63]
+            },
+            'G7': {
+                name: 'G7',
+                fullName: 'G 屬七和弦',
+                tip: '食指按第1弦1格，中指按第5弦2格，無名指按第6弦3格（全六弦都可刷）',
+                frets: [3, 2, 0, 0, 0, 1],
+                fingers: [3, 2, 0, 0, 0, 1],
+                freqs: [98.00, 123.47, 146.83, 196.00, 246.94, 349.23]
+            }
+        };
+
+        /**
+         * 產生清晰高對比的和弦指法圖 SVG
+         */
+        function createChordSVG(chordKey) {
+            const chord = CHORDS[chordKey];
+            const width = 150;
+            const height = 145;
+            const startX = 25;
+            const startY = 26;
+            const stringSpacing = 20;
+            const fretSpacing = 26;
+
+            let svg = `<svg viewBox="0 0 ${width} ${height}" class="w-32 h-32 sm:w-36 sm:h-36 mx-auto overflow-visible">`;
+
+            // 繪製上弦枕 (粗白線)
+            svg += `<line x1="${startX}" y1="${startY}" x2="${startX + stringSpacing * 5}" y2="${startY}" stroke="#F5EFE6" stroke-width="5" stroke-linecap="round" />`;
+
+            // 繪製 4 個琴格橫線
+            for (let f = 1; f <= 4; f++) {
+                const y = startY + f * fretSpacing;
+                svg += `<line x1="${startX}" y1="${y}" x2="${startX + stringSpacing * 5}" y2="${y}" stroke="#78685A" stroke-width="1.5" />`;
+            }
+
+            // 繪製 6 條琴弦直線 (左粗右細)
+            for (let s = 0; s < 6; s++) {
+                const x = startX + s * stringSpacing;
+                const strokeW = 2.6 - s * 0.28;
+                svg += `<line x1="${x}" y1="${startY}" x2="${x}" y2="${startY + fretSpacing * 4}" stroke="#A89888" stroke-width="${strokeW}" />`;
+            }
+
+            // 繪製每條弦上方的 X / O 與指法圓點
+            for (let s = 0; s < 6; s++) {
+                const x = startX + s * stringSpacing;
+                const fret = chord.frets[s];
+                const finger = chord.fingers[s];
+
+                if (fret === -1) {
+                    svg += `<text x="${x}" y="${startY - 8}" text-anchor="middle" fill="#EF4444" font-size="13" font-weight="bold">✕</text>`;
+                } else if (fret === 0) {
+                    svg += `<circle cx="${x}" cy="${startY - 12}" r="4.5" fill="none" stroke="#10B981" stroke-width="2" />`;
+                } else {
+                    const cy = startY + (fret - 0.5) * fretSpacing;
+                    svg += `<circle cx="${x}" cy="${cy}" r="9.5" fill="#F59E0B" stroke="#FFFBEB" stroke-width="1.5" />`;
+                    svg += `<text x="${x}" y="${cy + 4}" text-anchor="middle" fill="#181411" font-size="11" font-weight="900">${finger}</text>`;
+                }
+            }
+
+            // 底部標示弦號 (6 5 4 3 2 1)
+            for (let s = 0; s < 6; s++) {
+                const x = startX + s * stringSpacing;
+                svg += `<text x="${x}" y="${startY + fretSpacing * 4 + 15}" text-anchor="middle" fill="#8C7A6B" font-size="10">${6 - s}</text>`;
+            }
+
+            svg += `</svg>`;
+            return svg;
+        }
+
+        /**
+         * ==========================================
+         * 2. 崔苔菁原唱版《歡樂年華》歌詞與和弦編排
+         * ==========================================
+         * 作詞：悠遠 / 作曲：陳彼得
+         * 每行代表 4 個小節，每個小節彈 4 下 (登登登登)
+         */
+        const SONG_LINES = [
+            {
+                section: 'A',
+                sectionTitle: 'A段 · 主歌 (1/2)',
+                lyric: '我們都是好朋友，讓我們來牽著手',
+                barLyrics: ['我們都是', '好朋友，', '讓我們來', '牽著手'],
+                chords: ['C', 'Am', 'Fmaj7', 'G7']
+            },
+            {
+                section: 'A',
+                sectionTitle: 'A段 · 主歌 (2/2)',
+                lyric: '美好時光莫錯過，留住歡笑在心頭',
+                barLyrics: ['美好時光', '莫錯過，', '留住歡笑', '在心頭'],
+                chords: ['C', 'Am', 'Fmaj7', 'G7']
+            },
+            {
+                section: 'B',
+                sectionTitle: 'B段 · 副歌 (1/2)',
+                lyric: '歡樂年華一刻不停留',
+                barLyrics: ['歡樂年華', '一刻', '不停', '留 (哎呀呀呀呀)'],
+                chords: ['Fmaj7', 'G7', 'C', 'Am']
+            },
+            {
+                section: 'B',
+                sectionTitle: 'B段 · 副歌 (2/2)',
+                lyric: '時光匆匆哎呀呀呀呀要把握',
+                barLyrics: ['時光匆匆', '哎呀呀呀呀', '要把', '握'],
+                chords: ['Fmaj7', 'G7', 'C', 'C']
+            }
+        ];
+
+        /**
+         * ==========================================
+         * 3. Web Audio API 木吉他刷弦合成引擎
+         * ==========================================
+         */
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                audioCtx = new AudioContext();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playCountInClick(isAccent) {
+            initAudio();
+            const now = audioCtx.currentTime;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(isAccent ? 1050 : 780, now);
+            osc.frequency.exponentialRampToValueAtTime(300, now + 0.08);
+
+            gain.gain.setValueAtTime(isAccent ? 0.35 : 0.22, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+
+            osc.start(now);
+            osc.stop(now + 0.1);
+        }
+
+        function playGuitarStrum(chordKey, beatIndex) {
+            initAudio();
+            const chord = CHORDS[chordKey];
+            if (!chord) return;
+
+            const now = audioCtx.currentTime;
+            const isAccent = (beatIndex === 0);
+            const masterVol = isAccent ? 0.26 : 0.17;
+            const strumDelay = isAccent ? 0.020 : 0.014;
+
+            let activeStringCount = 0;
+
+            chord.freqs.forEach((freq) => {
+                if (!freq) return;
+
+                const startTime = now + activeStringCount * strumDelay;
+                activeStringCount++;
+
+                const oscMain = audioCtx.createOscillator();
+                const oscHarmonic = audioCtx.createOscillator();
+                const filter = audioCtx.createBiquadFilter();
+                const gainNode = audioCtx.createGain();
+
+                oscMain.type = 'triangle';
+                oscMain.frequency.setValueAtTime(freq, startTime);
+
+                oscHarmonic.type = 'sine';
+                oscHarmonic.frequency.setValueAtTime(freq * 2, startTime);
+
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(isAccent ? 2400 : 1700, startTime);
+                filter.frequency.exponentialRampToValueAtTime(420, startTime + 1.1);
+
+                const harmonicGain = audioCtx.createGain();
+                harmonicGain.gain.setValueAtTime(0.25, startTime);
+
+                gainNode.gain.setValueAtTime(0.001, startTime);
+                gainNode.gain.linearRampToValueAtTime(masterVol, startTime + 0.015);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, startTime + 1.35);
+
+                oscMain.connect(filter);
+                oscHarmonic.connect(harmonicGain);
+                harmonicGain.connect(filter);
+                filter.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+
+                oscMain.start(startTime);
+                oscHarmonic.start(startTime);
+                oscMain.stop(startTime + 1.4);
+                oscHarmonic.stop(startTime + 1.4);
+            });
+        }
+
+        /**
+         * ==========================================
+         * 4. 多曲目資料庫 (歡樂年華 & O Christmas Tree)
+         * ==========================================
+         * 每行代表 4 個小節，每個小節彈 4 下 (登登登登)
+         */
+        const SONGS = {
+            happy: {
+                titleHtml: '🎸 歡樂年華 <span class="text-base sm:text-lg font-medium text-stone-400">崔苔菁原唱版 (C大調新手譜)</span>',
+                defaultBpm: 60,
+                lines: [
+                    {
+                        section: 'A',
+                        sectionTitle: 'A段 · 主歌 (1/2)',
+                        lyric: '我們都是好朋友，讓我們來牽著手',
+                        barLyrics: ['我們都是', '好朋友，', '讓我們來', '牽著手'],
+                        chords: ['C', 'Am', 'Fmaj7', 'G7']
+                    },
+                    {
+                        section: 'A',
+                        sectionTitle: 'A段 · 主歌 (2/2)',
+                        lyric: '美好時光莫錯過，留住歡笑在心頭',
+                        barLyrics: ['美好時光', '莫錯過，', '留住歡笑', '在心頭'],
+                        chords: ['C', 'Am', 'Fmaj7', 'G7']
+                    },
+                    {
+                        section: 'B',
+                        sectionTitle: 'B段 · 副歌 (1/2)',
+                        lyric: '歡樂年華一刻不停留',
+                        barLyrics: ['歡樂年華', '一刻', '不停', '留 (哎呀呀呀呀)'],
+                        chords: ['Fmaj7', 'G7', 'C', 'Am']
+                    },
+                    {
+                        section: 'B',
+                        sectionTitle: 'B段 · 副歌 (2/2)',
+                        lyric: '時光匆匆哎呀呀呀呀要把握',
+                        barLyrics: ['時光匆匆', '哎呀呀呀呀', '要把', '握'],
+                        chords: ['Fmaj7', 'G7', 'C', 'C']
+                    }
+                ]
+            },
+            xmas: {
+                titleHtml: '🎄 O Christmas Tree <span class="text-base sm:text-lg font-medium text-stone-400">聖誕樹 (C大調新手譜)</span>',
+                defaultBpm: 60,
+                lines: [
+                    {
+                        section: 'A',
+                        sectionTitle: 'A段 · 主歌 (1/2)',
+                        lyric: 'O Christmas tree, O Christmas tree',
+                        barLyrics: ['O Christmas', 'tree,', 'O Christmas', 'tree,'],
+                        chords: ['C', 'C', 'G7', 'C']
+                    },
+                    {
+                        section: 'A',
+                        sectionTitle: 'A段 · 主歌 (2/2)',
+                        lyric: 'How lovely are thy branches',
+                        barLyrics: ['How lovely', 'are', 'thy bran-', 'ches'],
+                        chords: ['C', 'G7', 'G7', 'C']
+                    },
+                    {
+                        section: 'B',
+                        sectionTitle: 'B段 · 副歌 (1/2)',
+                        lyric: 'Not only green when summer\'s here',
+                        barLyrics: ['Not only', 'green', 'when summer\'s', 'here,'],
+                        chords: ['C', 'Fmaj7', 'G7', 'C']
+                    },
+                    {
+                        section: 'B',
+                        sectionTitle: 'B段 · 副歌 (2/2)',
+                        lyric: 'But also when \'tis cold and drear',
+                        barLyrics: ['But also', 'when \'tis', 'cold and', 'drear'],
+                        chords: ['C', 'Am', 'G7', 'C']
+                    }
+                ]
+            }
+        };
+
+        /**
+         * ==========================================
+         * 5. 播放狀態與核心控制邏輯
+         * ==========================================
+         */
+        let currentSongKey = 'happy';
+        let currentLines = SONGS[currentSongKey].lines;
+        let isPlaying = false;
+        let isCountIn = false;
+        let countInBeat = 0;
+        let currentLineIdx = 0;
+        let currentBarIdx = 0;
+        let currentBeatIdx = 0;
+        let bpm = 60;
+        let practiceMode = 'all'; // 'all', 'A', 'B'
+        let loopCurrentLine = false;
+        let timerId = null;
+
+        function getAllowedLineIndices() {
+            if (practiceMode === 'all') {
+                return currentLines.map((_, i) => i);
+            }
+            const indices = [];
+            currentLines.forEach((line, i) => {
+                if (line.section === practiceMode) indices.push(i);
+            });
+            return indices.length > 0 ? indices : [0];
+        }
+
+        function getNextLineIndex() {
+            if (loopCurrentLine) return currentLineIdx;
+            const allowed = getAllowedLineIndices();
+            const pos = allowed.indexOf(currentLineIdx);
+            return (pos === -1 || pos === allowed.length - 1) ? allowed[0] : allowed[pos + 1];
+        }
+
+        function updateBeatLights(activeBeat, isCountInMode) {
+            for (let i = 1; i <= 4; i++) {
+                const el = document.getElementById(`beat-${i}`);
+                if (!el) continue;
+                el.className = 'w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#322923] border-2 border-[#4A3D34] flex flex-col items-center justify-center transition-all duration-100';
+                if (i === activeBeat) {
+                    if (isCountInMode) {
+                        el.classList.add('bg-sky-500', 'border-sky-200', 'beat-active');
+                    } else if (i === 1) {
+                        el.classList.add('bg-red-500', 'border-red-200', 'beat-active', 'beat-accent');
+                    } else {
+                        el.classList.add('bg-amber-500', 'border-amber-200', 'beat-active');
+                    }
+                }
+            }
+        }
+
+        function renderChordCards() {
+            const container = document.getElementById('chord-cards-container');
+            if (!container) return;
+
+            const line = currentLines[currentLineIdx];
+            const nextLineObj = currentLines[getNextLineIndex()];
+
+            document.getElementById('lyric-display').textContent = line.lyric;
+            document.getElementById('next-lyric-preview').textContent = nextLineObj.lyric;
+            document.getElementById('next-chords-preview').textContent = nextLineObj.chords.join(' → ');
+
+            const statusBadge = document.getElementById('status-badge');
+            if (!isPlaying) {
+                statusBadge.textContent = `${line.sectionTitle} · 按下方綠色按鈕開始`;
+                statusBadge.className = 'inline-block text-sm font-bold text-amber-400 mb-1';
+            } else if (isCountIn) {
+                statusBadge.textContent = `預備拍 (請先按好 ${line.chords[0]} 和弦)...`;
+                statusBadge.className = 'inline-block text-sm font-bold text-sky-400 mb-1';
+            } else {
+                statusBadge.textContent = `${line.sectionTitle} · 第 ${currentBarIdx + 1} 小節 / 第 ${currentBeatIdx + 1} 拍`;
+                statusBadge.className = 'inline-block text-sm font-bold text-emerald-400 mb-1';
+            }
+
+            let html = '';
+            line.chords.forEach((chordKey, idx) => {
+                const chord = CHORDS[chordKey];
+                const isActive = isPlaying && !isCountIn && idx === currentBarIdx;
+                const isNext = (isPlaying && !isCountIn && idx === currentBarIdx + 1) || (isPlaying && isCountIn && idx === 0);
+
+                let cardClasses = 'bg-[#241E1A] border-2 border-[#3D332B] rounded-2xl p-3 sm:p-4 flex flex-col items-center justify-between transition-all duration-200 shadow-md';
+                if (isActive) cardClasses += ' chord-card-active';
+                else if (isNext) cardClasses += ' chord-card-next';
+
+                const badgeHtml = isActive
+                    ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-[#181411]">正在彈</span>`
+                    : (isNext
+                        ? `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/40">下一個準備</span>`
+                        : `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-[#322923] text-stone-400">第 ${idx + 1} 小節</span>`);
+
+                html += `
+                    <div class="${cardClasses}" onclick="playGuitarStrum('${chordKey}', 0)" title="點擊試聽 ${chordKey} 和弦">
+                        <div class="w-full flex items-center justify-between mb-1">
+                            ${badgeHtml}
+                            <span class="text-2xl sm:text-3xl font-black ${isActive ? 'text-amber-400' : 'text-stone-100'}">${chord.name}</span>
+                        </div>
+                        <div class="my-1 cursor-pointer">${createChordSVG(chordKey)}</div>
+                        <div class="text-center mt-1 w-full">
+                            <div class="text-sm sm:text-base font-bold text-amber-100 truncate">${line.barLyrics[idx] || ''}</div>
+                            <div class="text-[10px] text-stone-400 mt-0.5 leading-tight">${chord.tip}</div>
+                        </div>
+                    </div>
+                `;
+            });
+            container.innerHTML = html;
+        }
+
+        function onBeatTick() {
+            if (isCountIn) {
+                countInBeat++;
+                playCountInClick(countInBeat === 1);
+                updateBeatLights(countInBeat, true);
+                renderChordCards();
+                if (countInBeat >= 4) {
+                    isCountIn = false;
+                    currentBarIdx = 0;
+                    currentBeatIdx = 0;
+                }
+                return;
+            }
+
+            const line = currentLines[currentLineIdx];
+            const chordKey = line.chords[currentBarIdx];
+
+            playGuitarStrum(chordKey, currentBeatIdx);
+            updateBeatLights(currentBeatIdx + 1, false);
+            renderChordCards();
+
+            currentBeatIdx++;
+            if (currentBeatIdx >= 4) {
+                currentBeatIdx = 0;
+                currentBarIdx++;
+                if (currentBarIdx >= line.chords.length) {
+                    currentBarIdx = 0;
+                    currentLineIdx = getNextLineIndex();
+                }
+            }
+        }
+
+        function startPlayback() {
+            initAudio();
+            isPlaying = true;
+            isCountIn = true;
+            countInBeat = 0;
+            currentBarIdx = 0;
+            currentBeatIdx = 0;
+
+            document.getElementById('play-icon').textContent = '⏸';
+            document.getElementById('play-text').textContent = '暫停練習';
+            document.getElementById('btn-play-toggle').classList.replace('bg-emerald-600', 'bg-amber-600');
+            document.getElementById('btn-play-toggle').classList.replace('hover:bg-emerald-500', 'hover:bg-amber-500');
+
+            onBeatTick();
+            restartTimer();
+        }
+
+        function stopPlayback() {
+            isPlaying = false;
+            isCountIn = false;
+            if (timerId) {
+                clearInterval(timerId);
+                timerId = null;
+            }
+            updateBeatLights(0, false);
+
+            document.getElementById('play-icon').textContent = '▶';
+            document.getElementById('play-text').textContent = '開始跟彈';
+            document.getElementById('btn-play-toggle').classList.replace('bg-amber-600', 'bg-emerald-600');
+            document.getElementById('btn-play-toggle').classList.replace('hover:bg-amber-500', 'hover:bg-emerald-500');
+            renderChordCards();
+        }
+
+        function togglePlay() {
+            if (isPlaying) stopPlayback();
+            else startPlayback();
+        }
+
+        function selectSong(songKey) {
+            if (!SONGS[songKey]) return;
+            const wasPlaying = isPlaying;
+            if (wasPlaying) stopPlayback();
+
+            currentSongKey = songKey;
+            currentLines = SONGS[songKey].lines;
+            document.getElementById('song-title-display').innerHTML = SONGS[songKey].titleHtml;
+
+            const btnHappy = document.getElementById('btn-song-happy');
+            const btnXmas = document.getElementById('btn-song-xmas');
+            if (songKey === 'happy') {
+                btnHappy.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-amber-600 text-white transition';
+                btnXmas.className = 'px-2.5 py-1 rounded-lg text-xs font-bold text-stone-400 hover:text-stone-200 transition';
+            } else {
+                btnXmas.className = 'px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-600 text-white transition';
+                btnHappy.className = 'px-2.5 py-1 rounded-lg text-xs font-bold text-stone-400 hover:text-stone-200 transition';
+            }
+
+            currentLineIdx = 0;
+            currentBarIdx = 0;
+            currentBeatIdx = 0;
+            setPracticeMode('all');
+            renderChordCards();
+        }
+
+        function restartTimer() {
+            if (timerId) clearInterval(timerId);
+            const intervalMs = (60 / bpm) * 1000;
+            timerId = setInterval(onBeatTick, intervalMs);
+        }
+
+        function setBpm(newBpm) {
+            bpm = Math.max(40, Math.min(115, parseInt(newBpm, 10)));
+            document.getElementById('bpm-value').textContent = bpm;
+            document.getElementById('bpm-slider').value = bpm;
+            if (isPlaying) {
+                restartTimer();
+            }
+        }
+
+        function changeBpm(delta) {
+            setBpm(bpm + delta);
+        }
+
+        function setPracticeMode(mode) {
+            practiceMode = mode;
+            ['all', 'A', 'B'].forEach(m => {
+                const btn = document.getElementById(`btn-section-${m}`);
+                if (m === mode) {
+                    btn.className = 'px-3.5 py-2 rounded-xl text-sm font-bold bg-amber-600 text-white shadow transition';
+                } else {
+                    btn.className = 'px-3.5 py-2 rounded-xl text-sm font-bold bg-[#322923] text-stone-300 hover:bg-[#3E332C] border border-[#4A3D34] transition';
+                }
+            });
+
+            const allowed = getAllowedLineIndices();
+            if (!allowed.includes(currentLineIdx)) {
+                currentLineIdx = allowed[0];
+                currentBarIdx = 0;
+                currentBeatIdx = 0;
+                if (isPlaying) {
+                    isCountIn = true;
+                    countInBeat = 0;
+                }
+            }
+            renderChordCards();
+        }
+
+        function toggleLoopCurrentLine() {
+            loopCurrentLine = !loopCurrentLine;
+            const btn = document.getElementById('btn-loop-line');
+            const label = document.getElementById('loop-line-text');
+            if (loopCurrentLine) {
+                btn.classList.replace('bg-[#322923]', 'bg-amber-600/30');
+                btn.classList.replace('text-stone-300', 'text-amber-300');
+                btn.classList.replace('border-[#4A3D34]', 'border-amber-500');
+                label.textContent = '單句循環：開';
+            } else {
+                btn.classList.replace('bg-amber-600/30', 'bg-[#322923]');
+                btn.classList.replace('text-amber-300', 'text-stone-300');
+                btn.classList.replace('border-amber-500', 'border-[#4A3D34]');
+                label.textContent = '單句循環：關';
+            }
+            renderChordCards();
+        }
+
+        function prevLine() {
+            const allowed = getAllowedLineIndices();
+            const pos = allowed.indexOf(currentLineIdx);
+            currentLineIdx = pos <= 0 ? allowed[allowed.length - 1] : allowed[pos - 1];
+            resetLinePosition();
+        }
+
+        function nextLine() {
+            const allowed = getAllowedLineIndices();
+            const pos = allowed.indexOf(currentLineIdx);
+            currentLineIdx = (pos === -1 || pos === allowed.length - 1) ? allowed[0] : allowed[pos + 1];
+            resetLinePosition();
+        }
+
+        function resetLinePosition() {
+            currentBarIdx = 0;
+            currentBeatIdx = 0;
+            if (isPlaying) {
+                isCountIn = true;
+                countInBeat = 0;
+            }
+            renderChordCards();
+        }
+
+        window.onload = function () {
+            renderChordCards();
+        };
+    </script>
+</body>
+</html>
