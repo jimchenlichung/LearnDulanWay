@@ -1,9 +1,9 @@
-name: Daily 09:00/12:00/17:00 Taipei (Sijibali Life Little Things)
+name: Daily 09:00 Taipei (Sijibali Life Little Things)
 
 on:
   schedule:
-    # 09:00, 12:00, 17:00 Asia/Taipei (UTC+8) = 01:00, 04:00, 09:00 UTC
-    - cron: '0 1,4,9 * * *'
+    # 每日 09:00 Asia/Taipei (UTC+8) = 01:00 UTC（改為每日執行一次，成功即停止；若失敗再手動評估重試）
+    - cron: '0 1 * * *'
   workflow_dispatch:
 
 permissions:
