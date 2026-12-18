@@ -63,43 +63,13 @@
 
     </div>
   </header>
-  <!-- 吉他練習分項導覽：古典 / 民謠（選民謠才展開 Gemini設計・Muse設計） -->
+  <!-- 吉他練習分項導覽：古典 / 民謠（選民謠時，曲目下拉選單改為 Gemini設計・Muse設計兩個選擇） -->
   <nav aria-label="吉他練習分項" style="background:#1c1917;border-bottom:1px solid #44403c;">
     <div style="max-width:72rem;margin:0 auto;padding:.65rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;">
       <span style="font-weight:800;color:#fde68a;">🎸 吉他練習</span>
-      <button type="button" id="tab-classical" aria-expanded="true" style="background:#d97706;color:#fff;font-weight:800;padding:.45rem 1rem;border-radius:999px;border:1px solid #d97706;cursor:pointer;">古典吉他</button>
-      <button type="button" id="tab-folk" aria-expanded="false" aria-controls="folk-options" style="background:#292524;color:#e7e5e4;font-weight:800;padding:.45rem 1rem;border-radius:999px;border:1px solid #57534e;cursor:pointer;">民謠吉他</button>
+      <button type="button" id="tab-classical" aria-pressed="true" style="background:#d97706;color:#fff;font-weight:800;padding:.45rem 1rem;border-radius:999px;border:1px solid #d97706;cursor:pointer;">古典吉他</button>
+      <button type="button" id="tab-folk" aria-pressed="false" style="background:#292524;color:#e7e5e4;font-weight:800;padding:.45rem 1rem;border-radius:999px;border:1px solid #57534e;cursor:pointer;">民謠吉他</button>
     </div>
-    <div id="folk-options" hidden style="max-width:72rem;margin:0 auto;padding:0 1rem .75rem;">
-      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;margin-bottom:.5rem;">
-        <span style="color:#a8a29e;font-weight:700;">民謠吉他：</span>
-        <a href="../folk-guitar/" style="background:#292524;color:#e7e5e4;font-weight:700;border:1px solid #57534e;padding:.45rem 1rem;border-radius:999px;text-decoration:none;">Gemini 設計</a>
-        <a href="#claude-folk" style="background:#292524;color:#e7e5e4;font-weight:700;border:1px solid #57534e;padding:.45rem 1rem;border-radius:999px;text-decoration:none;">Muse 設計</a>
-      </div>
-      <div id="claude-folk" style="color:#d6d3d1;font-size:.92rem;line-height:1.6;">
-        <strong style="color:#fde68a;">民謠吉他：</strong>Gemini 設計＝網站跟彈頁（《歡樂年華》＋ O Christmas Tree）；Muse 設計＝Muse APP 裡的「民謠吉他練習 APP」Space（學和弦、換和弦、節拍器、調音、練習記錄），網站無公開連結。
-      </div>
-    </div>
-    <script>
-      (function(){
-        var folkBtn=document.getElementById('tab-folk');
-        var classicalBtn=document.getElementById('tab-classical');
-        var panel=document.getElementById('folk-options');
-        function setActive(isFolk){
-          panel.hidden=!isFolk;
-          folkBtn.setAttribute('aria-expanded', isFolk?'true':'false');
-          classicalBtn.setAttribute('aria-expanded', isFolk?'false':'true');
-          folkBtn.style.background=isFolk?'#d97706':'#292524';
-          folkBtn.style.color=isFolk?'#fff':'#e7e5e4';
-          folkBtn.style.borderColor=isFolk?'#d97706':'#57534e';
-          classicalBtn.style.background=isFolk?'#292524':'#d97706';
-          classicalBtn.style.color=isFolk?'#e7e5e4':'#fff';
-          classicalBtn.style.borderColor=isFolk?'#57534e':'#d97706';
-        }
-        folkBtn.addEventListener('click',function(){setActive(panel.hidden);});
-        classicalBtn.addEventListener('click',function(){setActive(false);});
-      })();
-    </script>
   </nav>
 
 
@@ -119,6 +89,9 @@
             </svg>
           </div>
         </div>
+      </div>
+      <div id="folk-claude-info" hidden style="color:#d6d3d1;font-size:.92rem;line-height:1.6;background:#292524;border:1px solid #57534e;border-radius:.75rem;padding:.6rem .9rem;">
+        <strong style="color:#fde68a;">民謠吉他・Muse 設計：</strong>在 Muse APP 裡的「民謠吉他練習 APP」Space（學和弦、換和弦、節拍器、調音、練習記錄），網站無公開連結，請在 Muse APP 開啟。
       </div>
       <!-- Gemini 原有播放控制（唯一一組，固定在選單下方） -->
       <section class="bg-stone-900 border border-stone-800 rounded-2xl p-3 shadow-lg flex flex-wrap items-center justify-between gap-3">
@@ -2595,6 +2568,7 @@
 
     // 預設載入第一首：您圖片中的 CHOROS - Sons de Carrilhões (Moderato)
     let currentDayIndex = 0;
+    let guitarMode = 'classical'; // 'classical' | 'folk'
     let isPlaying = false;
     let isLoop = true;
     let isMetronome = false;
@@ -2703,6 +2677,23 @@
 
     function renderSelectorButtons() {
       pieceSelectEl.innerHTML = '';
+      if (guitarMode === 'folk') {
+        // 民謠吉他：下拉選單只有兩個選擇（先放提示項，選了才會觸發）
+        const placeholder = document.createElement('option');
+        placeholder.value = '';
+        placeholder.textContent = '請選擇：Gemini 設計／Muse 設計';
+        pieceSelectEl.appendChild(placeholder);
+        const geminiOpt = document.createElement('option');
+        geminiOpt.value = 'gemini';
+        geminiOpt.textContent = 'Gemini 設計';
+        pieceSelectEl.appendChild(geminiOpt);
+        const claudeOpt = document.createElement('option');
+        claudeOpt.value = 'claude';
+        claudeOpt.textContent = 'Muse 設計';
+        pieceSelectEl.appendChild(claudeOpt);
+        pieceSelectEl.value = '';
+        return;
+      }
       PRACTICE_SECTIONS.forEach((item, index) => {
         const opt = document.createElement('option');
         opt.value = index;
@@ -2713,9 +2704,44 @@
     }
 
     pieceSelectEl.addEventListener('change', () => {
+      if (guitarMode === 'folk') {
+        const infoEl = document.getElementById('folk-claude-info');
+        if (pieceSelectEl.value === 'gemini') {
+          window.location.href = '../folk-guitar/';
+        } else if (pieceSelectEl.value === 'claude') {
+          stopPlayback();
+          if (infoEl) infoEl.hidden = false;
+        }
+        return;
+      }
       stopPlayback();
       loadPiece(parseInt(pieceSelectEl.value, 10));
     });
+
+    // 古典吉他／民謠吉他切換：民謠時下拉選單改為 Gemini設計・Muse設計，古典時恢復五首曲目
+    (function initGuitarTabs() {
+      const classicalBtn = document.getElementById('tab-classical');
+      const folkBtn = document.getElementById('tab-folk');
+      if (!classicalBtn || !folkBtn) return;
+      function setGuitarMode(mode) {
+        guitarMode = mode;
+        const isFolk = mode === 'folk';
+        classicalBtn.setAttribute('aria-pressed', isFolk ? 'false' : 'true');
+        folkBtn.setAttribute('aria-pressed', isFolk ? 'true' : 'false');
+        classicalBtn.style.background = isFolk ? '#292524' : '#d97706';
+        classicalBtn.style.color = isFolk ? '#e7e5e4' : '#fff';
+        classicalBtn.style.borderColor = isFolk ? '#57534e' : '#d97706';
+        folkBtn.style.background = isFolk ? '#d97706' : '#292524';
+        folkBtn.style.color = isFolk ? '#fff' : '#e7e5e4';
+        folkBtn.style.borderColor = isFolk ? '#d97706' : '#57534e';
+        const infoEl = document.getElementById('folk-claude-info');
+        if (infoEl) infoEl.hidden = true;
+        if (isFolk) stopPlayback();
+        renderSelectorButtons();
+      }
+      classicalBtn.addEventListener('click', () => setGuitarMode('classical'));
+      folkBtn.addEventListener('click', () => setGuitarMode('folk'));
+    })();
 
     function renderMiniFretboard(activeStrings = [null, null, null, null, null, null]) {
       miniFretboardEl.innerHTML = '';
