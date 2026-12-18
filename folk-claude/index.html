@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>民謠吉他練習（Muse 設計）｜都蘭共學堂</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC",sans-serif;background:#1b120c;color:#f5ead9}
+header{padding:14px 16px 8px;max-width:860px;margin:auto}
+h1{font-size:1.35rem;margin:4px 0}.sub{color:#cbb99e;font-size:.9rem}
+nav.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;max-width:860px;margin:auto;position:sticky;top:0;background:#1b120c;z-index:20}
+nav.tabs button{white-space:nowrap;background:#2e1f16;color:#e8dcc6;border:1px solid #57402c;border-radius:999px;padding:.55rem 1rem;font-weight:700;cursor:pointer}
+nav.tabs button.on{background:#d97706;color:#fff;border-color:#d97706}
+main{max-width:860px;margin:auto;padding:8px 16px 130px}
+.card{background:#2a1c12;border:1px solid #4a3421;border-radius:16px;padding:16px;margin:12px 0}
+.badge{display:inline-block;background:#92400e;color:#fde68a;border-radius:999px;padding:.2rem .7rem;font-size:.82rem;font-weight:800}
+.songswitch{display:flex;gap:8px;margin:12px 0}.songswitch button{flex:1;padding:.7rem;border-radius:12px;border:1px solid #57402c;background:#241710;color:#e8dcc6;font-weight:800;cursor:pointer}
+.songswitch button.on{background:#ea580c;color:#fff}
+.beats{display:flex;gap:10px;justify-content:center;margin:14px 0}.beat{width:44px;height:44px;border-radius:50%;background:#3a281a;border:2px solid #57402c;display:flex;align-items:center;justify-content:center;font-weight:800;color:#cbb99e}
+.beat.on{background:#f59e0b;color:#1b120c;border-color:#fbbf24}
+.chords{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.chord{background:#241710;border:2px solid #4a3421;border-radius:14px;padding:12px;text-align:center;cursor:pointer}
+.chord.now{border-color:#f59e0b;background:#3d270f}.chord.next{border-color:#a16207}
+.chord .name{font-size:1.5rem;font-weight:900}.diagram{font-family:monospace;white-space:pre;line-height:1.35;color:#e8dcc6;font-size:.95rem}
+button.act{background:#ea580c;color:#fff;border:0;border-radius:12px;padding:.75rem 1.1rem;font-weight:800;cursor:pointer}
+button.ghost{background:#2e1f16;color:#e8dcc6;border:1px solid #57402c;border-radius:12px;padding:.75rem 1rem;font-weight:700;cursor:pointer}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0}
+input,select{background:#241710;color:#f5ead9;border:1px solid #57402c;border-radius:10px;padding:.6rem}
+input[type=range]{flex:1;accent-color:#f59e0b}
+.bottombar{position:fixed;left:0;right:0;bottom:0;background:rgba(27,18,12,.97);border-top:1px solid #57402c;padding:10px 16px;z-index:30}
+.bottombar .inner{max-width:860px;margin:auto;display:flex;gap:10px;align-items:center}
+#nowInfo{flex:1;font-weight:700}
+.lyric{line-height:2.1;font-size:1.05rem}.tag{display:inline-block;background:#92400e;color:#fff;border-radius:8px;padding:0 .45rem;margin:0 .25rem;font-weight:800;font-size:.85rem}
+.hidden{display:none}.muted{color:#cbb99e}li{margin:.4rem 0}a{color:#fbbf24}
+</style>
+</head>
+<body>
+<header>
+<div class="sub"><a href="../guitar/">🎸 吉他練習</a>｜<a href="../guitar/">古典吉他</a>　<label style="color:#a8a29e;font-weight:700;">民謠吉他：</label><select aria-label="民謠吉他設計選擇" onchange="if(this.value)window.location.href=this.value" style="background:#292524;color:#f5f5f4;font-weight:800;border:1px solid #d97706;padding:.45rem .8rem;border-radius:999px;cursor:pointer;"><option value="../folk-guitar/">1. Gemini 設計</option><option value="../folk-Muse/" selected>2. Muse 設計</option></select></div>
+<h1>民謠吉他練習 APP（Muse 設計）</h1>
+<div class="sub">歡樂年華跟彈、學和弦、聖誕歌譜、節拍調音、練習記錄</div>
+</header>
+<nav class="tabs" id="tabs">
+<button data-tab="play" class="on">跟彈練習</button>
+<button data-tab="chords">學和弦</button>
+<button data-tab="xmas">聖誕歌譜</button>
+<button data-tab="tools">節拍調音</button>
+<button data-tab="log">練習記錄</button>
+</nav>
+<main>
+<section id="tab-play">
+<div class="card">
+<span class="badge">新手慢速跟彈模式</span>
+<p class="muted" id="beatHint">4/4 拍・每拍向下刷弦（登登登登）</p>
+<div class="songswitch">
+<button id="songHappy" class="on">歡樂年華</button>
+<button id="songXmas">🎄 O Christmas Tree</button>
+</div>
+<h2 id="songTitle">🎸 歡樂年華</h2>
+<p class="muted" id="songSub">崔苔菁原唱版（C大調新手譜）・C–Am–Fmaj7–G7</p>
+<div class="row" id="modeRow">
+<button class="act" data-mode="full">全曲循環（A+B段）</button>
+<button class="ghost" data-mode="A">只練 A 段（主歌）</button>
+<button class="ghost" data-mode="B">只練 B 段</button>
+</div>
+<div class="beats" id="beats"></div>
+<div class="chords" id="chordCards"></div>
+<p id="nextInfo" class="muted"></p>
+</div>
+</section>
+
+<section id="tab-chords" class="hidden">
+<div class="card"><h2>學和弦（一步一步）</h2><p class="muted">點和弦卡可以試聽。先按穩，再刷弦；換和弦時手指盡量貼近弦。</p>
+<div class="chords" id="learnCards"></div></div>
+<div class="card"><h2>慢速換和弦 C ↔ G7</h2>
+<p>跟著節拍換，數來回次數。速度可慢到 30 BPM。</p>
+<div class="row"><span>速度</span><input type="range" id="swapBpm" min="30" max="90" value="40"><strong id="swapBpmVal">40 BPM</strong></div>
+<div class="row"><button class="act" id="swapStart">開始換和弦</button><button class="ghost" id="swapStop">停止</button>
+<strong id="swapInfo">目前：C・來回 0 次</strong></div></div>
+</section>
+
+<section id="tab-xmas" class="hidden">
+<div class="card"><h2>🎄 O Christmas Tree（只用 C 與 G7）</h2>
+<p class="muted">3/4 拍簡化編配，全曲只用 C 與 G7。牌子標出換和弦位置。</p>
+<div class="lyric" id="xmasLyrics"></div>
+<div class="row"><button class="act" onclick="selectSong('xmas');showTab('play')">用跟彈練習這首</button></div>
+</div>
+</section>
+
+<section id="tab-tools" class="hidden">
+<div class="card"><h2>節拍器</h2>
+<div class="row"><span>速度</span><input type="range" id="metroBpm" min="30" max="160" value="60"><strong id="metroVal">60 BPM</strong></div>
+<div class="row"><button class="act" id="metroStart">開始</button><button class="ghost" id="metroStop">停止</button><span id="metroBeat"></span></div></div>
+<div class="card"><h2>調音（點弦試聽）</h2><p class="muted">標準調弦 E–A–D–G–B–e，點按鈕聽基準音，再調到一樣高。</p>
+<div class="row" id="tunerRow"></div></div>
+</section>
+
+<section id="tab-log" class="hidden">
+<div class="card"><h2>練習記錄</h2>
+<div class="row"><input type="date" id="logDate">
+<select id="logItem"><option>歡樂年華跟彈</option><option>O Christmas Tree</option><option>C↔G7 換和弦</option><option>學和弦</option><option>節拍／調音</option><option>其他</option></select>
+<input type="number" id="logNum" min="1" value="10" style="width:90px">
+<select id="logUnit"><option>分鐘</option><option>次</option></select>
+<button class="act" id="logAdd">記錄</button></div>
+<ul id="logList"></ul>
+<p class="muted">記錄存在這台裝置的瀏覽器裡。</p></div>
+</section>
+</main>
+
+<div class="bottombar"><div class="inner">
+<button class="act" id="playBtn">▶ 開始</button>
+<button class="ghost" id="restartBtn">⏮ 從頭</button>
+<div id="nowInfo">現在 C → 下一個 Am</div>
+<button class="ghost" id="bpmDown">－</button><strong id="bpmVal">60 BPM</strong><button class="ghost" id="bpmUp">＋</button>
+</div></div>
+
+<script>
+const CHORDS={
+ C:{notes:[48,52,55,60,64],diagram:"x 3 2 0 1 0\n食指1弦1格\n中指4弦2格\n無名指5弦3格",tip:"C 換 Am 只移動無名指"},
+ Am:{notes:[45,52,57,60,64],diagram:"x 0 2 2 1 0\n食指2弦1格\n中指4弦2格\n無名指3弦2格",tip:"和 C 很像，手指一起搬"},
+ Fmaj7:{notes:[41,48,52,57,60,64],diagram:"x x 3 2 1 0\n食指2弦1格\n中指3弦2格\n無名指4弦3格",tip:"不用橫按的新手 F"},
+ G7:{notes:[43,47,50,53,59,65],diagram:"3 2 0 0 0 1\n食指1弦1格\n中指5弦2格\n無名指6弦3格",tip:"聽起來想回到 C"},
+ Dm:{notes:[50,57,62,65],diagram:"x x 0 2 3 1\n食指1弦1格\n中指3弦2格\n無名指2弦3格",tip:"之後會用到"}
+};
+const SONGS={
+ happy:{title:"🎸 歡樂年華",sub:"崔苔菁原唱版（C大調新手譜）・C–Am–Fmaj7–G7",beats:4,hint:"4/4 拍・每拍向下刷弦（登登登登）",
+  sections:{A:["C","Am","Fmaj7","G7","C","Am","Fmaj7","G7"],B:["Fmaj7","G7","C","Am","Fmaj7","G7","C","C"]}},
+ xmas:{title:"🎄 O Christmas Tree",sub:"只用 C 與 G7・3/4 拍・目標 12 月 25 日前練完",beats:3,hint:"3/4 拍・每小節刷 1 下也可以，先慢",
+  sections:{A:["C","C","G7","G7","C","C","G7","C"],B:["C","C","G7","G7","C","G7","C","C"]}}
+};
+let songKey='happy',mode='full',bpm=60,playing=false,timer=null,step=0,barIdx=0;
+let audio=null;
+function ctx(){if(!audio)audio=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume();return audio}
+function tone(midi,when=0,vol=.22,dur=1.4){const a=ctx(),t=a.currentTime+when,f=440*Math.pow(2,(midi-69)/12);
+ const o=a.createOscillator(),o2=a.createOscillator(),g=a.createGain(),g2=a.createGain(),fl=a.createBiquadFilter();
+ o.type='triangle';o.frequency.value=f;o2.type='sine';o2.frequency.value=f*2;g2.gain.value=.25;
+ fl.type='lowpass';fl.frequency.setValueAtTime(2400,t);fl.frequency.exponentialRampToValueAtTime(420,t+.8);
+ g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(vol,t+.015);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+ o.connect(fl);o2.connect(g2);g2.connect(fl);fl.connect(g);g.connect(a.destination);o.start(t);o2.start(t);o.stop(t+dur);o2.stop(t+dur)}
+function strum(name,strong=true){CHORDS[name].notes.forEach((n,i)=>tone(n,i*(strong?.02:.014),strong?.24:.17))}
+function click(hi){const a=ctx(),t=a.currentTime,o=a.createOscillator(),g=a.createGain();o.type='sine';o.frequency.value=hi?1050:780;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.06);o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+.07)}
+function sequence(){const s=SONGS[songKey].sections;return mode==='full'?[...s.A,...s.B]:s[mode]}
+function render(){
+ const song=SONGS[songKey],seq=sequence();
+ document.getElementById('songTitle').textContent=song.title;
+ document.getElementById('songSub').textContent=song.sub;
+ document.getElementById('beatHint').textContent=song.hint;
+ document.getElementById('songHappy').classList.toggle('on',songKey==='happy');
+ document.getElementById('songXmas').classList.toggle('on',songKey==='xmas');
+ const beats=document.getElementById('beats');beats.innerHTML='';
+ for(let i=0;i<song.beats;i++){const d=document.createElement('div');d.className='beat'+(playing&&i===step?' on':'');d.textContent=i+1;beats.appendChild(d)}
+ const cards=document.getElementById('chordCards');cards.innerHTML='';
+ seq.forEach((name,i)=>{const d=document.createElement('div');d.className='chord'+(i===barIdx?' now':i===(barIdx+1)%seq.length?' next':'');
+  d.innerHTML=`<div class="name">${name}</div><div class="diagram">${CHORDS[name].diagram}</div><div class="muted">第 ${i+1} 小節</div>`;
+  d.onclick=()=>strum(name);cards.appendChild(d)});
+ const now=seq[barIdx],next=seq[(barIdx+1)%seq.length];
+ document.getElementById('nowInfo').textContent=`現在 ${now} → 下一個 ${next}・第 ${barIdx+1}/${seq.length} 小節`;
+ document.getElementById('nextInfo').textContent=`下一句預告：準備換到 ${next}（${CHORDS[next].tip}）`;
+ document.getElementById('bpmVal').textContent=bpm+' BPM';
+ document.getElementById('playBtn').textContent=playing?'⏸ 暫停':'▶ 開始';
+}
+function tick(){const song=SONGS[songKey],seq=sequence();
+ if(step===0){strum(seq[barIdx],true);click(true)}else{strum(seq[barIdx],false);click(false)}
+ render();step++;if(step>=song.beats){step=0;barIdx=(barIdx+1)%seq.length}}
+function startStop(){if(playing){clearInterval(timer);playing=false;render();return}
+ ctx();playing=true;tick();timer=setInterval(tick,60000/bpm)}
+function restart(){clearInterval(timer);playing=false;step=0;barIdx=0;render()}
+function setBpm(v){bpm=Math.max(36,Math.min(115,v));if(playing){clearInterval(timer);timer=setInterval(tick,60000/bpm)}render()}
+function selectSong(k){restart();songKey=k;render()}
+document.getElementById('playBtn').onclick=startStop;
+document.getElementById('restartBtn').onclick=restart;
+document.getElementById('bpmDown').onclick=()=>setBpm(bpm-5);
+document.getElementById('bpmUp').onclick=()=>setBpm(bpm+5);
+document.getElementById('songHappy').onclick=()=>selectSong('happy');
+document.getElementById('songXmas').onclick=()=>selectSong('xmas');
+document.querySelectorAll('#modeRow button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('#modeRow button').forEach(x=>x.className='ghost');b.className='act';restart()});
+function showTab(name){['play','chords','xmas','tools','log'].forEach(t=>document.getElementById('tab-'+t).classList.toggle('hidden',t!==name));
+ document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===name))}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+// learn cards
+const learn=document.getElementById('learnCards');
+Object.entries(CHORDS).forEach(([name,c])=>{const d=document.createElement('div');d.className='chord';
+ d.innerHTML=`<div class="name">${name}</div><div class="diagram">${c.diagram}</div><p class="muted">${c.tip}</p>`;
+ d.onclick=()=>strum(name);learn.appendChild(d)});
+// swap practice
+let swapTimer=null,swapChord='C',swapCount=0;
+const swapBpm=document.getElementById('swapBpm');
+swapBpm.oninput=()=>document.getElementById('swapBpmVal').textContent=swapBpm.value+' BPM';
+document.getElementById('swapStart').onclick=()=>{clearInterval(swapTimer);ctx();
+ const go=()=>{strum(swapChord);document.getElementById('swapInfo').textContent=`目前：${swapChord}・來回 ${swapCount} 次`;
+  if(swapChord==='G7')swapCount++;swapChord=swapChord==='C'?'G7':'C'};
+ go();swapTimer=setInterval(go,60000/Number(swapBpm.value))};
+document.getElementById('swapStop').onclick=()=>clearInterval(swapTimer);
+// xmas lyrics (public domain)
+document.getElementById('xmasLyrics').innerHTML=
+`<span class="tag">C</span>O Christmas tree, O Christmas tree,<br>
+<span class="tag">G7</span>How <em>lovely</em> are thy <span class="tag">C</span>branches!<br>
+<span class="tag">C</span>O Christmas tree, O Christmas tree,<br>
+<span class="tag">G7</span>How lovely are thy <span class="tag">C</span>branches!<br>
+In <span class="tag">G7</span>summer's sun or winter's <span class="tag">C</span>snow,<br>
+A coat of green you always show.<br>
+<span class="tag">C</span>O Christmas tree, O Christmas tree,<br>
+<span class="tag">G7</span>How lovely are thy <span class="tag">C</span>branches!
+<p class="muted">中文意思：聖誕樹啊聖誕樹，你的枝葉多麼美麗；夏日陽光或冬日雪中，你總是披著綠衣。</p>`;
+// metronome + tuner
+let metroTimer=null,metroCount=0;const metroBpm=document.getElementById('metroBpm');
+metroBpm.oninput=()=>document.getElementById('metroVal').textContent=metroBpm.value+' BPM';
+document.getElementById('metroStart').onclick=()=>{clearInterval(metroTimer);ctx();
+ const go=()=>{click(metroCount%4===0);document.getElementById('metroBeat').textContent='拍 '+(metroCount%4+1);metroCount++};
+ go();metroTimer=setInterval(go,60000/Number(metroBpm.value))};
+document.getElementById('metroStop').onclick=()=>clearInterval(metroTimer);
+[['6弦 E',40],['5弦 A',45],['4弦 D',50],['3弦 G',55],['2弦 B',59],['1弦 e',64]].forEach(([label,midi])=>{
+ const b=document.createElement('button');b.className='ghost';b.textContent=label;b.onclick=()=>tone(midi,0,.3,2.2);
+ document.getElementById('tunerRow').appendChild(b)});
+// log
+const KEY='folkClaudePracticeLog';
+function loadLog(){try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}}
+function renderLog(){const ul=document.getElementById('logList');ul.innerHTML='';
+ const rows=loadLog();if(!rows.length){ul.innerHTML='<li class="muted">還沒有記錄，今天練完記一筆吧。</li>';return}
+ rows.slice().reverse().forEach((r,i)=>{const li=document.createElement('li');
+  li.textContent=`${r.date}・${r.item}・${r.num} ${r.unit} `;
+  const del=document.createElement('button');del.className='ghost';del.textContent='刪除';
+  del.onclick=()=>{const all=loadLog();all.splice(all.length-1-i,1);localStorage.setItem(KEY,JSON.stringify(all));renderLog()};
+  li.appendChild(del);ul.appendChild(li)})}
+document.getElementById('logDate').value=new Date().toISOString().slice(0,10);
+document.getElementById('logAdd').onclick=()=>{const rows=loadLog();
+ rows.push({date:document.getElementById('logDate').value,item:document.getElementById('logItem').value,
+ num:document.getElementById('logNum').value,unit:document.getElementById('logUnit').value});
+ localStorage.setItem(KEY,JSON.stringify(rows));renderLog()};
+render();renderLog();
+</script>
+</body>
+</html>

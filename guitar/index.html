@@ -63,7 +63,7 @@
 
     </div>
   </header>
-  <!-- 吉他練習分項導覽：古典 / 民謠（選民謠時，曲目下拉選單改為 Gemini設計・Muse設計兩個選擇） -->
+  <!-- 吉他練習分項導覽：古典 / 民謠（選民謠直接跳第一首 Gemini 設計版，下拉選單再找第二項 Muse 設計） -->
   <nav aria-label="吉他練習分項" style="background:#1c1917;border-bottom:1px solid #44403c;">
     <div style="max-width:72rem;margin:0 auto;padding:.65rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;">
       <span style="font-weight:800;color:#fde68a;">🎸 吉他練習</span>
@@ -91,7 +91,7 @@
         </div>
       </div>
       <div id="folk-claude-info" hidden style="color:#d6d3d1;font-size:.92rem;line-height:1.6;background:#292524;border:1px solid #57534e;border-radius:.75rem;padding:.6rem .9rem;">
-        <strong style="color:#fde68a;">民謠吉他・Muse 設計：</strong>在 Muse APP 裡的「民謠吉他練習 APP」Space（學和弦、換和弦、節拍器、調音、練習記錄），網站無公開連結，請在 Muse APP 開啟。
+        <strong style="color:#fde68a;">民謠吉他・Muse 設計：</strong>在 Muse APP 裡的「民謠吉他練習 APP」Space（學和弦、換和弦、節拍器、調音、練習記錄），點選後前往網站版練習頁。
       </div>
       <!-- Gemini 原有播放控制（唯一一組，固定在選單下方） -->
       <section class="bg-stone-900 border border-stone-800 rounded-2xl p-3 shadow-lg flex flex-wrap items-center justify-between gap-3">
@@ -2709,8 +2709,7 @@
         if (pieceSelectEl.value === 'gemini') {
           window.location.href = '../folk-guitar/';
         } else if (pieceSelectEl.value === 'claude') {
-          stopPlayback();
-          if (infoEl) infoEl.hidden = false;
+          window.location.href = '../folk-Muse/';
         }
         return;
       }
@@ -2740,7 +2739,7 @@
         renderSelectorButtons();
       }
       classicalBtn.addEventListener('click', () => setGuitarMode('classical'));
-      folkBtn.addEventListener('click', () => setGuitarMode('folk'));
+      folkBtn.addEventListener('click', () => { stopPlayback(); window.location.href = '../folk-guitar/'; }); // 選民謠直接跳第一首 Gemini 設計版，第二項 Muse 設計在該頁下拉選單
     })();
 
     function renderMiniFretboard(activeStrings = [null, null, null, null, null, null]) {
