@@ -830,6 +830,22 @@
           if (parsed.fontSize) appState.fontSize = parsed.fontSize;
           if (parsed.preferredVoiceURI) appState.preferredVoiceURI = parsed.preferredVoiceURI;
           if (parsed.audioEngine) appState.audioEngine = parsed.audioEngine;
+          // Resume where the user left off
+          if (['category','random','autoplay'].includes(parsed.mode)) appState.mode = parsed.mode;
+          if (Number.isInteger(parsed.selectedCatId)) appState.selectedCatId = parsed.selectedCatId;
+          if (Number.isInteger(parsed.catCardIndex)) appState.catCardIndex = parsed.catCardIndex;
+          if (['card','list'].includes(parsed.catViewType)) appState.catViewType = parsed.catViewType;
+          if (parsed.randomScope) appState.randomScope = parsed.randomScope;
+          if (Array.isArray(parsed.randomDeckIds)) {
+            appState.randomDeck = parsed.randomDeckIds.map(id => ALL_CHUNKS.find(c => c.id === id)).filter(Boolean);
+          }
+          if (Number.isInteger(parsed.randomIndex)) appState.randomIndex = Math.min(parsed.randomIndex, Math.max(0, appState.randomDeck.length - 1));
+          if (parsed.apScope) appState.apScope = parsed.apScope;
+          if (typeof parsed.apShuffle === 'boolean') appState.apShuffle = parsed.apShuffle;
+          if (Array.isArray(parsed.apQueueIds)) {
+            appState.apQueue = parsed.apQueueIds.map(id => ALL_CHUNKS.find(c => c.id === id)).filter(Boolean);
+          }
+          if (Number.isInteger(parsed.apIndex)) appState.apIndex = Math.min(parsed.apIndex, Math.max(0, appState.apQueue.length - 1));
         }
       } catch (e) {
         console.warn('Could not load saved progress:', e);
@@ -843,7 +859,18 @@
           starredIds: appState.starredIds,
           fontSize: appState.fontSize,
           preferredVoiceURI: appState.preferredVoiceURI,
-          audioEngine: appState.audioEngine
+          audioEngine: appState.audioEngine,
+          mode: appState.mode,
+          selectedCatId: appState.selectedCatId,
+          catCardIndex: appState.catCardIndex,
+          catViewType: appState.catViewType,
+          randomScope: appState.randomScope,
+          randomDeckIds: appState.randomDeck.map(c => c.id),
+          randomIndex: appState.randomIndex,
+          apScope: appState.apScope,
+          apShuffle: appState.apShuffle,
+          apQueueIds: appState.apQueue.map(c => c.id),
+          apIndex: appState.apIndex
         }));
       } catch (e) {
         console.warn('Could not save progress:', e);
@@ -1564,6 +1591,7 @@ ${examplesHtml}
         }).join('');
       }
       lucide.createIcons();
+      saveProgress();
     }
 
     function jumpToCategoryCard(idx) {
@@ -1690,6 +1718,7 @@ ${examplesHtml}
         maskEn: appState.maskEn
       });
       lucide.createIcons();
+      saveProgress();
     }
 
     function nextRandomCard() {
@@ -1792,6 +1821,7 @@ ${examplesHtml}
       const item = appState.apQueue[appState.apIndex];
       container.innerHTML = renderFlashcard(item, 'ap');
       lucide.createIcons();
+      saveProgress();
     }
 
     function toggleAutoPlay() {
@@ -1853,6 +1883,8 @@ ${examplesHtml}
       }
       lucide.createIcons();
     }
+
+    function saveAutoPlayPosition() { saveProgress(); }
 
     function playCurrentAutoPlayItem() {
       if (!appState.apPlaying || !appState.apQueue.length) return;
@@ -2022,6 +2054,7 @@ ${examplesHtml}
       });
 
       refreshCurrentView();
+      saveProgress();
     }
 
     function setFontSize(size) {
@@ -2103,10 +2136,20 @@ ${examplesHtml}
       setFontSize(appState.fontSize);
       updateProgressUI();
 
-      // Initialize decks for all modes
+      // Restore last position: category, card, mode
+      const catSelect = document.getElementById('category-select');
+      if (catSelect) catSelect.value = String(appState.selectedCatId);
+      const rndSelect = document.getElementById('random-scope-select');
+      if (rndSelect && appState.randomScope) rndSelect.value = appState.randomScope;
+      const apSelect = document.getElementById('ap-scope');
+      if (apSelect && appState.apScope) apSelect.value = appState.apScope;
+      const apShuffleBox = document.getElementById('ap-shuffle');
+      if (apShuffleBox) apShuffleBox.checked = !!appState.apShuffle;
+      if (appState.catViewType === 'list') setCategoryViewType('list');
       renderCategoryMode();
-      rebuildRandomDeck(false);
-      resetAutoPlayQueue();
+      if (appState.randomDeck.length) renderRandomMode(); else rebuildRandomDeck(false);
+      if (appState.apQueue.length) renderAutoPlayCard(); else resetAutoPlayQueue();
+      switchMode(appState.mode);
 
       lucide.createIcons();
     });
