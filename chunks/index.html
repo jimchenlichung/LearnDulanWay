@@ -1383,6 +1383,22 @@
 
       return `
         <article class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border border-cream-200 transition-all">
+          <!-- Per-Chunk Continuous Reading Controls -->
+          <div class="sticky top-2 z-30 mb-3 space-y-2 bg-white/95 backdrop-blur rounded-2xl p-2 shadow-md border border-cream-200">
+            <button id="btn-card-ap-${cardApKey}" onclick="toggleSingleChunkAutoPlay(${item.id}, '${prefix}')" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl ${isCardApActive ? 'bg-amberwarm-600 hover:bg-amberwarm-500 animate-pulse' : 'bg-forest-600 hover:bg-forest-700'} text-white font-bold text-sm shadow-xs transition active:scale-95">
+              <i data-lucide="${isCardApActive ? 'pause-circle' : 'play-circle'}" class="w-4 h-4"></i>
+              <span>${isCardApActive ? '⏸️ 停止連讀本語塊' : `🔊 連續朗讀本語塊全部 ${exList.length} 句範例`}</span>
+            </button>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="toggleSingleChunkLoop()" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border text-xs font-bold transition active:scale-95 ${singleChunkLoop ? 'bg-forest-50 border-forest-400 text-forest-800' : 'bg-cream-50 border-cream-200 text-gray-600 hover:bg-forest-50'}">
+                <span>🔁 循環連讀：${singleChunkLoop ? '開啟' : '關閉'}</span>
+              </button>
+              <button onclick="toggleAutoPlayOnNextCard()" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border text-xs font-bold transition active:scale-95 ${autoPlayOnNextCard ? 'bg-forest-50 border-forest-400 text-forest-800' : 'bg-cream-50 border-cream-200 text-gray-600 hover:bg-forest-50'}">
+                <span>⏭️ 下一句自動播：${autoPlayOnNextCard ? '開啟' : '關閉'}</span>
+              </button>
+            </div>
+          </div>
+
           <!-- Card Header: Category Tag + Number + Star & Mastered Actions -->
           <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-cream-100">
             <div class="flex items-center gap-2">
@@ -1419,22 +1435,6 @@
             <button id="${chunkBtnId}" onclick="speakText('${safeChunk}', 'en', '${chunkBtnId}', null, null, '${chunkLineId}')" class="shrink-0 w-13 h-13 sm:w-14 sm:h-14 rounded-2xl bg-forest-100 hover:bg-forest-200 text-forest-800 flex items-center justify-center shadow-xs transition active:scale-95" title="朗讀語塊">
               <i data-lucide="volume-2" class="w-7 h-7"></i>
             </button>
-          </div>
-
-          <!-- Per-Chunk Continuous Reading Controls -->
-          <div class="mb-3 space-y-2">
-            <button id="btn-card-ap-${cardApKey}" onclick="toggleSingleChunkAutoPlay(${item.id}, '${prefix}')" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl ${isCardApActive ? 'bg-amberwarm-600 hover:bg-amberwarm-500 animate-pulse' : 'bg-forest-600 hover:bg-forest-700'} text-white font-bold text-sm shadow-xs transition active:scale-95">
-              <i data-lucide="${isCardApActive ? 'pause-circle' : 'play-circle'}" class="w-4 h-4"></i>
-              <span>${isCardApActive ? '⏸️ 停止連讀本語塊' : `🔊 連續朗讀本語塊全部 ${exList.length} 句範例`}</span>
-            </button>
-            <div class="flex flex-wrap gap-2">
-              <button onclick="toggleSingleChunkLoop()" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border text-xs font-bold transition active:scale-95 ${singleChunkLoop ? 'bg-forest-50 border-forest-400 text-forest-800' : 'bg-cream-50 border-cream-200 text-gray-600 hover:bg-forest-50'}">
-                <span>🔁 循環連讀：${singleChunkLoop ? '開啟' : '關閉'}</span>
-              </button>
-              <button onclick="toggleAutoPlayOnNextCard()" class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl border text-xs font-bold transition active:scale-95 ${autoPlayOnNextCard ? 'bg-forest-50 border-forest-400 text-forest-800' : 'bg-cream-50 border-cream-200 text-gray-600 hover:bg-forest-50'}">
-                <span>⏭️ 下一句自動播：${autoPlayOnNextCard ? '開啟' : '關閉'}</span>
-              </button>
-            </div>
           </div>
 
           <!-- Examples Section -->
