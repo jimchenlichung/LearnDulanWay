@@ -32,7 +32,12 @@
     }
     /* 播放捲動時，小節不要被固定控制列擋住 */
     [id^="measure-card-"] {
-      scroll-margin-top: 140px;
+      scroll-margin-top: 300px;
+    }
+    @media (min-width: 1024px) {
+      [id^="measure-card-"] {
+        scroll-margin-top: 180px;
+      }
     }
   </style>
 </head>
@@ -73,9 +78,9 @@
   </nav>
 
 
-  <!-- 固定控制列：曲目選單 + 暫停/從頭開始（播放捲動時固定在上方，不隨小節跑） -->
+  <!-- 固定控制列：曲目選單 + Gemini 原有播放控制（播放捲動時固定在上方，不隨小節跑） -->
   <div id="guitar-sticky-controls" style="position:-webkit-sticky;position:sticky;top:0;z-index:999;background:#1c1917;border-bottom:1px solid #44403c;box-shadow:0 6px 18px rgba(0,0,0,.45);">
-    <div class="max-w-6xl mx-auto px-4 py-2.5">
+    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-col gap-2.5">
       <!-- Piece Selector Dropdown -->
       <div class="flex flex-col gap-2 w-full sm:max-w-md">
         <div class="flex items-center gap-2">
@@ -89,12 +94,41 @@
             </svg>
           </div>
         </div>
-        <!-- Pause / Restart (below piece selector) -->
-        <div class="flex items-center gap-2">
-          <button id="btn-pause-top" type="button" class="flex-1 px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-stone-950 font-black text-base border border-amber-300 transition cursor-pointer">⏸ 暫停</button>
-          <button id="btn-restart-top" type="button" class="flex-1 px-4 py-3 rounded-xl bg-stone-100 hover:bg-white active:scale-95 text-stone-950 font-black text-base border border-stone-300 transition cursor-pointer">⏮ 從頭開始</button>
-        </div>
       </div>
+      <!-- Gemini 原有播放控制（唯一一組，固定在選單下方） -->
+      <section class="bg-stone-900 border border-stone-800 rounded-2xl p-3 shadow-lg flex flex-wrap items-center justify-between gap-3">
+        <!-- Transport Buttons -->
+        <div class="flex items-center gap-2">
+          <button id="btn-play" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-stone-950 font-bold text-sm flex items-center gap-2 transition shadow-lg shadow-amber-500/20 cursor-pointer">
+            <svg id="icon-play" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            <span id="text-play">開始播放</span>
+          </button>
+          <button id="btn-stop" class="px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 active:scale-95 text-stone-200 font-medium text-sm flex items-center gap-1.5 transition cursor-pointer">
+            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
+            <span>重頭開始</span>
+          </button>
+        </div>
+
+        <!-- Tempo Slider -->
+        <div class="flex items-center gap-3 bg-stone-950/70 px-4 py-2 rounded-xl border border-stone-800 flex-1 min-w-[220px] max-w-xs">
+          <span class="text-xs font-medium text-stone-400 whitespace-nowrap">速度 BPM</span>
+          <input id="bpm-slider" type="range" min="40" max="140" value="72" class="w-full accent-amber-500 cursor-pointer" />
+          <span id="bpm-value" class="text-sm font-mono-tab font-bold text-amber-400 w-9 text-right">72</span>
+        </div>
+
+        <!-- Toggles: Loop, Metronome, Sound -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-loop" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-amber-500/20 border-amber-500/50 text-amber-300">
+            循環練習：開
+          </button>
+          <button id="btn-metro" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-stone-800 border-stone-700 text-stone-400">
+            節拍器：關
+          </button>
+          <button id="btn-sound" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-amber-500/20 border-amber-500/50 text-amber-300">
+            吉他音效：開
+          </button>
+        </div>
+      </section>
     </div>
   </div>
 
@@ -117,41 +151,6 @@
         <p id="piece-tip" class="text-sm text-stone-300 leading-relaxed">
           保持右手撥弦放鬆，突出高音主旋律的歌唱性。
         </p>
-      </div>
-    </section>
-
-    <!-- Interactive Controls Bar -->
-    <section class="bg-stone-900 border border-stone-800 rounded-2xl p-4 shadow-lg flex flex-wrap items-center justify-between gap-4">
-      <!-- Transport Buttons -->
-      <div class="flex items-center gap-2">
-        <button id="btn-play" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-stone-950 font-bold text-sm flex items-center gap-2 transition shadow-lg shadow-amber-500/20 cursor-pointer">
-          <svg id="icon-play" class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
-          <span id="text-play">開始播放</span>
-        </button>
-        <button id="btn-stop" class="px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 active:scale-95 text-stone-200 font-medium text-sm flex items-center gap-1.5 transition cursor-pointer">
-          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M6 6h12v12H6z"/></svg>
-          <span>重頭開始</span>
-        </button>
-      </div>
-
-      <!-- Tempo Slider -->
-      <div class="flex items-center gap-3 bg-stone-950/70 px-4 py-2 rounded-xl border border-stone-800 flex-1 min-w-[220px] max-w-xs">
-        <span class="text-xs font-medium text-stone-400 whitespace-nowrap">速度 BPM</span>
-        <input id="bpm-slider" type="range" min="40" max="140" value="72" class="w-full accent-amber-500 cursor-pointer" />
-        <span id="bpm-value" class="text-sm font-mono-tab font-bold text-amber-400 w-9 text-right">72</span>
-      </div>
-
-      <!-- Toggles: Loop, Metronome, Sound -->
-      <div class="flex flex-wrap items-center gap-2">
-        <button id="btn-loop" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-amber-500/20 border-amber-500/50 text-amber-300">
-          循環練習：開
-        </button>
-        <button id="btn-metro" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-stone-800 border-stone-700 text-stone-400">
-          節拍器：關
-        </button>
-        <button id="btn-sound" class="px-3.5 py-2 rounded-xl text-xs font-semibold border transition cursor-pointer bg-amber-500/20 border-amber-500/50 text-amber-300">
-          吉他音效：開
-        </button>
       </div>
     </section>
 
@@ -2673,8 +2672,6 @@
     const textPlay = document.getElementById('text-play');
     const iconPlay = document.getElementById('icon-play');
     const btnStop = document.getElementById('btn-stop');
-    const btnPauseTop = document.getElementById('btn-pause-top');
-    const btnRestartTop = document.getElementById('btn-restart-top');
     const btnLoop = document.getElementById('btn-loop');
     const btnMetro = document.getElementById('btn-metro');
     const btnSound = document.getElementById('btn-sound');
@@ -2928,7 +2925,6 @@
       initAudio();
       isPlaying = true;
       textPlay.textContent = '暫停練習';
-      if (btnPauseTop) btnPauseTop.textContent = '⏸ 暫停';
       iconPlay.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
 
       const piece = PRACTICE_SECTIONS[currentDayIndex];
@@ -2973,7 +2969,6 @@
       clearInterval(timerId);
       timerId = null;
       textPlay.textContent = '繼續播放';
-      if (btnPauseTop) btnPauseTop.textContent = '▶ 繼續';
       iconPlay.innerHTML = '<path d="M8 5v14l11-7z"/>';
     }
 
@@ -2983,7 +2978,6 @@
       timerId = null;
       currentStepIdx = -1;
       textPlay.textContent = '開始播放';
-      if (btnPauseTop) btnPauseTop.textContent = '▶ 開始';
       iconPlay.innerHTML = '<path d="M8 5v14l11-7z"/>';
       highlightStep(-1, false);
     }
@@ -2997,16 +2991,6 @@
     });
 
     btnStop.addEventListener('click', stopPlayback);
-
-    btnPauseTop.addEventListener('click', () => {
-      if (isPlaying) pausePlayback();
-      else startPlayback();
-    });
-
-    btnRestartTop.addEventListener('click', () => {
-      stopPlayback();
-      startPlayback();
-    });
 
     bpmSlider.addEventListener('input', (e) => {
       bpm = parseInt(e.target.value, 10);
