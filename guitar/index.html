@@ -50,9 +50,17 @@
         </div>
       </div>
 
-      <!-- Piece Selector Pills -->
-      <div id="piece-selector" class="flex flex-wrap gap-1.5">
-        <!-- Buttons injected by JS -->
+      <!-- Piece Selector Dropdown -->
+      <div class="flex items-center gap-2 flex-1 min-w-[220px] sm:max-w-sm">
+        <label for="piece-select" class="text-xs font-bold text-amber-400 whitespace-nowrap">曲目</label>
+        <div class="relative flex-1">
+          <select id="piece-select" class="w-full appearance-none bg-stone-900 hover:bg-stone-800 text-stone-100 text-xs sm:text-sm font-semibold rounded-xl pl-3 pr-8 py-2 border border-stone-700 focus:border-amber-500 focus:outline-none cursor-pointer transition">
+            <!-- Options injected by JS -->
+          </select>
+          <svg class="w-4 h-4 text-amber-400 pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </div>
       </div>
     </div>
   </header>
@@ -2640,7 +2648,7 @@
       osc.stop(now + 0.06);
     }
 
-    const pieceSelectorEl = document.getElementById('piece-selector');
+    const pieceSelectEl = document.getElementById('piece-select');
     const tabContainerEl = document.getElementById('tab-container');
     const miniFretboardEl = document.getElementById('mini-fretboard');
     const bpmSlider = document.getElementById('bpm-slider');
@@ -2654,21 +2662,20 @@
     const btnSound = document.getElementById('btn-sound');
 
     function renderSelectorButtons() {
-      pieceSelectorEl.innerHTML = '';
+      pieceSelectEl.innerHTML = '';
       PRACTICE_SECTIONS.forEach((item, index) => {
-        const btn = document.createElement('button');
-        const active = index === currentDayIndex;
-        btn.className = active
-          ? 'px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-500 text-stone-950 shadow-md transition cursor-pointer'
-          : 'px-3 py-1.5 rounded-xl text-xs font-medium bg-stone-800 hover:bg-stone-700 text-stone-300 transition cursor-pointer';
-        btn.textContent = `${item.dayLabel}：${item.shortName}`;
-        btn.addEventListener('click', () => {
-          stopPlayback();
-          loadPiece(index);
-        });
-        pieceSelectorEl.appendChild(btn);
+        const opt = document.createElement('option');
+        opt.value = index;
+        opt.textContent = `${item.dayLabel}：${item.shortName}`;
+        pieceSelectEl.appendChild(opt);
       });
+      pieceSelectEl.value = currentDayIndex;
     }
+
+    pieceSelectEl.addEventListener('change', () => {
+      stopPlayback();
+      loadPiece(parseInt(pieceSelectEl.value, 10));
+    });
 
     function renderMiniFretboard(activeStrings = [null, null, null, null, null, null]) {
       miniFretboardEl.innerHTML = '';
