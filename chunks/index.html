@@ -1182,6 +1182,18 @@
       }, 60);
     }
 
+    // Auto-scroll: bring the line being read into view (content moves up)
+    function scrollLineIntoView(lineId) {
+      if (!lineId) return;
+      const el = document.getElementById(lineId);
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const fullyVisible = rect.top >= 0 && rect.bottom <= window.innerHeight;
+      if (!fullyVisible) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
     // Unified Speak Entry Point
     function speakText(text, lang = 'en', btnId = null, rate = null, onEndCallback = null, lineId = null) {
       // Toggle off if user taps the exact same active button
@@ -1192,6 +1204,7 @@
 
       stopSpeech();
       setVisualSpeakingState(btnId, lineId);
+      scrollLineIntoView(lineId);
 
       // Clean ellipsis "..." so TTS reads smoothly
       const cleanText = text.replace(/\.\.\./g, ' ').replace(/\s+/g, ' ').trim();
@@ -1362,7 +1375,7 @@
                   ${ex.zh}
                 </p>
               </div>
-              <button id="${exBtnId}" onclick="speakText('${safeEx}', 'en', '${exBtnId}', null, null, '${exLineId}')" class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white hover:bg-forest-100 text-forest-700 border border-cream-200 flex items-center justify-center shadow-2xs transition active:scale-95" title="朗讀例句 ${num}">
+              <button id="${exBtnId}" onclick="speakText('${safeEx}', 'en', '${exBtnId}', null, ${num < exList.length ? `() => scrollLineIntoView('${prefix}-line-ex${num + 1}-${item.id}')` : 'null'}, '${exLineId}')" class="shrink-0 w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white hover:bg-forest-100 text-forest-700 border border-cream-200 flex items-center justify-center shadow-2xs transition active:scale-95" title="朗讀例句 ${num}">
                 <i data-lucide="volume-2" class="w-5 h-5"></i>
               </button>
             </div>`;
