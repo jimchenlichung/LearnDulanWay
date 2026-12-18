@@ -65,6 +65,14 @@
       scrollbar-width: none;
     }
 
+    /* Fixed repeat controls while continuous reading */
+    .controls-fixed {
+      position: fixed !important;
+      top: 8px; left: 8px; right: 8px;
+      max-width: 56rem; margin: 0 auto;
+      z-index: 999;
+    }
+
     /* Speaking Ripple Animation */
     @keyframes pulse-ring {
       0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(61, 122, 93, 0.7); }
@@ -1271,6 +1279,8 @@
         singleChunkTimer = null;
       }
       if (prevKey) {
+        const ctrl = document.getElementById(`controls-${prevKey}`);
+        if (ctrl) ctrl.classList.remove('controls-fixed');
         const btn = document.getElementById(`btn-card-ap-${prevKey}`);
         if (btn) {
           btn.className = 'w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-forest-600 hover:bg-forest-700 text-white font-bold text-sm shadow-xs transition active:scale-95';
@@ -1305,6 +1315,8 @@
       if (!item) return;
 
       singleChunkPlayingKey = key;
+      const ctrl = document.getElementById(`controls-${key}`);
+      if (ctrl) ctrl.classList.add('controls-fixed');
       const btn = document.getElementById(`btn-card-ap-${key}`);
       if (btn) {
         btn.className = 'w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-amberwarm-600 hover:bg-amberwarm-500 text-white font-bold text-sm shadow-xs transition animate-pulse';
@@ -1384,7 +1396,7 @@
       return `
         <article class="bg-white rounded-3xl p-5 sm:p-7 shadow-md border border-cream-200 transition-all">
           <!-- Per-Chunk Continuous Reading Controls -->
-          <div class="sticky top-2 z-30 mb-3 space-y-2 bg-white/95 backdrop-blur rounded-2xl p-2 shadow-md border border-cream-200">
+          <div id="controls-${cardApKey}" class="sticky top-2 z-30 mb-3 space-y-2 bg-white/95 backdrop-blur rounded-2xl p-2 shadow-md border border-cream-200">
             <button id="btn-card-ap-${cardApKey}" onclick="toggleSingleChunkAutoPlay(${item.id}, '${prefix}')" class="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl ${isCardApActive ? 'bg-amberwarm-600 hover:bg-amberwarm-500 animate-pulse' : 'bg-forest-600 hover:bg-forest-700'} text-white font-bold text-sm shadow-xs transition active:scale-95">
               <i data-lucide="${isCardApActive ? 'pause-circle' : 'play-circle'}" class="w-4 h-4"></i>
               <span>${isCardApActive ? '⏸️ 停止連讀本語塊' : `🔊 連續朗讀本語塊全部 ${exList.length} 句範例`}</span>
