@@ -36,7 +36,7 @@
     }
   </style>
 </head>
-<body class="bg-stone-950 text-stone-100 min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+<body class="bg-stone-950 text-stone-100 min-h-screen selection:bg-amber-500/30 selection:text-amber-200" style="display:block;">
 
   <!-- Top Navigation & Header -->
   <header class="bg-stone-900/90 backdrop-blur-md border-b border-stone-800">
@@ -50,7 +50,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-lg font-bold tracking-tight text-stone-100">古典吉他六線譜互動練習器</h1>
-            <span class="px-2 py-0.5 text-[11px] font-mono-tab font-bold rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40">版本 V2</span>
+            <span class="px-2 py-0.5 text-[11px] font-mono-tab font-bold rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/40">版本 V2・重做版 2026-12-18</span>
           </div>
           <p class="text-xs text-stone-400">邊看邊彈・點擊小節即時重播・尼龍弦即時試聽</p>
         </div>
@@ -68,16 +68,13 @@
       <a href="#claude-folk" style="background:#292524;color:#e7e5e4;font-weight:700;border:1px solid #57534e;padding:.45rem 1rem;border-radius:999px;text-decoration:none;">Muse 設計</a>
     </div>
     <div id="claude-folk" style="max-width:72rem;margin:0 auto;padding:0 1rem .75rem;color:#d6d3d1;font-size:.92rem;line-height:1.6;">
-      <strong style="color:#fde68a;">民謠吉他分兩種設計：</strong>
-      「Gemini 設計」是網站上的跟彈頁（《歡樂年華》＋ O Christmas Tree，點上方按鈕開啟）；
-      「Muse 設計」是 Muse APP 裡的「民謠吉他練習 APP」Space（含一步一步學和弦、慢速換和弦、節拍器、調音與練習記錄），網站上沒有公開連結，請在 Muse APP 裡開啟該 Space。
-      古典吉他則是六線譜互動練習器。
+      <strong style="color:#fde68a;">民謠吉他：</strong>Gemini 設計＝網站跟彈頁（《歡樂年華》＋ O Christmas Tree）；Muse 設計＝Muse APP 裡的「民謠吉他練習 APP」Space（學和弦、換和弦、節拍器、調音、練習記錄），網站無公開連結。
     </div>
   </nav>
 
 
   <!-- 固定控制列：曲目選單 + 暫停/從頭開始（播放捲動時固定在上方，不隨小節跑） -->
-  <div id="guitar-sticky-controls" style="position:sticky;top:0;z-index:50;background:#1c1917;border-bottom:1px solid #44403c;box-shadow:0 6px 18px rgba(0,0,0,.45);">
+  <div id="guitar-sticky-controls" style="position:-webkit-sticky;position:sticky;top:0;z-index:999;background:#1c1917;border-bottom:1px solid #44403c;box-shadow:0 6px 18px rgba(0,0,0,.45);">
     <div class="max-w-6xl mx-auto px-4 py-2.5">
       <!-- Piece Selector Dropdown -->
       <div class="flex flex-col gap-2 w-full sm:max-w-md">
@@ -94,8 +91,8 @@
         </div>
         <!-- Pause / Restart (below piece selector) -->
         <div class="flex items-center gap-2">
-          <button id="btn-pause-top" type="button" class="flex-1 px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 active:scale-95 text-stone-200 font-bold text-sm border border-stone-700 transition cursor-pointer">⏸ 暫停</button>
-          <button id="btn-restart-top" type="button" class="flex-1 px-4 py-2 rounded-xl bg-stone-800 hover:bg-stone-700 active:scale-95 text-stone-200 font-bold text-sm border border-stone-700 transition cursor-pointer">⏮ 從頭開始</button>
+          <button id="btn-pause-top" type="button" class="flex-1 px-4 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 active:scale-95 text-stone-950 font-black text-base border border-amber-300 transition cursor-pointer">⏸ 暫停</button>
+          <button id="btn-restart-top" type="button" class="flex-1 px-4 py-3 rounded-xl bg-stone-100 hover:bg-white active:scale-95 text-stone-950 font-black text-base border border-stone-300 transition cursor-pointer">⏮ 從頭開始</button>
         </div>
       </div>
     </div>
@@ -2931,6 +2928,7 @@
       initAudio();
       isPlaying = true;
       textPlay.textContent = '暫停練習';
+      if (btnPauseTop) btnPauseTop.textContent = '⏸ 暫停';
       iconPlay.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
 
       const piece = PRACTICE_SECTIONS[currentDayIndex];
@@ -2975,6 +2973,7 @@
       clearInterval(timerId);
       timerId = null;
       textPlay.textContent = '繼續播放';
+      if (btnPauseTop) btnPauseTop.textContent = '▶ 繼續';
       iconPlay.innerHTML = '<path d="M8 5v14l11-7z"/>';
     }
 
@@ -2984,6 +2983,7 @@
       timerId = null;
       currentStepIdx = -1;
       textPlay.textContent = '開始播放';
+      if (btnPauseTop) btnPauseTop.textContent = '▶ 開始';
       iconPlay.innerHTML = '<path d="M8 5v14l11-7z"/>';
       highlightStep(-1, false);
     }
@@ -3000,6 +3000,7 @@
 
     btnPauseTop.addEventListener('click', () => {
       if (isPlaying) pausePlayback();
+      else startPlayback();
     });
 
     btnRestartTop.addEventListener('click', () => {
