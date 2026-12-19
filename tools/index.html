@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>共學堂工具圖書館管理系統</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans TC', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        /* 隱藏橫向捲軸但保留滑動能力 */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen pb-24 lg:pb-8">
+
+    <!-- 頂部通知 Toast 容器 -->
+    <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-2rem)] pointer-events-none"></div>
+
+    <!-- 整體版面架構：桌面版左側導覽 + 右側主內容 -->
+    <div class="max-w-7xl mx-auto lg:flex lg:gap-6 lg:p-6">
+
+        <!-- 桌面版左側邊欄 (Sidebar) -->
+        <aside class="hidden lg:flex lg:flex-col lg:w-72 lg:shrink-0 bg-white rounded-2xl shadow-sm border border-slate-200/80 p-5 h-fit sticky top-6">
+            <div class="flex items-center gap-3 pb-5 border-b border-slate-100">
+                <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-500 text-white flex items-center justify-center text-xl shadow-sm">
+                    <i class="fa-solid fa-screwdriver-wrench"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-slate-900 text-lg leading-tight">共學堂工具圖書館</h1>
+                    <p class="text-xs text-slate-500 mt-0.5">閒置工具與生活裝備互助共享</p>
+                </div>
+            </div>
+
+            <!-- 導覽選單 -->
+            <nav class="flex flex-col gap-1.5 my-5" id="desktopNav">
+                <button onclick="switchTab('catalog')" data-tab="catalog" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-teal-50 text-teal-700">
+                    <i class="fa-solid fa-toolbox w-5 text-center"></i>
+                    <span>工具相片目錄與預約</span>
+                </button>
+                <button onclick="switchTab('rentals')" data-tab="rentals" class="nav-btn flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+                    <div class="flex items-center gap-3">
+                        <i class="fa-solid fa-right-left w-5 text-center"></i>
+                        <span>借還點交與排隊管理</span>
+                    </div>
+                    <span id="sidebarActiveBadge" class="px-2 py-0.5 text-xs rounded-full bg-amber-100 text-amber-800 font-semibold">0</span>
+                </button>
+                <button onclick="switchTab('maintenance')" data-tab="maintenance" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+                    <i class="fa-solid fa-screwdriver-wrench w-5 text-center"></i>
+                    <span>故障維修共同分攤</span>
+                </button>
+                <button onclick="switchTab('admin')" data-tab="admin" class="nav-btn flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all">
+                    <i class="fa-solid fa-users-gear w-5 text-center"></i>
+                    <span>後台會員與完整紀錄</span>
+                </button>
+            </nav>
+
+            <!-- 共學堂維修保養基金看板 -->
+            <div class="bg-gradient-to-br from-slate-900 to-slate-800 rounded-2xl p-4 text-white shadow-sm">
+                <div class="flex items-center justify-between text-xs text-slate-300 mb-1">
+                    <span>共學堂維修保養基金池</span>
+                    <i class="fa-solid fa-shield-heart text-emerald-400"></i>
+                </div>
+                <div class="text-2xl font-bold tracking-tight" id="sidebarFundDisplay">NT$ 0</div>
+                <p class="text-[11px] text-slate-300 mt-2 leading-relaxed">
+                    由租金提撥與自由捐累積，故障保養由<span class="text-emerald-300 font-medium">共學堂與承租人共同分擔</span>，提供者 $0 免責。
+                </p>
+            </div>
+
+            <!-- 快速上架按鈕 -->
+            <button onclick="openAddToolModal()" class="mt-4 w-full py-3 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+                <i class="fa-solid fa-plus"></i>
+                <span>提供閒置工具／拍照上架</span>
+            </button>
+        </aside>
+
+        <!-- 主內容區 -->
+        <main class="flex-1 min-w-0">
+
+            <!-- 手機版頂部 Header -->
+            <header class="lg:hidden bg-white border-b border-slate-200 px-4 py-3.5 sticky top-0 z-30">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-teal-600 to-emerald-500 text-white flex items-center justify-center text-base shadow-sm">
+                            <i class="fa-solid fa-screwdriver-wrench"></i>
+                        </div>
+                        <div>
+                            <h1 class="font-bold text-slate-900 text-base leading-tight">共學堂工具圖書館</h1>
+                            <p class="text-[11px] text-slate-500">維修基金：<span id="mobileFundDisplay" class="font-semibold text-teal-700">NT$ 0</span></p>
+                        </div>
+                    </div>
+                    <button onclick="openAddToolModal()" class="px-3.5 py-2 rounded-xl bg-teal-600 text-white text-xs font-semibold shadow-sm flex items-center gap-1.5 active:scale-95 transition-transform">
+                        <i class="fa-solid fa-camera"></i>
+                        <span>提供工具</span>
+                    </button>
+                </div>
+            </header>
+
+            <div class="p-4 lg:p-0 space-y-6">
+
+                <!-- 頂部即時統計摘要卡 (4格) -->
+                <section class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="flex items-center justify-between text-slate-500 text-xs">
+                            <span>館藏工具與裝備</span>
+                            <i class="fa-solid fa-toolbox text-teal-600"></i>
+                        </div>
+                        <div class="text-2xl font-bold text-slate-900 mt-1" id="statTotalTools">0</div>
+                        <div class="text-[11px] text-emerald-600 mt-0.5" id="statAvailableTools">0 件可立即借用</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="flex items-center justify-between text-slate-500 text-xs">
+                            <span>借出與排隊預約</span>
+                            <i class="fa-solid fa-clock-rotate-left text-amber-500"></i>
+                        </div>
+                        <div class="text-2xl font-bold text-slate-900 mt-1" id="statActiveRentals">0</div>
+                        <div class="text-[11px] text-amber-600 mt-0.5" id="statQueueCount">0 人排隊候補中</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="flex items-center justify-between text-slate-500 text-xs">
+                            <span>雙重身分會員</span>
+                            <i class="fa-solid fa-user-check text-indigo-500"></i>
+                        </div>
+                        <div class="text-2xl font-bold text-slate-900 mt-1" id="statTotalMembers">0</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">可出租亦可承租</div>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="flex items-center justify-between text-slate-500 text-xs">
+                            <span>維修保養基金</span>
+                            <i class="fa-solid fa-piggy-bank text-emerald-600"></i>
+                        </div>
+                        <div class="text-2xl font-bold text-teal-700 mt-1" id="statFundBalance">NT$ 0</div>
+                        <div class="text-[11px] text-slate-500 mt-0.5">共學堂＋承租人共擔</div>
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 1: 裝備相片目錄與預約 ==================== -->
+                <section id="tab-catalog" class="tab-section space-y-4">
+                    <!-- 搜尋與下拉分類篩選列（針對手機單手點選最佳化） -->
+                    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-sm">
+                        <div class="flex flex-col lg:flex-row gap-3">
+                            <!-- 關鍵字搜尋 -->
+                            <div class="relative flex-1">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                                <input type="text" id="searchInput" oninput="renderCatalog()" placeholder="搜尋電鑽、高壓清洗機、鋁梯、割草機、衝浪板、帳篷、單車、卡拉OK..." class="w-full pl-10 pr-4 py-3 lg:py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500 focus:bg-white">
+                            </div>
+
+                            <!-- 工具／裝備分類下拉選單（手機全寬好點選） -->
+                            <div class="relative w-full lg:w-64">
+                                <i class="fa-solid fa-layer-group absolute left-3.5 top-1/2 -translate-y-1/2 text-teal-600 text-sm pointer-events-none"></i>
+                                <select id="categoryFilter" onchange="selectCategory(this.value)" class="w-full pl-10 pr-9 py-3 lg:py-2.5 bg-teal-50/60 border border-teal-200 rounded-xl text-sm font-semibold text-slate-800 appearance-none focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer">
+                                    <!-- 由 JS 動態渲染分類選項與件數 -->
+                                </select>
+                                <i class="fa-solid fa-chevron-down absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs pointer-events-none"></i>
+                            </div>
+
+                            <!-- 借用狀態下拉選單 + 登記借出按鈕 -->
+                            <div class="flex gap-2 w-full lg:w-auto">
+                                <div class="relative flex-1 lg:w-44">
+                                    <select id="statusFilter" onchange="renderCatalog()" class="w-full pl-3.5 pr-8 py-3 lg:py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 appearance-none focus:outline-none focus:ring-2 focus:ring-teal-500 cursor-pointer">
+                                        <option value="all">全部借用狀態</option>
+                                        <option value="available">可立即借用</option>
+                                        <option value="rented">借出中（可排隊）</option>
+                                    </select>
+                                    <i class="fa-solid fa-chevron-down absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs pointer-events-none"></i>
+                                </div>
+                                <button onclick="openRentModal()" class="px-4 py-3 lg:py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-sm font-semibold whitespace-nowrap flex items-center justify-center gap-1.5 shadow-sm">
+                                    <i class="fa-solid fa-hand-holding-hand"></i>
+                                    <span>登記借出</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 裝備相片卡片網格 -->
+                    <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                        <!-- 由 JS 動態渲染 -->
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 2: 借還點交與排隊管理 ==================== -->
+                <section id="tab-rentals" class="tab-section hidden space-y-6">
+                    <!-- 進行中借用清單 -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+                            <div>
+                                <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                                    <i class="fa-solid fa-hourglass-half text-amber-500"></i>
+                                    目前借出中裝備與歸還點交
+                                </h2>
+                                <p class="text-xs text-slate-500 mt-0.5">每筆借出皆記錄預計歸還日、借出前點交相片與檢核項目；歸還時將自動通知下一位排隊會員。</p>
+                            </div>
+                            <button onclick="openRentModal()" class="px-4 py-2.5 bg-teal-600 hover:bg-teal-700 text-white rounded-xl text-sm font-semibold flex items-center justify-center gap-2 shrink-0">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>新增借出點交</span>
+                            </button>
+                        </div>
+                        <div id="activeRentalsList" class="mt-4 space-y-3">
+                            <!-- JS 渲染 -->
+                        </div>
+                    </div>
+
+                    <!-- 排隊候補預約名單 -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+                        <div class="pb-4 border-b border-slate-100">
+                            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+                                <i class="fa-solid fa-users-line text-indigo-500"></i>
+                                下一位排隊預約清單
+                            </h2>
+                            <p class="text-xs text-slate-500 mt-0.5">前一位承租人歸還後，可直接點擊「轉正式借出」進入試機與拍照點交程序。</p>
+                        </div>
+                        <div id="queueReservationsList" class="mt-4 space-y-3">
+                            <!-- JS 渲染 -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 3: 故障維修共同分攤 ==================== -->
+                <section id="tab-maintenance" class="tab-section hidden space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+                        <!-- 左側：互動式維修保養費分攤試算與登錄 -->
+                        <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5 space-y-4">
+                            <div class="border-b border-slate-100 pb-3">
+                                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700">提供者 $0 免責保障</span>
+                                <h2 class="text-lg font-bold text-slate-900 mt-2">故障維修／定期保養分攤計算與登錄</h2>
+                                <p class="text-xs text-slate-500 mt-0.5">無論是電鑽碳刷更換、割草機刀片保養、高壓管修補，或戶外／交通／影音設備維修，皆由共學堂基金與承租人合理共擔。</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">選擇維修／保養工具或裝備</label>
+                                    <select id="maintToolSelect" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">相關承租人（定期保養可選無）</label>
+                                    <select id="maintBorrowerSelect" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500"></select>
+                                </div>
+                            </div>
+
+                            <!-- 三種標準分攤情境按鈕 -->
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1.5">選擇損壞或保養情境（可再微調比例）</label>
+                                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <button type="button" onclick="setMaintScenario('wear', 80)" id="scen-wear" class="scen-btn p-3 rounded-xl border-2 border-teal-600 bg-teal-50/70 text-left transition-all">
+                                        <div class="font-bold text-xs text-teal-900">A. 自然耗損／保養</div>
+                                        <div class="text-[11px] text-teal-700 mt-0.5">共學堂 80%・承租 20%</div>
+                                    </button>
+                                    <button type="button" onclick="setMaintScenario('normal_fault', 50)" id="scen-normal_fault" class="scen-btn p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left transition-all">
+                                        <div class="font-bold text-xs text-slate-800">B. 一般使用故障</div>
+                                        <div class="text-[11px] text-slate-500 mt-0.5">共學堂 50%・承租 50%</div>
+                                    </button>
+                                    <button type="button" onclick="setMaintScenario('misuse', 15)" id="scen-misuse" class="scen-btn p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left transition-all">
+                                        <div class="font-bold text-xs text-slate-800">C. 操作不當／擦撞</div>
+                                        <div class="text-[11px] text-slate-500 mt-0.5">共學堂 15%・承租 85%</div>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">維修保養總費用 (NT$)</label>
+                                    <input type="number" id="maintTotalCost" value="1200" min="0" step="50" oninput="updateMaintCalc()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-teal-500">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-semibold text-slate-700 mb-1">共學堂基金分擔比例：<span id="hubRatioLabel" class="text-teal-700 font-bold">80%</span></label>
+                                    <input type="range" id="maintHubRatio" min="0" max="100" step="5" value="80" oninput="updateMaintCalc()" class="w-full accent-teal-600 mt-2.5">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 mb-1">故障原因／保養項目說明</label>
+                                <input type="text" id="maintReason" placeholder="例如：電鑽碳刷磨損更換、割草機刀片研磨上油、高壓清洗機O型環更新" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-teal-500">
+                            </div>
+
+                            <!-- 即時分攤結果預覽盒 -->
+                            <div class="bg-slate-900 text-white rounded-2xl p-4 grid grid-cols-3 gap-2 text-center">
+                                <div class="p-2 rounded-xl bg-white/5">
+                                    <div class="text-[11px] text-slate-300">提供者負擔</div>
+                                    <div class="text-lg font-bold text-emerald-400 mt-0.5">NT$ 0</div>
+                                    <div class="text-[10px] text-emerald-300">安心免責</div>
+                                </div>
+                                <div class="p-2 rounded-xl bg-white/10">
+                                    <div class="text-[11px] text-slate-300">共學堂基金支應</div>
+                                    <div class="text-lg font-bold text-teal-300 mt-0.5" id="calcHubShare">NT$ 960</div>
+                                    <div class="text-[10px] text-slate-300" id="calcHubPct">80%</div>
+                                </div>
+                                <div class="p-2 rounded-xl bg-white/10">
+                                    <div class="text-[11px] text-slate-300">承租人共同負擔</div>
+                                    <div class="text-lg font-bold text-amber-300 mt-0.5" id="calcBorrowerShare">NT$ 240</div>
+                                    <div class="text-[10px] text-slate-300" id="calcBorrowerPct">20%</div>
+                                </div>
+                            </div>
+
+                            <button onclick="submitMaintenanceRecord()" class="w-full py-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-semibold text-sm shadow-sm transition-all flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-file-circle-check"></i>
+                                <span>確認登錄維修分攤並扣抵共學堂基金</span>
+                            </button>
+                        </div>
+
+                        <!-- 右側：維修保養歷史紀錄與分攤辦法 -->
+                        <div class="lg:col-span-5 space-y-4">
+                            <div class="bg-gradient-to-br from-teal-700 to-emerald-700 text-white rounded-2xl p-5 shadow-sm">
+                                <h3 class="font-bold text-base flex items-center gap-2">
+                                    <i class="fa-solid fa-scale-balanced"></i>
+                                    工具與各類裝備維修共擔原則
+                                </h3>
+                                <ul class="text-xs text-teal-50 space-y-2 mt-3 leading-relaxed">
+                                    <li>• <strong>電動／木工／農園工具：</strong>碳刷磨損、刀片鈍化研磨、潤滑上油由共學堂基金 80%~100% 支應；無水空轉或摔落損壞按比例共擔。</li>
+                                    <li>• <strong>水域／露營裝備：</strong>海鹽清洗、營柱繩索老化屬自然耗損；板身裂痕或帳布破損由承租人與基金按責分擔。</li>
+                                    <li>• <strong>單車／汽機車／影音設備：</strong>機油輪胎與線材耗材由基金支應；借用期間擦撞車損或液體潑灑依點交相片比對分攤。</li>
+                                </ul>
+                            </div>
+
+                            <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+                                <h3 class="font-bold text-slate-900 text-base mb-3">近期維修與保養分攤紀錄</h3>
+                                <div id="maintenanceHistoryList" class="space-y-3 max-h-96 overflow-y-auto pr-1">
+                                    <!-- JS 渲染 -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ==================== TAB 4: 後台會員與完整紀錄 ==================== -->
+                <section id="tab-admin" class="tab-section hidden space-y-6">
+                    <!-- 後台權限與匯出工具列 -->
+                    <div class="bg-slate-900 text-white rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-400/20 text-amber-300 border border-amber-400/30">後台管理中心</span>
+                                <h2 class="text-lg font-bold">雙重身分會員與完整點交／帳務紀錄</h2>
+                            </div>
+                            <p class="text-xs text-slate-300 mt-1">每位會員皆可同時作為「裝備提供者（出租人）」與「承租人」。對外目錄自動遮罩個資，後台可切換檢視完整聯絡資訊。</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 shrink-0">
+                            <button onclick="togglePrivacyMode()" id="privacyToggleBtn" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-2 transition-all">
+                                <i class="fa-solid fa-eye-slash"></i>
+                                <span>目前：隱私遮罩模式</span>
+                            </button>
+                            <button onclick="openAddMemberModal()" class="px-3.5 py-2 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-all">
+                                <i class="fa-solid fa-user-plus"></i>
+                                <span>新增會員</span>
+                            </button>
+                            <button onclick="exportFullCSV()" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs font-bold flex items-center gap-1.5 transition-all">
+                                <i class="fa-solid fa-file-csv"></i>
+                                <span>匯出完整紀錄 CSV</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 會員管理表格/卡片 -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+                        <h3 class="font-bold text-slate-900 text-base mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-address-card text-teal-600"></i>
+                            會員名冊（提供者／承租人雙重身分）
+                        </h3>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left border-collapse text-sm">
+                                <thead>
+                                    <tr class="border-b border-slate-200 text-xs text-slate-500">
+                                        <th class="py-3 px-3">會員編號／姓名</th>
+                                        <th class="py-3 px-3">聯絡電話</th>
+                                        <th class="py-3 px-3">所在位置／交付地標</th>
+                                        <th class="py-3 px-3">駕照／特殊資格</th>
+                                        <th class="py-3 px-3 text-center">提供裝備數</th>
+                                        <th class="py-3 px-3 text-center">承租次數</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="membersTableBody" class="divide-y divide-slate-100">
+                                    <!-- JS 渲染 -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- 完整歷史租借與點交相片總帳 -->
+                    <div class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-5">
+                        <h3 class="font-bold text-slate-900 text-base mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-clipboard-list text-indigo-600"></i>
+                            完整租借、自由捐分潤與點交相片紀錄
+                        </h3>
+                        <div id="fullRentalHistoryList" class="space-y-2.5">
+                            <!-- JS 渲染 -->
+                        </div>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- 手機版底部拇指導覽列 -->
+    <nav class="lg:hidden fixed bottom-0 inset-x-0 bg-white border-t border-slate-200 z-40 px-2 py-1.5 grid grid-cols-4 gap-1 shadow-lg">
+        <button onclick="switchTab('catalog')" data-tab="catalog" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-teal-700 bg-teal-50 font-semibold text-[11px]">
+            <i class="fa-solid fa-toolbox text-base mb-0.5"></i>
+            <span>工具目錄</span>
+        </button>
+        <button onclick="switchTab('rentals')" data-tab="rentals" class="mobile-nav-btn relative flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-medium text-[11px]">
+            <i class="fa-solid fa-right-left text-base mb-0.5"></i>
+            <span>借還排隊</span>
+            <span id="mobileActiveBadge" class="absolute top-1 right-4 px-1.5 py-0.2 text-[10px] rounded-full bg-amber-500 text-white font-bold">0</span>
+        </button>
+        <button onclick="switchTab('maintenance')" data-tab="maintenance" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-medium text-[11px]">
+            <i class="fa-solid fa-screwdriver-wrench text-base mb-0.5"></i>
+            <span>維修分攤</span>
+        </button>
+        <button onclick="switchTab('admin')" data-tab="admin" class="mobile-nav-btn flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-500 font-medium text-[11px]">
+            <i class="fa-solid fa-users-gear text-base mb-0.5"></i>
+            <span>後台紀錄</span>
+        </button>
+    </nav>
+
+    <!-- ==================== MODAL 1: 提供閒置裝備／拍照上架 ==================== -->
+    <div id="addToolModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-xl my-8 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">提供家中閒置工具／裝備拍照上架</h3>
+                    <p class="text-xs text-slate-500">歡迎分享閒置修繕農園工具、戶外運動、交通或影音設備</p>
+                </div>
+                <button onclick="closeModal('addToolModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="addToolForm" onsubmit="handleAddTool(event)" class="space-y-4 mt-4">
+                <!-- 相片上傳與即時預覽區 -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1.5">裝備實拍相片（支援手機直接拍照、即時鏡頭或相簿上傳）</label>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+                        <div class="relative aspect-16/10 w-full rounded-xl overflow-hidden bg-slate-100 border-2 border-dashed border-slate-300 flex items-center justify-center">
+                            <img id="newToolPhotoPreview" src="https://placehold.co/640x400/e2e8f0/475569?text=點擊拍照或從相簿選擇相片" alt="預覽相片" class="w-full h-full object-cover">
+                        </div>
+                        <div class="space-y-2">
+                            <!-- 原生手機相機按鈕：使用透明覆蓋 input 確保手機 WebView 直接觸發後鏡頭 -->
+                            <div class="grid grid-cols-2 gap-2">
+                                <div class="relative overflow-hidden rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold py-2.5 px-3 flex items-center justify-center gap-1.5 shadow-xs">
+                                    <i class="fa-solid fa-camera"></i>
+                                    <span>手機相機拍照</span>
+                                    <input type="file" id="newToolCameraFile" accept="image/*" capture="environment" onchange="previewUploadedPhoto(this, 'newToolPhotoPreview')" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                                </div>
+                                <div class="relative overflow-hidden rounded-xl bg-teal-50 hover:bg-teal-100 text-teal-800 border border-teal-200 text-xs font-semibold py-2.5 px-3 flex items-center justify-center gap-1.5">
+                                    <i class="fa-regular fa-images"></i>
+                                    <span>從相簿選圖</span>
+                                    <input type="file" id="newToolPhotoFile" accept="image/*" onchange="previewUploadedPhoto(this, 'newToolPhotoPreview')" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                                </div>
+                            </div>
+                            <!-- 網頁即時鏡頭拍照（當 App 內嵌預覽阻擋原生檔案相機時的替代方案） -->
+                            <button type="button" onclick="openLiveCamera('newToolPhotoPreview', null)" class="w-full py-2 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold flex items-center justify-center gap-1.5 transition-all">
+                                <i class="fa-solid fa-video"></i>
+                                <span>開啟網頁即時鏡頭拍照（免跳出視窗）</span>
+                            </button>
+                            <input type="url" id="newToolPhotoUrl" oninput="if(this.value) document.getElementById('newToolPhotoPreview').src = this.value" placeholder="或貼上外部相片網址 (選填)" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-teal-500">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">工具／裝備名稱 *</label>
+                        <input type="text" id="newToolName" required placeholder="如：Makita 震動電鑽、八尺鋁梯、割草機、衝浪板" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">工具／裝備類別 *</label>
+                        <select id="newToolCategory" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                            <option value="power_wood">🛠️ 電動・木工與水電修繕工具</option>
+                            <option value="garden_house">🪜 農園整理・清洗機與長梯工具</option>
+                            <option value="water">🌊 水域衝浪與救生 (衝浪板/浮板/救生)</option>
+                            <option value="camping">⛺ 露營與戶外野炊 (帳篷/露天帳/桌椅餐具)</option>
+                            <option value="vehicle">🚲 單車與汽機車 (單車/機車/共享轎車)</option>
+                            <option value="av">🎤 影音與派對設備 (電視/投影機/卡拉OK)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">提供者（會員） *</label>
+                        <select id="newToolOwner" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">存放位置 *</label>
+                        <select id="newToolStorage" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                            <option value="共學堂集中存放">共學堂集中存放（志工協助點交）</option>
+                            <option value="提供者自宅／車棚">提供者自宅／車棚存放（大型裝備／車輛）</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">交付地點與方法 *</label>
+                        <input type="text" id="newToolDelivery" required placeholder="如：共學堂櫃檯自取、村口車棚面交試車" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">基礎租賃費 (NT$ / 日，填 0 為純自由捐) *</label>
+                        <input type="number" id="newToolFee" required min="0" value="150" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">隨附配件與借用注意事項（點交必檢核）</label>
+                    <textarea id="newToolAccessories" rows="2" placeholder="如：含腳繩、板舵與救生衣1件；或轎車需查驗汽車駕照、滿油借滿油還" class="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-sm"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('addToolModal')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium">取消</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm">確認拍照上架</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 2: 相片燈箱與歷史點交相片檢視 (Lightbox) ==================== -->
+    <div id="photoLightboxModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl my-8">
+            <div class="relative aspect-16/10 bg-slate-900">
+                <img id="lightboxMainImg" src="" alt="裝備大圖" class="w-full h-full object-contain">
+                <button onclick="closeModal('photoLightboxModal')" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+                <span id="lightboxBadge" class="absolute bottom-3 left-3 px-3 py-1 rounded-full text-xs font-semibold bg-black/65 text-white"></span>
+            </div>
+            <div class="p-5 space-y-3">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                    <div>
+                        <h3 id="lightboxTitle" class="text-lg font-bold text-slate-900"></h3>
+                        <p id="lightboxMeta" class="text-xs text-slate-500 mt-0.5"></p>
+                    </div>
+                    <div id="lightboxPrice" class="text-right font-bold text-teal-700 text-base"></div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 leading-relaxed" id="lightboxAccessories"></div>
+
+                <!-- 歷次點交實拍相片縮圖列 -->
+                <div>
+                    <h4 class="text-xs font-bold text-slate-700 mb-2 flex items-center gap-1.5">
+                        <i class="fa-solid fa-images text-teal-600"></i>
+                        <span>裝備主相片與歷次借還點交實拍紀錄（點擊切換檢視）</span>
+                    </h4>
+                    <div id="lightboxGallery" class="flex gap-2.5 overflow-x-auto pb-1">
+                        <!-- JS 渲染縮圖 -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 3: 登記借出（含三步驟檢核＋點交拍照存證） ==================== -->
+    <div id="rentModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-xl my-8 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">裝備借出點交與拍照存證</h3>
+                    <p class="text-xs text-slate-500">確認外觀配件、拍攝借出前相片，保障提供者與承租人雙方權益</p>
+                </div>
+                <button onclick="closeModal('rentModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="rentForm" onsubmit="handleRentSubmit(event)" class="space-y-4 mt-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">選擇要借出的裝備 *</label>
+                    <select id="rentToolSelect" required onchange="onRentToolChange()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
+                    <div id="rentToolAlert" class="hidden mt-2 p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800"></div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">承租人（會員） *</label>
+                        <select id="rentBorrowerSelect" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">預計歸還日期 *（將公開顯示於目錄）</label>
+                        <input type="date" id="rentDueDate" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    </div>
+                </div>
+
+                <!-- 借出前點交拍照存證 -->
+                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-slate-800"><i class="fa-solid fa-camera text-teal-600 mr-1"></i>借出前現況拍照存證</span>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <div class="relative overflow-hidden px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold flex items-center gap-1">
+                                <i class="fa-solid fa-camera"></i>
+                                <span>相機拍照</span>
+                                <input type="file" id="rentHandoverCameraFile" accept="image/*" capture="environment" onchange="previewUploadedPhoto(this, 'rentHandoverPreview', 'rentHandoverPreviewWrap')" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                            </div>
+                            <button type="button" onclick="openLiveCamera('rentHandoverPreview', 'rentHandoverPreviewWrap')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold flex items-center gap-1">
+                                <i class="fa-solid fa-video"></i>
+                                <span>即時鏡頭</span>
+                            </button>
+                            <div class="relative overflow-hidden px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold flex items-center gap-1">
+                                <i class="fa-regular fa-image"></i>
+                                <span>相簿</span>
+                                <input type="file" id="rentHandoverPhotoFile" accept="image/*" onchange="previewUploadedPhoto(this, 'rentHandoverPreview', 'rentHandoverPreviewWrap')" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="rentHandoverPreviewWrap" class="hidden">
+                        <img id="rentHandoverPreview" src="" alt="借出點交照" class="w-full h-36 object-cover rounded-lg border border-slate-200">
+                    </div>
+                    <p class="text-[11px] text-slate-500">建議拍攝：電鑽配件盒、清洗機噴頭、衝浪板板身、汽機車油表／車身外觀。</p>
+                </div>
+
+                <!-- 必勾選三步驟檢核 (動態加入汽機車駕照提示) -->
+                <div class="space-y-2 bg-teal-50/60 border border-teal-200/80 rounded-xl p-3.5">
+                    <div class="text-xs font-bold text-teal-900 mb-1">點交必備三步驟檢核：</div>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer">
+                        <input type="checkbox" required class="mt-0.5 accent-teal-600">
+                        <span id="rentCheckStep1">已當面清點配件齊全並試機正常（外觀、開機、配件袋無缺漏）。</span>
+                    </label>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer">
+                        <input type="checkbox" required class="mt-0.5 accent-teal-600">
+                        <span>已完成借出前現況拍照或雙方確認既有使用痕跡。</span>
+                    </label>
+                    <label class="flex items-start gap-2 text-xs text-slate-700 cursor-pointer">
+                        <input type="checkbox" required class="mt-0.5 accent-teal-600">
+                        <span>承租人同意「清潔歸還」及「故障維修由共學堂與承租人共同承擔（提供者免責）」條款。</span>
+                    </label>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('rentModal')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium">取消</button>
+                    <button type="submit" id="rentSubmitBtn" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm">確認完成借出</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 4: 排隊預約（針對已借出裝備） ==================== -->
+    <div id="queueModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">排隊預約借用</h3>
+                    <p class="text-xs text-slate-500">前一位歸還點交完成時，系統將第一時間提醒您取件</p>
+                </div>
+                <button onclick="closeModal('queueModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="queueForm" onsubmit="handleQueueSubmit(event)" class="space-y-4 mt-4">
+                <input type="hidden" id="queueToolId">
+                <div id="queueToolInfoBox" class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-1"></div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">預約承租人（會員） *</label>
+                    <select id="queueBorrowerSelect" required class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm"></select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">希望取件日期 *</label>
+                        <input type="date" id="queueStartDate" required class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">預計借用天數 *</label>
+                        <input type="number" id="queueDays" required min="1" max="30" value="2" class="w-full px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                    </div>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('queueModal')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium">取消</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold shadow-sm">加入排隊候補</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 5: 歸還點交、拍照與租金／自由捐結算 ==================== -->
+    <div id="returnModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-5 sm:p-6 shadow-xl my-8">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">歸還驗收、拍照與租金／自由捐結算</h3>
+                    <p class="text-xs text-slate-500">租金提撥 30% ＋ 自由捐 100% 將自動撥入共學堂維修保養基金</p>
+                </div>
+                <button onclick="closeModal('returnModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="returnForm" onsubmit="handleReturnSubmit(event)" class="space-y-4 mt-4">
+                <input type="hidden" id="returnRentalId">
+                <div id="returnSummaryBox" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs space-y-1"></div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">應收基礎租金 (NT$)</label>
+                        <input type="number" id="returnBaseFee" min="0" required oninput="updateReturnSplitPreview()" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm font-semibold">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">承租人隨喜自由捐 (NT$)</label>
+                        <input type="number" id="returnDonation" min="0" value="100" oninput="updateReturnSplitPreview()" class="w-full px-3.5 py-2.5 bg-emerald-50/60 border border-emerald-300 rounded-xl text-sm font-semibold text-emerald-800">
+                    </div>
+                </div>
+
+                <!-- 歸還點交拍照 -->
+                <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <span class="text-xs font-bold text-slate-700"><i class="fa-solid fa-camera text-teal-600 mr-1"></i>歸還驗收拍照（選填）</span>
+                        <div class="flex flex-wrap items-center gap-1.5">
+                            <div class="relative overflow-hidden px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-semibold flex items-center gap-1">
+                                <i class="fa-solid fa-camera"></i>
+                                <span>相機拍照</span>
+                                <input type="file" id="returnCameraFile" accept="image/*" capture="environment" onchange="previewUploadedPhoto(this, 'returnPhotoPreview', 'returnPhotoPreviewWrap')" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                            </div>
+                            <button type="button" onclick="openLiveCamera('returnPhotoPreview', 'returnPhotoPreviewWrap')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 text-white text-xs font-semibold flex items-center gap-1">
+                                <i class="fa-solid fa-video"></i>
+                                <span>即時鏡頭</span>
+                            </button>
+                            <div class="relative overflow-hidden px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 text-xs font-semibold flex items-center gap-1">
+                                <i class="fa-regular fa-image"></i>
+                                <span>相簿</span>
+                                <input type="file" id="returnPhotoFile" accept="image/*" onchange="previewUploadedPhoto(this, 'returnPhotoPreview', 'returnPhotoPreviewWrap')" class="absolute inset-0 w-full h-full opacity-0 cursor-pointer">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="returnPhotoPreviewWrap" class="hidden">
+                        <img id="returnPhotoPreview" src="" alt="歸還驗收照" class="w-full h-32 object-cover rounded-lg">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">歸還狀況檢核</label>
+                    <select id="returnCondition" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                        <option value="完好且已清潔歸位">✅ 完好且已清潔歸位（沙水沖淨／油量補足／配件齊全）</option>
+                        <option value="發現耗損或故障，需轉維修分攤">⚠️ 發現耗損或故障（結算後引導至維修分攤計算器）</option>
+                    </select>
+                </div>
+
+                <div id="returnSplitPreview" class="p-3 rounded-xl bg-teal-900 text-white text-xs flex justify-between items-center"></div>
+
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('returnModal')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium">取消</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm">完成歸還入帳</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 6: 新增雙重身分會員 ==================== -->
+    <div id="addMemberModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-5 sm:p-6 shadow-xl">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div>
+                    <h3 class="text-lg font-bold text-slate-900">新增共學堂會員</h3>
+                    <p class="text-xs text-slate-500">完成基本登記後，即可同時出借閒置裝備與承租他人裝備</p>
+                </div>
+                <button onclick="closeModal('addMemberModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <form id="addMemberForm" onsubmit="handleAddMember(event)" class="space-y-3.5 mt-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">真實姓名／熟識稱呼 *</label>
+                    <input type="text" id="memName" required placeholder="如：林海恩（阿海）" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">手機號碼 *</label>
+                    <input type="tel" id="memPhone" required placeholder="0912-345-678" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">所在區域／方便面交地點 *</label>
+                    <input type="text" id="memLocation" required placeholder="如：村內北區／共學堂步行3分鐘" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-700 mb-1">具備駕照或裝備操作資格（借汽機車檢核用）</label>
+                    <input type="text" id="memLicense" placeholder="如：普通小型車駕照、普通重機駕照" class="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm">
+                </div>
+                <div class="flex justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeModal('addMemberModal')" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-sm font-medium">取消</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold">儲存會員</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL 7: 網頁即時鏡頭拍照 (WebRTC 雙鏡頭支援) ==================== -->
+    <div id="liveCameraModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-slate-900 text-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-700">
+            <div class="flex items-center justify-between px-4 py-3 border-b border-slate-800">
+                <div class="flex items-center gap-2 text-sm font-bold">
+                    <i class="fa-solid fa-camera-retro text-teal-400"></i>
+                    <span>即時鏡頭拍照</span>
+                </div>
+                <button type="button" onclick="closeLiveCamera()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="relative aspect-4/3 bg-black flex items-center justify-center overflow-hidden">
+                <video id="liveCameraVideo" autoplay playsinline muted class="w-full h-full object-cover"></video>
+                <div id="liveCameraError" class="hidden p-5 text-center text-xs text-amber-300 leading-relaxed"></div>
+            </div>
+            <div class="p-4 flex items-center justify-between gap-2 bg-slate-900">
+                <button type="button" onclick="switchCameraFacing()" class="px-3.5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-semibold flex items-center gap-1.5">
+                    <i class="fa-solid fa-rotate"></i>
+                    <span>切換前後鏡頭</span>
+                </button>
+                <button type="button" id="captureSnapBtn" onclick="captureLivePhoto()" class="flex-1 py-2.5 px-4 rounded-xl bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg">
+                    <i class="fa-solid fa-circle-dot"></i>
+                    <span>按下快門拍照</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // 1. 工具與裝備類別定義
+        // =========================================================================
+        const CATEGORIES = {
+            all: { label: '全部類別', emoji: '📦', icon: 'fa-border-all', badgeClass: 'bg-slate-100 text-slate-700' },
+            power_wood: {
+                label: '電動・木工水電工具',
+                emoji: '🛠️',
+                icon: 'fa-screwdriver-wrench',
+                badgeClass: 'bg-amber-50 text-amber-800 border-amber-300',
+                defaultImg: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80',
+                fallbackImg: 'https://placehold.co/640x400/d97706/ffffff?text=Power+%26+Wood+Tools'
+            },
+            garden_house: {
+                label: '農園・清洗與長梯',
+                emoji: '🪜',
+                icon: 'fa-trowel-bricks',
+                badgeClass: 'bg-teal-50 text-teal-800 border-teal-300',
+                defaultImg: 'https://images.unsplash.com/photo-1581147036324-c17ac41dfa6c?auto=format&fit=crop&w=800&q=80',
+                fallbackImg: 'https://placehold.co/640x400/0f766e/ffffff?text=Garden+%26+Ladder+Tools'
+            },
+            water: {
+                label: '水域衝浪・救生',
+                emoji: '🌊',
+                icon: 'fa-water',
+                badgeClass: 'bg-cyan-50 text-cyan-700 border-cyan-200',
+                defaultImg: 'https://images.unsplash.com/photo-1531722569936-825d3dd91b15?auto=format&fit=crop&w=800&q=80',
+                fallbackImg: 'https://placehold.co/640x400/0891b2/ffffff?text=Surf+%26+Water+Gear'
+            },
+            camping: {
+                label: '露營帳篷・桌椅餐具',
+                emoji: '⛺',
+                icon: 'fa-campground',
+                badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                defaultImg: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80',
+                fallbackImg: 'https://placehold.co/640x400/059669/ffffff?text=Camping+%26+Outdoor'
+            },
+            vehicle: {
+                label: '單車・機車・轎車',
+                emoji: '🚲',
+                icon: 'fa-car-side',
+                badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+                defaultImg: 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?auto=format&fit=crop&w=800&q=80',
+                fallbackImg: 'https://placehold.co/640x400/4f46e5/ffffff?text=Bike+%26+Vehicles'
+            },
+            av: {
+                label: '電視・投影機・卡拉OK',
+                emoji: '🎤',
+                icon: 'fa-microphone-lines',
+                badgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
+                defaultImg: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80',
+                fallbackImg: 'https://placehold.co/640x400/7e22ce/ffffff?text=TV+Projector+Karaoke'
+            }
+        };
+
+        // 輔助函式：取得相對於今日的 YYYY-MM-DD 日期字串
+        function getOffsetDateStr(offsetDays) {
+            const d = new Date();
+            d.setDate(d.getDate() + offsetDays);
+            return d.toISOString().split('T')[0];
+        }
+
+        // =========================================================================
+        // 2. 系統核心狀態資料 (第一版工具類為主軸置頂，並整合延伸共享裝備)
+        // =========================================================================
+        const state = {
+            activeTab: 'catalog',
+            selectedCategory: 'all',
+            adminFullView: false, // false = 隱私遮罩模式, true = 後台完整個資模式
+            maintenanceFund: 8650,
+            currentUploadPreviewUrl: '',
+            currentRentPhotoUrl: '',
+            currentReturnPhotoUrl: '',
+
+            // 雙重身分會員清單
+            members: [
+                { id: 'M01', name: '張木工', phone: '0933-512-990', location: '村內南區木工坊（近國小）', license: '小型車駕照、乙級木工證' },
+                { id: 'M02', name: '王農夫', phone: '0919-620-418', location: '北側果園農舍路口', license: '小型車駕照、農機操作熟練' },
+                { id: 'M03', name: '陳海風', phone: '0912-348-821', location: '舊街北段車棚（近海邊步道）', license: '汽車駕照、普通重機駕照' },
+                { id: 'M04', name: '林山嵐', phone: '0928-765-109', location: '共學堂旁巷口 12 號', license: '汽車駕照、水電DIY志工' },
+                { id: 'M05', name: '許樂音', phone: '0955-801-334', location: '共學堂二樓教室', license: '普通重機駕照' },
+                { id: 'M06', name: '黃小葵', phone: '0966-219-450', location: '東側民宿街轉角', license: '汽車駕照、普通重機駕照' }
+            ],
+
+            // 館藏清單：第一版核心修繕／木工／農園／清洗工具為主軸 (T01~T06)，延伸生活裝備為輔 (T07~T11)
+            tools: [
+                {
+                    id: 'T01',
+                    name: 'Makita 牧田 18V 充電式震動電鑽／起子機雙電組',
+                    category: 'power_wood',
+                    ownerId: 'M01',
+                    storage: '共學堂集中存放',
+                    delivery: '共學堂一樓工具櫃檯當面試機點交',
+                    feePerDay: 80,
+                    accessories: '含 18V 5.0Ah 電池2顆、快充座、水泥鑽尾與木工批頭組（共24件收納盒）。歸還前請擦拭粉塵。',
+                    photo: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80',
+                    gallery: [
+                        { url: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80', label: '電鑽主機與雙電池配件實拍' },
+                        { url: 'https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=800&q=80', label: '鑽尾與工具箱清點照' }
+                    ]
+                },
+                {
+                    id: 'T02',
+                    name: '凱馳 K3 高壓清洗機（洗庭院青苔／紗窗／農具／車輛）',
+                    category: 'garden_house',
+                    ownerId: 'M04',
+                    storage: '共學堂集中存放',
+                    delivery: '共學堂一樓工具牆試水壓點交',
+                    feePerDay: 100,
+                    accessories: '含 8米高壓管、螺旋噴頭、扇形高低壓噴槍、進水快接頭。注意：務必先接通水源排氣再開機，嚴禁無水空轉。',
+                    photo: 'https://images.unsplash.com/photo-1581147036324-c17ac41dfa6c?auto=format&fit=crop&w=800&q=80',
+                    gallery: [
+                        { url: 'https://images.unsplash.com/photo-1581147036324-c17ac41dfa6c?auto=format&fit=crop&w=800&q=80', label: '高壓清洗機與噴槍組實拍照' }
+                    ]
+                },
+                {
+                    id: 'T03',
+                    name: '八尺加厚鋁合金摺疊人字長梯（換燈泡／修剪樹枝／油漆）',
+                    category: 'garden_house',
+                    ownerId: 'M02',
+                    storage: '提供者自宅／車棚',
+                    delivery: '北側果園農舍路口自取（休旅車後座倒平或貨車可載）',
+                    feePerDay: 50,
+                    accessories: '展開高度約 240 公分，附防滑腳墊與安全扣環。使用時請確認四腳平穩落地並扣好橫桿。',
+                    photo: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
+                    gallery: [
+                        { url: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80', label: '鋁合金人字梯外觀與防滑腳墊照' }
+                    ]
+                },
+                {
+                    id: 'T04',
+                    name: 'BOSCH 手提木工圓鋸機＋電動砂紙打磨機組',
+                    category: 'power_wood',
+                    ownerId: 'M01',
+                    storage: '共學堂集中存放',
+                    delivery: '共學堂木工桌試機教學後自取',
+                    feePerDay: 120,
+                    accessories: '含 7吋木工鋸片、平行導規、六角板手、集塵袋與砂紙機（砂紙耗材請自備或現場自由捐取用），附護目鏡1副。',
+                    photo: 'https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=800&q=80',
+                    gallery: [
+                        { url: 'https://images.unsplash.com/photo-1530124566582-a618bc2615dc?auto=format&fit=crop&w=800&q=80', label: '木工圓鋸機與護罩安全檢核照' }
+                    ]
+                },
+                {
+                    id: 'T05',
+                    name: '充電式無刷割草機＋防護面罩＆牛筋繩組',
+                    category: 'garden_house',
+                    ownerId: 'M02',
+                    storage: '共學堂集中存放',
+                    delivery: '共學堂一樓倉庫點交（免調汽油，安靜好上手）',
+                    feePerDay: 120,
+                    accessories: '含 36V 大容量電池組、充電器、肩背帶、防噴石護裙、護目面罩與牛筋繩盤。歸還前請清除刀頭纏繞雜草。',
+                    photo: 'https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?auto=format&fit=crop&w=800&q=80',
+                    gallery: [
+                        { url: 'https://images.unsplash.com/photo-1592417817098-8fd3d9eb14a5?auto=format&fit=crop&w=800&q=80', label: '農園割草整理裝備實拍照' }
+                    ]
+                },
+                {
+                    id: 'T06',
+                    name: '居家水電修繕萬用工具箱（含三用電表／管鉗／熱熔膠槍）',
+                    category: 'power_wood',
+                    ownerId: 'M04',
+                    storage: '共學堂集中存放',
+                    delivery: '共學堂櫃檯隨時點交借還（純公益免定額租金，歡迎自由捐）',
+                    feePerDay: 0,
+                    accessories: '含數位三用電表、活動扳手、水管鉗、剝線鉗、止洩帶、水平尺、大功率熱熔膠槍與套筒組（共38件）。',
+                    photo: 'https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?auto=format&fit=crop&w=800&q=80',
+                    gallery: [
+                        { url: 'https://images.unsplash.com/photo-1586864387967-d02ef85d93e8?auto=format&fit=crop&w=800&q=80', label: '萬用手工具箱內部配件一覽照' }
+                    ]
+                },
+                {
+                    id: 'T07',
+                    name: '9呎長板衝浪板＋初學浮板＆成人救生衣組',
+                    category: 'water',
+                    ownerId: 'M03',
+                    storage: '提供者自宅／車棚',
+                    delivery: '舊街北段車棚面交（附車頂軟墊綁帶）',
+                    feePerDay: 250,
+                    accessories: '含 9呎腳繩、Single Fin 尾舵、練習浮板1塊、認證救生衣2件。上岸請務必以清水沖洗海鹽。',
+                    photo: 'https://images.unsplash.com/photo-1531722569936-825d3dd91b15?auto=format&fit=crop&w=800&q=80',
+                    gallery: [
+                        { url: 'https://images.unsplash.com/photo-1531722569936-825d3dd91b15?auto=format&fit=crop&w=800&q=80', label: '衝浪板與救生浮板組主相片' }
+                    ]
+                },
+                {
+                    id: 'T08',
+                    name: '六人防風露營帳篷＋3x3M快開露天帳＆野外桌椅餐具組',
+                    category: 'camping',
+                    ownerId: 'M04',
+                    storage: '共學堂集中存放',
+                    delivery: '共學堂一樓裝備間自取',
+                    feePerDay: 300,
+                    accessories: '含六人帳篷、3x3M露天炊事帳、蛋捲折疊一桌四椅、6人份不鏽鋼野外餐具箱。雨天收帳請告知以便晾曬。',
+                    photo: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80',
+                    gallery: [
+                        { url: 'https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80', label: '露營帳篷與戶外桌椅實拍照' }
+                    ]
+                },
+                {
+                    id: 'T09',
+                    name: '五門掀背共享轎車（載大型工具／木材／露營衝浪皆宜）',
+                    category: 'vehicle',
+                    ownerId: 'M01',
+                    storage: '提供者自宅／車棚',
+                    delivery: '村內南區木工坊當面驗駕照與試車點交',
+                    feePerDay: 600,
+                    accessories: '後座可全平躺載運木材或工具箱。必驗有效小型車駕照、拍里程與油表照（滿油借出、滿油歸還）。',
+                    photo: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80',
+                    gallery: [
+                        { url: 'https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80', label: '共享轎車外觀與車頂架照' }
+                    ]
+                },
+                {
+                    id: 'T10',
+                    name: '125cc 雙載代步機車＋捷安特越野單車',
+                    category: 'vehicle',
+                    ownerId: 'M03',
+                    storage: '共學堂集中存放',
+                    delivery: '共學堂前雨遮車架點交鑰匙與安全帽',
+                    feePerDay: 200,
+                    accessories: '含認證半罩安全帽2頂、大鎖、手機架。借機車需查驗普通重機駕照並拍油表照。',
+                    photo: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80',
+                    gallery: [
+                        { url: 'https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80', label: '機車與單車車況實拍照' }
+                    ]
+                },
+                {
+                    id: 'T11',
+                    name: '行動卡拉OK伴唱音響組＋43吋液晶電視＆高流明投影機',
+                    category: 'av',
+                    ownerId: 'M05',
+                    storage: '共學堂集中存放',
+                    delivery: '共學堂二樓試音開機測試後自取',
+                    feePerDay: 350,
+                    accessories: '含雙無線麥克風、混音擴大音響、43吋電視螢幕、Full HD投影機與100吋折疊布幕（可依活動需求單借或整套借）。',
+                    photo: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80',
+                    gallery: [
+                        { url: 'https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80', label: '卡拉OK音響與影音設備實拍' }
+                    ]
+                }
+            ],
+
+            // 租借紀錄 (以第一版核心工具「凱馳高壓清洗機」與「八尺鋁合金長梯」展示借出中、預計歸還日與排隊預約)
+            rentals: [
+                {
+                    id: 'R101',
+                    toolId: 'T02',
+                    borrowerId: 'M06',
+                    startDate: getOffsetDateStr(-1),
+                    dueDate: getOffsetDateStr(2),
+                    status: 'active',
+                    handoverPhoto: 'https://images.unsplash.com/photo-1581147036324-c17ac41dfa6c?auto=format&fit=crop&w=800&q=80',
+                    returnPhoto: '',
+                    baseFeePaid: 0,
+                    donationPaid: 0,
+                    fundContribution: 0,
+                    returnDate: null,
+                    note: '已當面測試出水壓力正常，清點8米高壓管與雙噴頭並拍照存證'
+                },
+                {
+                    id: 'R102',
+                    toolId: 'T03',
+                    borrowerId: 'M04',
+                    startDate: getOffsetDateStr(-1),
+                    dueDate: getOffsetDateStr(1),
+                    status: 'active',
+                    handoverPhoto: 'https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80',
+                    returnPhoto: '',
+                    baseFeePaid: 0,
+                    donationPaid: 0,
+                    fundContribution: 0,
+                    returnDate: null,
+                    note: '修剪庭院果樹借用，已確認長梯安全扣環與防滑腳墊穩固'
+                },
+                {
+                    id: 'R100',
+                    toolId: 'T01',
+                    borrowerId: 'M03',
+                    startDate: getOffsetDateStr(-5),
+                    dueDate: getOffsetDateStr(-3),
+                    status: 'returned',
+                    handoverPhoto: 'https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=800&q=80',
+                    returnPhoto: 'https://images.unsplash.com/photo-1572981779307-38b8cabb2407?auto=format&fit=crop&w=800&q=80',
+                    baseFeePaid: 160,
+                    donationPaid: 140,
+                    fundContribution: 188,
+                    returnDate: getOffsetDateStr(-3),
+                    note: '完好且已清潔歸位（鑽尾24件齊全、電池充飽）'
+                }
+            ],
+
+            // 排隊候補預約名單
+            reservations: [
+                {
+                    id: 'Q201',
+                    toolId: 'T02',
+                    borrowerId: 'M02',
+                    desiredStartDate: getOffsetDateStr(3),
+                    days: 2,
+                    createdAt: getOffsetDateStr(0)
+                }
+            ],
+
+            // 維修與定期保養分攤紀錄
+            maintenanceLogs: [
+                {
+                    id: 'MT01',
+                    date: getOffsetDateStr(-10),
+                    toolId: 'T05',
+                    borrowerId: '',
+                    scenarioLabel: '自然耗損／保養 (100% / 0%)',
+                    reason: '割草機刀片定期研磨與防鏽潤滑上油、更換牛筋繩盤',
+                    totalCost: 450,
+                    hubShare: 450,
+                    borrowerShare: 0,
+                    ownerShare: 0
+                },
+                {
+                    id: 'MT02',
+                    date: getOffsetDateStr(-4),
+                    toolId: 'T02',
+                    borrowerId: 'M06',
+                    scenarioLabel: '自然耗損／保養 (80% / 20%)',
+                    reason: '高壓清洗機進水快接頭 O 型環老化更新',
+                    totalCost: 300,
+                    hubShare: 240,
+                    borrowerShare: 60,
+                    ownerShare: 0
+                }
+            ]
+        };
+
+        // =========================================================================
+        // 3. 共用輔助函式與個資隱私遮罩
+        // =========================================================================
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toastContainer');
+            if (!container) return;
+            const styles = {
+                success: 'bg-teal-700 text-white border-teal-800',
+                info: 'bg-slate-900 text-white border-slate-700',
+                warning: 'bg-amber-500 text-slate-950 border-amber-600'
+            };
+            const icons = {
+                success: 'fa-circle-check',
+                info: 'fa-circle-info',
+                warning: 'fa-triangle-exclamation'
+            };
+            const toast = document.createElement('div');
+            toast.className = `pointer-events-auto flex items-start gap-2.5 px-4 py-3 rounded-xl border shadow-lg text-xs font-semibold transition-all duration-300 ${styles[type] || styles.success}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.success} mt-0.5 text-sm"></i><span class="leading-relaxed">${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-6px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3600);
+        }
+
+        function getMemberById(id) {
+            return state.members.find(m => m.id === id) || { id: id || '-', name: '未知會員', phone: '-', location: '-', license: '' };
+        }
+
+        function getToolById(id) {
+            return state.tools.find(t => t.id === id);
+        }
+
+        function getActiveRentalForTool(toolId) {
+            return state.rentals.find(r => r.toolId === toolId && r.status === 'active');
+        }
+
+        function getQueuesForTool(toolId) {
+            return state.reservations.filter(q => q.toolId === toolId);
+        }
+
+        function getDueBadgeInfo(dueDateStr) {
+            const today = new Date(getOffsetDateStr(0));
+            const due = new Date(dueDateStr);
+            const diffDays = Math.round((due - today) / (1000 * 60 * 60 * 24));
+            if (diffDays < 0) {
+                return { text: `已逾期 ${Math.abs(diffDays)} 天`, cls: 'bg-rose-100 text-rose-800 border-rose-200' };
+            }
+            if (diffDays === 0) {
+                return { text: '今日到期', cls: 'bg-amber-200 text-amber-900 border-amber-300' };
+            }
+            if (diffDays === 1) {
+                return { text: '明日到期', cls: 'bg-amber-100 text-amber-800 border-amber-200' };
+            }
+            return { text: `尚餘 ${diffDays} 天`, cls: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
+        }
+
+        function maskName(name, short = false) {
+            if (!name) return '';
+            if (state.adminFullView) return name;
+            if (name.length <= 1) return name;
+            if (short) return `${name[0]}○`;
+            if (name.length === 2) return `${name[0]}○`;
+            return `${name[0]}${'○'.repeat(name.length - 2)}${name[name.length - 1]}`;
+        }
+
+        function maskPhone(phone) {
+            if (!phone) return '-';
+            if (state.adminFullView) return phone;
+            return phone.replace(/(\d{4})-?\d{3}-?(\d{3})/, '$1-***-$2');
+        }
+
+        function maskLocation(location) {
+            if (!location) return '-';
+            if (state.adminFullView) return location;
+            return location.length > 6 ? `${location.slice(0, 6)}…（管理員可見完整地址）` : location;
+        }
+
+        // 手機拍照或檔案選擇即時預覽（自動縮小高畫素相片避免手機記憶體不足，並重設 input 支援重拍）
+        function applyCapturedPhotoUrl(objectUrl, previewImgId, wrapperId = null) {
+            const imgEl = document.getElementById(previewImgId);
+            if (imgEl) imgEl.src = objectUrl;
+            if (wrapperId) {
+                const wrapEl = document.getElementById(wrapperId);
+                if (wrapEl) wrapEl.classList.remove('hidden');
+            }
+            if (previewImgId === 'newToolPhotoPreview') state.currentUploadPreviewUrl = objectUrl;
+            if (previewImgId === 'rentHandoverPreview') state.currentRentPhotoUrl = objectUrl;
+            if (previewImgId === 'returnPhotoPreview') state.currentReturnPhotoUrl = objectUrl;
+        }
+
+        function previewUploadedPhoto(inputEl, previewImgId, wrapperId = null) {
+            if (!inputEl.files || !inputEl.files[0]) return;
+            const file = inputEl.files[0];
+            const rawUrl = URL.createObjectURL(file);
+
+            // 使用 Image + Canvas 進行手機高畫素照片自動縮圖（最大寬度 1280px），提升手機穩定度
+            const tempImg = new Image();
+            tempImg.onload = function() {
+                const maxW = 1280;
+                let w = tempImg.width;
+                let h = tempImg.height;
+                if (w > maxW) {
+                    h = Math.round((h * maxW) / w);
+                    w = maxW;
+                }
+                const canvas = document.createElement('canvas');
+                canvas.width = w;
+                canvas.height = h;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(tempImg, 0, 0, w, h);
+                canvas.toBlob(function(blob) {
+                    const finalUrl = blob ? URL.createObjectURL(blob) : rawUrl;
+                    applyCapturedPhotoUrl(finalUrl, previewImgId, wrapperId);
+                    showToast('已成功載入拍攝相片！', 'info');
+                }, 'image/jpeg', 0.85);
+            };
+            tempImg.onerror = function() {
+                applyCapturedPhotoUrl(rawUrl, previewImgId, wrapperId);
+                showToast('已載入相片預覽！', 'info');
+            };
+            tempImg.src = rawUrl;
+
+            // 清空 value 讓同一顆按鈕可連續重拍
+            inputEl.value = '';
+        }
+
+        // WebRTC 網頁即時鏡頭拍照模組（支援前後鏡頭切換）
+        let liveStream = null;
+        let currentFacingMode = 'environment';
+        let liveTargetPreviewId = null;
+        let liveTargetWrapId = null;
+
+        async function openLiveCamera(previewImgId, wrapperId = null) {
+            liveTargetPreviewId = previewImgId;
+            liveTargetWrapId = wrapperId;
+            showModal('liveCameraModal');
+            await startCameraStream();
+        }
+
+        async function startCameraStream() {
+            const videoEl = document.getElementById('liveCameraVideo');
+            const errEl = document.getElementById('liveCameraError');
+            const snapBtn = document.getElementById('captureSnapBtn');
+            stopCameraStream();
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                videoEl.classList.add('hidden');
+                errEl.classList.remove('hidden');
+                snapBtn.disabled = true;
+                errEl.innerHTML = '目前預覽環境限制了網頁鏡頭權限。<br>請改點選<strong>「手機相機拍照」</strong>，或將本檔案下載後直接以手機 Chrome / Safari 開啟即可正常拍照。';
+                return;
+            }
+
+            try {
+                liveStream = await navigator.mediaDevices.getUserMedia({
+                    video: { facingMode: { ideal: currentFacingMode }, width: { ideal: 1280 } },
+                    audio: false
+                });
+                videoEl.srcObject = liveStream;
+                videoEl.classList.remove('hidden');
+                errEl.classList.add('hidden');
+                snapBtn.disabled = false;
+            } catch (err) {
+                videoEl.classList.add('hidden');
+                errEl.classList.remove('hidden');
+                snapBtn.disabled = true;
+                errEl.innerHTML = '無法取得相機權限（可能被預覽視窗阻擋或尚未允許權限）。<br>請允許瀏覽器使用相機，或改用<strong>「手機相機拍照／從相簿選圖」</strong>按鈕。';
+            }
+        }
+
+        function switchCameraFacing() {
+            currentFacingMode = currentFacingMode === 'environment' ? 'user' : 'environment';
+            startCameraStream();
+        }
+
+        function captureLivePhoto() {
+            const videoEl = document.getElementById('liveCameraVideo');
+            if (!videoEl || !videoEl.videoWidth) {
+                showToast('鏡頭畫面準備中，請稍候再按快門', 'warning');
+                return;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = videoEl.videoWidth;
+            canvas.height = videoEl.videoHeight;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(videoEl, 0, 0, canvas.width, canvas.height);
+            canvas.toBlob(function(blob) {
+                if (blob && liveTargetPreviewId) {
+                    const photoUrl = URL.createObjectURL(blob);
+                    applyCapturedPhotoUrl(photoUrl, liveTargetPreviewId, liveTargetWrapId);
+                    showToast('拍照完成並已載入預覽！');
+                }
+                closeLiveCamera();
+            }, 'image/jpeg', 0.88);
+        }
+
+        function stopCameraStream() {
+            if (liveStream) {
+                liveStream.getTracks().forEach(track => track.stop());
+                liveStream = null;
+            }
+        }
+
+        function closeLiveCamera() {
+            stopCameraStream();
+            closeModal('liveCameraModal');
+        }
+
+        // =========================================================================
+        // 4. 頁籤切換與 Modal 控制
+        // =========================================================================
+        function switchTab(tabName) {
+            state.activeTab = tabName;
+            document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+
+            // 更新桌面導覽樣式
+            document.querySelectorAll('#desktopNav .nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.className = 'nav-btn flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold transition-all bg-teal-50 text-teal-700';
+                } else {
+                    btn.className = 'nav-btn flex items-center justify-between px-4 py-3 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-50 transition-all';
+                }
+            });
+
+            // 更新手機底部導覽樣式
+            document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.classList.add('text-teal-700', 'bg-teal-50', 'font-semibold');
+                    btn.classList.remove('text-slate-500', 'font-medium');
+                } else {
+                    btn.classList.remove('text-teal-700', 'bg-teal-50', 'font-semibold');
+                    btn.classList.add('text-slate-500', 'font-medium');
+                }
+            });
+
+            renderAll();
+        }
+
+        function closeModal(modalId) {
+            const el = document.getElementById(modalId);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        function showModal(modalId) {
+            const el = document.getElementById(modalId);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        // =========================================================================
+        // 5. 渲染統計看板、分類膠囊與裝備相片目錄 (含借出中歸還日與排隊預約)
+        // =========================================================================
+        function renderStats() {
+            const activeCount = state.rentals.filter(r => r.status === 'active').length;
+            const availCount = state.tools.length - activeCount;
+            const queueCount = state.reservations.length;
+            const fundStr = `NT$ ${state.maintenanceFund.toLocaleString()}`;
+
+            document.getElementById('statTotalTools').textContent = state.tools.length;
+            document.getElementById('statAvailableTools').textContent = `${availCount} 件可立即借用`;
+            document.getElementById('statActiveRentals').textContent = `${activeCount} 件借出中`;
+            document.getElementById('statQueueCount').textContent = `${queueCount} 人排隊候補中`;
+            document.getElementById('statTotalMembers').textContent = state.members.length;
+            document.getElementById('statFundBalance').textContent = fundStr;
+            document.getElementById('sidebarFundDisplay').textContent = fundStr;
+            document.getElementById('mobileFundDisplay').textContent = fundStr;
+
+            const badgeTotal = activeCount + queueCount;
+            document.getElementById('sidebarActiveBadge').textContent = badgeTotal;
+            document.getElementById('mobileActiveBadge').textContent = badgeTotal;
+        }
+
+        function renderCategoryDropdown() {
+            const selectEl = document.getElementById('categoryFilter');
+            if (!selectEl) return;
+            selectEl.innerHTML = Object.entries(CATEGORIES).map(([key, cat]) => {
+                const count = key === 'all'
+                    ? state.tools.length
+                    : state.tools.filter(t => t.category === key).length;
+                const selected = state.selectedCategory === key ? 'selected' : '';
+                return `<option value="${key}" ${selected}>${cat.emoji} ${cat.label}（${count} 件）</option>`;
+            }).join('');
+        }
+
+        function selectCategory(catKey) {
+            state.selectedCategory = catKey;
+            renderCatalog();
+        }
+
+        function renderCatalog() {
+            const query = document.getElementById('searchInput').value.trim().toLowerCase();
+            const statusFilter = document.getElementById('statusFilter').value;
+            const grid = document.getElementById('catalogGrid');
+
+            const filtered = state.tools.filter(tool => {
+                if (state.selectedCategory !== 'all' && tool.category !== state.selectedCategory) return false;
+
+                const activeRental = getActiveRentalForTool(tool.id);
+                if (statusFilter === 'available' && activeRental) return false;
+                if (statusFilter === 'rented' && !activeRental) return false;
+
+                if (query) {
+                    const owner = getMemberById(tool.ownerId);
+                    const hay = `${tool.name} ${tool.accessories} ${tool.delivery} ${owner.name} ${CATEGORIES[tool.category].label}`.toLowerCase();
+                    if (!hay.includes(query)) return false;
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full bg-white rounded-2xl border border-slate-200 p-10 text-center">
+                        <i class="fa-solid fa-box-open text-3xl text-slate-300 mb-2"></i>
+                        <p class="text-sm font-semibold text-slate-700">找不到符合條件的裝備或工具</p>
+                        <p class="text-xs text-slate-500 mt-1">試試切換其他分類，或點擊右上角「拍照上架」分享您的閒置裝備！</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(tool => {
+                const cat = CATEGORIES[tool.category] || CATEGORIES.power_wood;
+                const owner = getMemberById(tool.ownerId);
+                const activeRental = getActiveRentalForTool(tool.id);
+                const queues = getQueuesForTool(tool.id);
+                const photoSrc = tool.photo || cat.defaultImg;
+                const galleryCount = (tool.gallery ? tool.gallery.length : 1);
+
+                // 借出狀態與預計歸還日期透明區塊
+                let statusBannerHtml = '';
+                let actionButtonsHtml = '';
+
+                if (activeRental) {
+                    const borrower = getMemberById(activeRental.borrowerId);
+                    const dueInfo = getDueBadgeInfo(activeRental.dueDate);
+                    statusBannerHtml = `
+                        <div class="p-3 rounded-xl bg-amber-50 border border-amber-200/90 space-y-1">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="font-bold text-amber-900 flex items-center gap-1.5">
+                                    <i class="fa-solid fa-circle-pause text-amber-600"></i>
+                                    已借出（借用人：${maskName(borrower.name, true)}）
+                                </span>
+                                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${dueInfo.cls}">${dueInfo.text}</span>
+                            </div>
+                            <div class="text-xs text-amber-800 flex items-center justify-between">
+                                <span><i class="fa-regular fa-calendar-check mr-1"></i>預計歸還日：<strong>${activeRental.dueDate}</strong></span>
+                                ${queues.length > 0 ? `<span class="text-indigo-700 font-semibold">候補排隊 ${queues.length} 人</span>` : '<span class="text-amber-700">尚無人排隊</span>'}
+                            </div>
+                        </div>
+                    `;
+                    actionButtonsHtml = `
+                        <button onclick="openQueueModal('${tool.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs transition-all">
+                            <i class="fa-solid fa-calendar-plus"></i>
+                            <span>排隊預約（${activeRental.dueDate} 後可取）</span>
+                        </button>
+                    `;
+                } else {
+                    // 未借出，但檢查是否有排隊第一順位等待轉正式借出
+                    if (queues.length > 0) {
+                        const firstQueue = queues[0];
+                        const nextBorrower = getMemberById(firstQueue.borrowerId);
+                        statusBannerHtml = `
+                            <div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 text-xs text-indigo-900 flex items-center justify-between">
+                                <span><i class="fa-solid fa-bell text-indigo-600 mr-1"></i>已歸還！保留予排隊首位：<strong>${maskName(nextBorrower.name, true)}</strong></span>
+                                <span class="font-semibold">共 ${queues.length} 人候補</span>
+                            </div>
+                        `;
+                        actionButtonsHtml = `
+                            <button onclick="convertQueueToRent('${firstQueue.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs">
+                                <i class="fa-solid fa-bolt"></i>
+                                <span>首位轉正式借出</span>
+                            </button>
+                            <button onclick="openQueueModal('${tool.id}')" class="py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+                                排隊+1
+                            </button>
+                        `;
+                    } else {
+                        statusBannerHtml = `
+                            <div class="p-2.5 rounded-xl bg-emerald-50/80 border border-emerald-200/80 text-xs text-emerald-800 flex items-center justify-between">
+                                <span class="font-semibold flex items-center gap-1.5"><i class="fa-solid fa-circle-check text-emerald-600"></i>在庫可立即借用</span>
+                                <span>無排隊候補</span>
+                            </div>
+                        `;
+                        actionButtonsHtml = `
+                            <button onclick="openRentModal('${tool.id}')" class="flex-1 py-2.5 px-3 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold flex items-center justify-center gap-1.5 shadow-xs transition-all">
+                                <i class="fa-solid fa-hand-holding-hand"></i>
+                                <span>立即登記借出</span>
+                            </button>
+                        `;
+                    }
+                }
+
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col hover:shadow-md transition-shadow">
+                        <!-- 裝備實拍相片區 (點擊開啟相片燈箱) -->
+                        <div onclick="openPhotoLightbox('${tool.id}')" class="relative aspect-16/10 bg-slate-100 cursor-pointer group overflow-hidden">
+                            <img src="${photoSrc}" onerror="this.src='${cat.fallbackImg}'" alt="${tool.name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-black/20"></div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-semibold border backdrop-blur-xs bg-white/90 text-slate-800 flex items-center gap-1">
+                                <i class="fa-solid ${cat.icon} text-teal-600"></i>
+                                ${cat.label}
+                            </span>
+                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-black/65 text-white flex items-center gap-1">
+                                <i class="fa-solid fa-images"></i>
+                                <span>相片 ${galleryCount}</span>
+                            </span>
+                            <div class="absolute bottom-2.5 left-3 right-3 flex items-end justify-between text-white">
+                                <span class="text-xs bg-black/50 px-2 py-0.5 rounded-lg backdrop-blur-xs">
+                                    <i class="fa-solid fa-magnifying-glass-plus mr-1"></i>點擊放大看配件與點交照
+                                </span>
+                                <span class="text-sm font-bold bg-teal-600/95 px-2.5 py-0.5 rounded-lg shadow-xs">
+                                    ${tool.feePerDay > 0 ? `NT$ ${tool.feePerDay} /日 + 自由捐` : '純隨喜自由捐'}
+                                </span>
+                            </div>
+                        </div>
+
+                        <!-- 裝備資訊內容 -->
+                        <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+                            <div class="space-y-2">
+                                <h3 class="font-bold text-slate-900 text-base leading-snug">${tool.name}</h3>
+                                <div class="text-xs text-slate-600 space-y-1">
+                                    <div class="flex items-center gap-1.5">
+                                        <i class="fa-solid fa-user-shield text-slate-400 w-4 text-center"></i>
+                                        <span>提供者：<strong>${maskName(owner.name)}</strong>（${tool.storage}）</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5">
+                                        <i class="fa-solid fa-location-dot text-teal-600 w-4 text-center"></i>
+                                        <span>交付方式：${tool.delivery}</span>
+                                    </div>
+                                </div>
+                                <p class="text-xs text-slate-500 bg-slate-50 p-2.5 rounded-xl border border-slate-100 leading-relaxed line-clamp-2" title="${tool.accessories}">
+                                    <strong class="text-slate-700">配件與須知：</strong>${tool.accessories}
+                                </p>
+                            </div>
+
+                            <div class="space-y-2.5 pt-1">
+                                ${statusBannerHtml}
+                                <div class="flex items-center gap-2">
+                                    ${actionButtonsHtml}
+                                    <button onclick="openPhotoLightbox('${tool.id}')" class="py-2.5 px-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-slate-600 text-xs font-semibold" title="檢視實拍相片">
+                                        <i class="fa-regular fa-image"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        // =========================================================================
+        // 6. 相片燈箱檢視 (Lightbox - 檢視主相片與歷次借還點交實拍照)
+        // =========================================================================
+        function openPhotoLightbox(toolId) {
+            const tool = getToolById(toolId);
+            if (!tool) return;
+            const cat = CATEGORIES[tool.category] || CATEGORIES.power_wood;
+            const owner = getMemberById(tool.ownerId);
+
+            // 彙整該裝備主相片 + 所有租借點交實拍照
+            const photos = [...(tool.gallery || [{ url: tool.photo || cat.defaultImg, label: '裝備主相片' }])];
+            state.rentals.filter(r => r.toolId === tool.id).forEach(r => {
+                if (r.handoverPhoto && !photos.some(p => p.url === r.handoverPhoto)) {
+                    photos.push({ url: r.handoverPhoto, label: `借出點交照 (${r.startDate})` });
+                }
+                if (r.returnPhoto && !photos.some(p => p.url === r.returnPhoto)) {
+                    photos.push({ url: r.returnPhoto, label: `歸還驗收照 (${r.returnDate || ''})` });
+                }
+            });
+
+            const mainImg = document.getElementById('lightboxMainImg');
+            const badge = document.getElementById('lightboxBadge');
+            mainImg.src = photos[0].url;
+            mainImg.onerror = function() { this.src = cat.fallbackImg; };
+            badge.textContent = photos[0].label;
+
+            document.getElementById('lightboxTitle').textContent = tool.name;
+            document.getElementById('lightboxMeta').textContent = `${cat.label} ｜ 提供者：${maskName(owner.name)} ｜ ${tool.storage}（${tool.delivery}）`;
+            document.getElementById('lightboxPrice').textContent = tool.feePerDay > 0 ? `NT$ ${tool.feePerDay} /日（含自由捐）` : '純自由捐隨喜';
+            document.getElementById('lightboxAccessories').innerHTML = `<strong>隨附配件與借用檢核重點：</strong>${tool.accessories}`;
+
+            const galleryEl = document.getElementById('lightboxGallery');
+            galleryEl.innerHTML = photos.map((p, idx) => `
+                <button type="button" onclick="switchLightboxPhoto('${p.url}', '${p.label.replace(/'/g, '')}')" class="shrink-0 w-24 text-left group">
+                    <div class="aspect-16/10 rounded-lg overflow-hidden border-2 border-slate-200 group-hover:border-teal-500">
+                        <img src="${p.url}" onerror="this.src='${cat.fallbackImg}'" class="w-full h-full object-cover" alt="縮圖${idx + 1}">
+                    </div>
+                    <div class="text-[10px] text-slate-600 truncate mt-1">${p.label}</div>
+                </button>
+            `).join('');
+
+            showModal('photoLightboxModal');
+        }
+
+        function switchLightboxPhoto(url, label) {
+            document.getElementById('lightboxMainImg').src = url;
+            document.getElementById('lightboxBadge').textContent = label;
+        }
+
+        // =========================================================================
+        // 7. 新增裝備拍照上架、借出點交、排隊預約與歸還結算邏輯
+        // =========================================================================
+        function populateMemberSelects() {
+            const optionsHtml = state.members.map(m => `<option value="${m.id}">${m.id} - ${m.name}（${m.license || '一般會員'}）</option>`).join('');
+            ['newToolOwner', 'rentBorrowerSelect', 'queueBorrowerSelect'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.innerHTML = optionsHtml;
+            });
+
+            const maintBorrowerEl = document.getElementById('maintBorrowerSelect');
+            if (maintBorrowerEl) {
+                maintBorrowerEl.innerHTML = `<option value="">無特定承租人（共學堂定期保養）</option>` + optionsHtml;
+            }
+
+            const maintToolEl = document.getElementById('maintToolSelect');
+            if (maintToolEl) {
+                maintToolEl.innerHTML = state.tools.map(t => `<option value="${t.id}">${t.name}</option>`).join('');
+            }
+        }
+
+        function openAddToolModal() {
+            populateMemberSelects();
+            state.currentUploadPreviewUrl = '';
+            document.getElementById('addToolForm').reset();
+            document.getElementById('newToolPhotoPreview').src = 'https://placehold.co/640x400/e2e8f0/475569?text=點擊右側拍照或上傳裝備相片';
+            showModal('addToolModal');
+        }
+
+        function handleAddTool(e) {
+            e.preventDefault();
+            const catKey = document.getElementById('newToolCategory').value;
+            const cat = CATEGORIES[catKey] || CATEGORIES.power_wood;
+            const urlInput = document.getElementById('newToolPhotoUrl').value.trim();
+            const finalPhoto = state.currentUploadPreviewUrl || urlInput || cat.defaultImg;
+
+            const newTool = {
+                id: 'T' + String(state.tools.length + 1).padStart(2, '0'),
+                name: document.getElementById('newToolName').value.trim(),
+                category: catKey,
+                ownerId: document.getElementById('newToolOwner').value,
+                storage: document.getElementById('newToolStorage').value,
+                delivery: document.getElementById('newToolDelivery').value.trim(),
+                feePerDay: Number(document.getElementById('newToolFee').value) || 0,
+                accessories: document.getElementById('newToolAccessories').value.trim() || '標準配件齊全，借還請當面點交拍照。',
+                photo: finalPhoto,
+                gallery: [{ url: finalPhoto, label: '上架實拍主相片' }]
+            };
+
+            state.tools.unshift(newTool);
+            closeModal('addToolModal');
+            renderAll();
+            showToast(`已成功拍照上架「${newTool.name}」！`);
+        }
+
+        // 開啟借出視窗（下拉選單亦清楚標註每件裝備是否已借出與預計歸還日）
+        function openRentModal(preselectToolId = null) {
+            populateMemberSelects();
+            state.currentRentPhotoUrl = '';
+            document.getElementById('rentHandoverPreviewWrap').classList.add('hidden');
+
+            const selectEl = document.getElementById('rentToolSelect');
+            selectEl.innerHTML = state.tools.map(t => {
+                const active = getActiveRentalForTool(t.id);
+                const label = active
+                    ? `【已借出・預計 ${active.dueDate} 歸還】${t.name}`
+                    : `【可借用】${t.name} (NT$${t.feePerDay}/日)`;
+                return `<option value="${t.id}">${label}</option>`;
+            }).join('');
+
+            if (preselectToolId) {
+                selectEl.value = preselectToolId;
+            } else {
+                const firstAvail = state.tools.find(t => !getActiveRentalForTool(t.id));
+                if (firstAvail) selectEl.value = firstAvail.id;
+            }
+
+            document.getElementById('rentDueDate').value = getOffsetDateStr(2);
+            document.getElementById('rentDueDate').min = getOffsetDateStr(0);
+            onRentToolChange();
+            showModal('rentModal');
+        }
+
+        function onRentToolChange() {
+            const toolId = document.getElementById('rentToolSelect').value;
+            const tool = getToolById(toolId);
+            const active = getActiveRentalForTool(toolId);
+            const alertEl = document.getElementById('rentToolAlert');
+            const submitBtn = document.getElementById('rentSubmitBtn');
+            const step1Label = document.getElementById('rentCheckStep1');
+
+            // 針對轎車／機車類別動態強化駕照與油量檢核提示
+            if (tool && tool.category === 'vehicle') {
+                step1Label.innerHTML = '<strong class="text-indigo-800">【交通工具必檢】已查驗承租人有效駕照</strong>，並完成煞車胎壓確認與油量／里程數拍照。';
+            } else if (tool && tool.category === 'water') {
+                step1Label.innerHTML = '<strong class="text-cyan-800">【水域裝備必檢】已確認板身無進水裂痕</strong>、尾舵腳繩與救生衣扣具正常。';
+            } else {
+                step1Label.textContent = '已當面清點配件齊全並試機正常（外觀、開機、配件袋無缺漏）。';
+            }
+
+            if (active) {
+                const borrower = getMemberById(active.borrowerId);
+                alertEl.classList.remove('hidden');
+                alertEl.innerHTML = `此裝備目前由 <strong>${maskName(borrower.name, true)}</strong> 借用中，預計歸還日期為 <strong>${active.dueDate}</strong>。請改為引導下一位承租人使用「排隊預約」！`;
+                submitBtn.disabled = true;
+                submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                alertEl.classList.add('hidden');
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+            }
+        }
+
+        function handleRentSubmit(e) {
+            e.preventDefault();
+            const toolId = document.getElementById('rentToolSelect').value;
+            if (getActiveRentalForTool(toolId)) {
+                showToast('此裝備仍在借出中，請使用排隊預約功能', 'warning');
+                return;
+            }
+            const tool = getToolById(toolId);
+            const borrowerId = document.getElementById('rentBorrowerSelect').value;
+            const dueDate = document.getElementById('rentDueDate').value;
+            const photoUrl = state.currentRentPhotoUrl || tool.photo;
+
+            const newRental = {
+                id: 'R' + (101 + state.rentals.length),
+                toolId,
+                borrowerId,
+                startDate: getOffsetDateStr(0),
+                dueDate,
+                status: 'active',
+                handoverPhoto: photoUrl,
+                returnPhoto: '',
+                baseFeePaid: 0,
+                donationPaid: 0,
+                fundContribution: 0,
+                returnDate: null,
+                note: state.currentRentPhotoUrl ? '已完成三步驟檢核並上傳借出實拍照' : '已完成三步驟當面試機與配件檢核'
+            };
+
+            if (state.currentRentPhotoUrl) {
+                tool.gallery.push({ url: state.currentRentPhotoUrl, label: `借出前點交照 (${newRental.startDate})` });
+            }
+
+            state.rentals.unshift(newRental);
+            closeModal('rentModal');
+            renderAll();
+            showToast(`已完成「${tool.name}」借出點交！目錄已同步顯示預計歸還日 ${dueDate}。`);
+        }
+
+        // 開啟排隊預約視窗
+        function openQueueModal(toolId) {
+            populateMemberSelects();
+            const tool = getToolById(toolId);
+            const active = getActiveRentalForTool(toolId);
+            const queues = getQueuesForTool(toolId);
+
+            document.getElementById('queueToolId').value = toolId;
+            let suggestDate = getOffsetDateStr(1);
+            if (active && active.dueDate >= suggestDate) {
+                const d = new Date(active.dueDate);
+                d.setDate(d.getDate() + 1);
+                suggestDate = d.toISOString().split('T')[0];
+            }
+
+            document.getElementById('queueStartDate').value = suggestDate;
+            document.getElementById('queueToolInfoBox').innerHTML = `
+                <div class="font-bold text-sm">${tool.name}</div>
+                <div>目前狀態：${active ? `借出中（預計 <strong>${active.dueDate}</strong> 歸還）` : '待點交'} ｜ 目前排隊人數：<strong>${queues.length} 人</strong></div>
+            `;
+            showModal('queueModal');
+        }
+
+        function handleQueueSubmit(e) {
+            e.preventDefault();
+            const toolId = document.getElementById('queueToolId').value;
+            const borrowerId = document.getElementById('queueBorrowerSelect').value;
+            const desiredStartDate = document.getElementById('queueStartDate').value;
+            const days = Number(document.getElementById('queueDays').value) || 1;
+
+            const tool = getToolById(toolId);
+            const borrower = getMemberById(borrowerId);
+
+            state.reservations.push({
+                id: 'Q' + (201 + state.reservations.length),
+                toolId,
+                borrowerId,
+                desiredStartDate,
+                days,
+                createdAt: getOffsetDateStr(0)
+            });
+
+            closeModal('queueModal');
+            renderAll();
+            showToast(`已為 ${borrower.name} 登記排隊預約「${tool.name}」！前一位歸還時將自動通知。`, 'info');
+        }
+
+        // 排隊首位一鍵轉正式借出（仍經過完整三步驟與拍照視窗確認）
+        function convertQueueToRent(queueId) {
+            const idx = state.reservations.findIndex(q => q.id === queueId);
+            if (idx === -1) return;
+            const q = state.reservations[idx];
+            if (getActiveRentalForTool(q.toolId)) {
+                showToast('前一位尚未完成歸還入帳，請先辦理歸還！', 'warning');
+                return;
+            }
+
+            openRentModal(q.toolId);
+            document.getElementById('rentBorrowerSelect').value = q.borrowerId;
+            const due = new Date();
+            due.setDate(due.getDate() + (q.days || 2));
+            document.getElementById('rentDueDate').value = due.toISOString().split('T')[0];
+
+            // 移除該筆排隊紀錄
+            state.reservations.splice(idx, 1);
+            renderAll();
+            showToast('已帶入排隊首位會員資料，請完成當面點交與拍照檢核！', 'info');
+        }
+
+        function cancelQueue(queueId) {
+            state.reservations = state.reservations.filter(q => q.id !== queueId);
+            renderAll();
+            showToast('已取消該筆排隊預約', 'info');
+        }
+
+        // 開啟歸還結算視窗
+        function openReturnModal(rentalId) {
+            const rental = state.rentals.find(r => r.id === rentalId);
+            if (!rental) return;
+            const tool = getToolById(rental.toolId);
+            const borrower = getMemberById(rental.borrowerId);
+
+            state.currentReturnPhotoUrl = '';
+            document.getElementById('returnPhotoPreviewWrap').classList.add('hidden');
+            document.getElementById('returnRentalId').value = rental.id;
+
+            // 計算借用天數 (至少 1 天)
+            const start = new Date(rental.startDate);
+            const today = new Date(getOffsetDateStr(0));
+            const days = Math.max(1, Math.round((today - start) / (1000 * 60 * 60 * 24)));
+            const suggestedBase = days * tool.feePerDay;
+
+            document.getElementById('returnBaseFee').value = suggestedBase;
+            document.getElementById('returnDonation').value = 100;
+            document.getElementById('returnCondition').selectedIndex = 0;
+
+            document.getElementById('returnSummaryBox').innerHTML = `
+                <div class="font-bold text-slate-900 text-sm">${tool.name}</div>
+                <div class="text-slate-600">承租人：<strong>${borrower.name}</strong> ｜ 借出日：${rental.startDate}（共計 ${days} 日，定額 NT$${tool.feePerDay}/日）</div>
+            `;
+            updateReturnSplitPreview();
+            showModal('returnModal');
+        }
+
+        function updateReturnSplitPreview() {
+            const base = Number(document.getElementById('returnBaseFee').value) || 0;
+            const don = Number(document.getElementById('returnDonation').value) || 0;
+            const toFund = Math.round(base * 0.3) + don;
+            const toOwner = base - Math.round(base * 0.3);
+
+            document.getElementById('returnSplitPreview').innerHTML = `
+                <span>提供者回饋金：<strong>NT$ ${toOwner}</strong> (租金70%)</span>
+                <span class="text-emerald-300">撥入共學堂維修基金：<strong>+ NT$ ${toFund}</strong></span>
+            `;
+        }
+
+        function handleReturnSubmit(e) {
+            e.preventDefault();
+            const rentalId = document.getElementById('returnRentalId').value;
+            const rental = state.rentals.find(r => r.id === rentalId);
+            if (!rental) return;
+
+            const tool = getToolById(rental.toolId);
+            const base = Number(document.getElementById('returnBaseFee').value) || 0;
+            const don = Number(document.getElementById('returnDonation').value) || 0;
+            const condition = document.getElementById('returnCondition').value;
+            const toFund = Math.round(base * 0.3) + don;
+
+            rental.status = 'returned';
+            rental.returnDate = getOffsetDateStr(0);
+            rental.baseFeePaid = base;
+            rental.donationPaid = don;
+            rental.fundContribution = toFund;
+            rental.returnPhoto = state.currentReturnPhotoUrl || '';
+            rental.note = condition;
+
+            if (state.currentReturnPhotoUrl) {
+                tool.gallery.push({ url: state.currentReturnPhotoUrl, label: `歸還驗收照 (${rental.returnDate})` });
+            }
+
+            state.maintenanceFund += toFund;
+            closeModal('returnModal');
+
+            // 檢查是否有下一位排隊會員
+            const queues = getQueuesForTool(tool.id);
+            if (queues.length > 0) {
+                const nextMember = getMemberById(queues[0].borrowerId);
+                showToast(`歸還入帳成功！提醒：「${tool.name}」下一位排隊會員為 ${nextMember.name}，可通知取件！`, 'warning');
+            } else {
+                showToast(`已完成歸還！共撥入維修保養基金 NT$ ${toFund}。`);
+            }
+
+            // 若發現故障需分攤，自動切換至維修分攤頁籤並預選該裝備與承租人
+            if (condition.includes('故障')) {
+                switchTab('maintenance');
+                document.getElementById('maintToolSelect').value = tool.id;
+                document.getElementById('maintBorrowerSelect').value = rental.borrowerId;
+                setMaintScenario('normal_fault', 50);
+            } else {
+                renderAll();
+            }
+        }
+
+        // =========================================================================
+        // 8. 渲染「借還與排隊管理」、「故障維修共同分攤」、「後台會員與完整紀錄」
+        // =========================================================================
+        function renderRentalsAndQueues() {
+            const activeList = document.getElementById('activeRentalsList');
+            const activeRentals = state.rentals.filter(r => r.status === 'active');
+
+            if (activeRentals.length === 0) {
+                activeList.innerHTML = `<div class="p-6 text-center text-xs text-slate-400 bg-slate-50 rounded-xl">目前沒有借出中的裝備</div>`;
+            } else {
+                activeList.innerHTML = activeRentals.map(r => {
+                    const tool = getToolById(r.toolId);
+                    const borrower = getMemberById(r.borrowerId);
+                    const dueInfo = getDueBadgeInfo(r.dueDate);
+                    const cat = CATEGORIES[tool.category] || CATEGORIES.power_wood;
+                    return `
+                        <div class="p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-slate-50/60">
+                            <div class="flex items-start gap-3.5">
+                                <img src="${r.handoverPhoto || tool.photo}" onerror="this.src='${cat.fallbackImg}'" onclick="openPhotoLightbox('${tool.id}')" class="w-20 h-16 rounded-xl object-cover shrink-0 cursor-pointer border border-slate-200" title="點擊查看點交實拍照">
+                                <div class="space-y-1">
+                                    <div class="flex flex-wrap items-center gap-2">
+                                        <span class="font-bold text-sm text-slate-900">${tool.name}</span>
+                                        <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold border ${dueInfo.cls}">${dueInfo.text}</span>
+                                    </div>
+                                    <div class="text-xs text-slate-600">
+                                        承租人：<strong>${maskName(borrower.name)}</strong>（${maskPhone(borrower.phone)}） ｜ 借出日：${r.startDate} ｜ <strong>預計歸還：${r.dueDate}</strong>
+                                    </div>
+                                    <div class="text-[11px] text-slate-500"><i class="fa-solid fa-camera text-teal-600 mr-1"></i>點交備註：${r.note}</div>
+                                </div>
+                            </div>
+                            <button onclick="openReturnModal('${r.id}')" class="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shrink-0 flex items-center justify-center gap-1.5 shadow-xs">
+                                <i class="fa-solid fa-box-archive"></i>
+                                <span>歸還驗收與結算</span>
+                            </button>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            const queueEl = document.getElementById('queueReservationsList');
+            if (state.reservations.length === 0) {
+                queueEl.innerHTML = `<div class="p-6 text-center text-xs text-slate-400 bg-slate-50 rounded-xl">目前尚無排隊候補預約</div>`;
+            } else {
+                queueEl.innerHTML = state.reservations.map((q, idx) => {
+                    const tool = getToolById(q.toolId);
+                    const borrower = getMemberById(q.borrowerId);
+                    const isCurrentlyRented = Boolean(getActiveRentalForTool(q.toolId));
+                    return `
+                        <div class="p-4 rounded-2xl border border-indigo-100 bg-indigo-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="space-y-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white text-[11px] font-bold">候補 #${idx + 1}</span>
+                                    <span class="font-bold text-sm text-slate-900">${tool.name}</span>
+                                </div>
+                                <div class="text-xs text-slate-600">
+                                    預約會員：<strong>${maskName(borrower.name)}</strong>（${maskPhone(borrower.phone)}） ｜ 希望取件日：<strong>${q.desiredStartDate}</strong>（預計借 ${q.days} 天）
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <button onclick="convertQueueToRent('${q.id}')" class="px-3.5 py-2 rounded-xl ${isCurrentlyRented ? 'bg-slate-200 text-slate-500' : 'bg-teal-600 hover:bg-teal-700 text-white'} text-xs font-semibold">
+                                    ${isCurrentlyRented ? '等待前一位歸還' : '立即轉正式借出'}
+                                </button>
+                                <button onclick="cancelQueue('${q.id}')" class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-rose-600 text-xs">
+                                    取消
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+        }
+
+        // 故障維修分攤計算器邏輯
+        let currentMaintScenario = '自然耗損／保養';
+
+        function setMaintScenario(key, hubRatio) {
+            const labels = {
+                wear: '自然耗損／保養',
+                normal_fault: '一般使用故障',
+                misuse: '操作不當／擦撞'
+            };
+            currentMaintScenario = labels[key];
+            document.getElementById('maintHubRatio').value = hubRatio;
+
+            document.querySelectorAll('.scen-btn').forEach(btn => {
+                btn.className = 'scen-btn p-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-left transition-all';
+            });
+            const activeBtn = document.getElementById(`scen-${key}`);
+            if (activeBtn) {
+                activeBtn.className = 'scen-btn p-3 rounded-xl border-2 border-teal-600 bg-teal-50/70 text-left transition-all';
+            }
+            updateMaintCalc();
+        }
+
+        function updateMaintCalc() {
+            const total = Number(document.getElementById('maintTotalCost').value) || 0;
+            const hubPct = Number(document.getElementById('maintHubRatio').value) || 0;
+            const borrowerPct = 100 - hubPct;
+            const hubShare = Math.round(total * (hubPct / 100));
+            const borrowerShare = total - hubShare;
+
+            document.getElementById('hubRatioLabel').textContent = `${hubPct}%`;
+            document.getElementById('calcHubShare').textContent = `NT$ ${hubShare.toLocaleString()}`;
+            document.getElementById('calcHubPct').textContent = `共學堂負擔 ${hubPct}%`;
+            document.getElementById('calcBorrowerShare').textContent = `NT$ ${borrowerShare.toLocaleString()}`;
+            document.getElementById('calcBorrowerPct').textContent = `承租人負擔 ${borrowerPct}%`;
+        }
+
+        function submitMaintenanceRecord() {
+            const toolId = document.getElementById('maintToolSelect').value;
+            const borrowerId = document.getElementById('maintBorrowerSelect').value;
+            const totalCost = Number(document.getElementById('maintTotalCost').value) || 0;
+            const hubPct = Number(document.getElementById('maintHubRatio').value) || 0;
+            const reason = document.getElementById('maintReason').value.trim() || '裝備檢修與耗材更換';
+
+            if (totalCost <= 0) {
+                showToast('請輸入大於 0 的維修保養費用', 'warning');
+                return;
+            }
+
+            const hubShare = Math.round(totalCost * (hubPct / 100));
+            const borrowerShare = totalCost - hubShare;
+
+            state.maintenanceLogs.unshift({
+                id: 'MT' + String(state.maintenanceLogs.length + 1).padStart(2, '0'),
+                date: getOffsetDateStr(0),
+                toolId,
+                borrowerId,
+                scenarioLabel: `${currentMaintScenario} (${hubPct}% / ${100 - hubPct}%)`,
+                reason,
+                totalCost,
+                hubShare,
+                borrowerShare,
+                ownerShare: 0
+            });
+
+            state.maintenanceFund -= hubShare;
+            document.getElementById('maintReason').value = '';
+            renderAll();
+            showToast(`已登錄維修分攤紀錄！共學堂基金支應 NT$ ${hubShare}、承租人分擔 NT$ ${borrowerShare}（提供者 $0 免責）。`);
+        }
+
+        function renderMaintenanceHistory() {
+            const listEl = document.getElementById('maintenanceHistoryList');
+            listEl.innerHTML = state.maintenanceLogs.map(log => {
+                const tool = getToolById(log.toolId);
+                const borrower = log.borrowerId ? getMemberById(log.borrowerId) : null;
+                return `
+                    <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5 text-xs">
+                        <div class="flex items-center justify-between">
+                            <span class="font-bold text-slate-900">${tool ? tool.name : '裝備'}</span>
+                            <span class="text-slate-400">${log.date}</span>
+                        </div>
+                        <div class="text-slate-600">${log.reason}</div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-200/70">
+                            <span class="text-[11px] text-slate-500">${log.scenarioLabel} ${borrower ? `｜承租人：${maskName(borrower.name)}` : ''}</span>
+                            <span class="font-semibold text-teal-800">總計 $${log.totalCost}（基金 $${log.hubShare} / 承租 $${log.borrowerShare}）</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 後台會員維護與隱私切換
+        function togglePrivacyMode() {
+            state.adminFullView = !state.adminFullView;
+            const btn = document.getElementById('privacyToggleBtn');
+            if (state.adminFullView) {
+                btn.innerHTML = `<i class="fa-solid fa-eye text-amber-300"></i><span class="text-amber-200">目前：管理員完整個資</span>`;
+                showToast('已切換為後台管理員完整個資檢視模式', 'info');
+            } else {
+                btn.innerHTML = `<i class="fa-solid fa-eye-slash"></i><span>目前：隱私遮罩模式</span>`;
+                showToast('已開啟個資隱私遮罩保護模式', 'info');
+            }
+            renderAll();
+        }
+
+        function openAddMemberModal() {
+            document.getElementById('addMemberForm').reset();
+            showModal('addMemberModal');
+        }
+
+        function handleAddMember(e) {
+            e.preventDefault();
+            const newMem = {
+                id: 'M' + String(state.members.length + 1).padStart(2, '0'),
+                name: document.getElementById('memName').value.trim(),
+                phone: document.getElementById('memPhone').value.trim(),
+                location: document.getElementById('memLocation').value.trim(),
+                license: document.getElementById('memLicense').value.trim() || '一般裝備借用'
+            };
+            state.members.push(newMem);
+            closeModal('addMemberModal');
+            renderAll();
+            showToast(`已新增雙重身分會員：${newMem.name}（${newMem.id}）`);
+        }
+
+        function renderAdminSection() {
+            const tbody = document.getElementById('membersTableBody');
+            tbody.innerHTML = state.members.map(m => {
+                const providedCount = state.tools.filter(t => t.ownerId === m.id).length;
+                const borrowedCount = state.rentals.filter(r => r.borrowerId === m.id).length;
+                return `
+                    <tr class="hover:bg-slate-50">
+                        <td class="py-3 px-3 font-semibold text-slate-900">${m.id}・${maskName(m.name)}</td>
+                        <td class="py-3 px-3 text-slate-600 font-mono text-xs">${maskPhone(m.phone)}</td>
+                        <td class="py-3 px-3 text-slate-600 text-xs">${maskLocation(m.location)}</td>
+                        <td class="py-3 px-3 text-xs"><span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">${m.license}</span></td>
+                        <td class="py-3 px-3 text-center font-bold text-teal-700">${providedCount} 件</td>
+                        <td class="py-3 px-3 text-center font-bold text-indigo-700">${borrowedCount} 次</td>
+                    </tr>
+                `;
+            }).join('');
+
+            const historyEl = document.getElementById('fullRentalHistoryList');
+            historyEl.innerHTML = state.rentals.map(r => {
+                const tool = getToolById(r.toolId);
+                const borrower = getMemberById(r.borrowerId);
+                const owner = getMemberById(tool.ownerId);
+                const isReturned = r.status === 'returned';
+                return `
+                    <div class="p-3.5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                        <div class="space-y-1">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="font-mono text-slate-400">${r.id}</span>
+                                <span class="px-2 py-0.5 rounded-full font-semibold ${isReturned ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${isReturned ? '已歸還結算' : '借出進行中'}</span>
+                                <span class="font-bold text-slate-900 text-sm">${tool.name}</span>
+                            </div>
+                            <div class="text-slate-600">
+                                提供者：${maskName(owner.name)} → 承租人：<strong>${maskName(borrower.name)}</strong> ｜ 借期：${r.startDate} 至 ${r.returnDate || r.dueDate}
+                            </div>
+                            <div class="text-slate-500">檢核與點交紀錄：${r.note}</div>
+                        </div>
+                        <div class="flex items-center gap-3 shrink-0">
+                            ${isReturned ? `
+                                <div class="text-right">
+                                    <div class="font-bold text-slate-800">租金 $${r.baseFeePaid} + 自由捐 $${r.donationPaid}</div>
+                                    <div class="text-emerald-600 font-semibold">維修基金入帳 +$${r.fundContribution}</div>
+                                </div>
+                            ` : ''}
+                            <button onclick="openPhotoLightbox('${tool.id}')" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold flex items-center gap-1">
+                                <i class="fa-solid fa-camera"></i>
+                                <span>點交照</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 匯出完整紀錄 CSV（含裝備清單、租借紀錄、維修分攤）
+        function exportFullCSV() {
+            const rows = [
+                ['紀錄類型', '單號', '裝備名稱', '類別', '提供者', '承租人', '起始日期', '預計/實際歸還日', '租金/總費', '自由捐/基金分擔', '承租人分擔', '狀態與備註']
+            ];
+
+            state.rentals.forEach(r => {
+                const tool = getToolById(r.toolId);
+                const owner = getMemberById(tool.ownerId);
+                const borrower = getMemberById(r.borrowerId);
+                rows.push([
+                    '租借紀錄',
+                    r.id,
+                    tool.name,
+                    CATEGORIES[tool.category].label,
+                    owner.name,
+                    borrower.name,
+                    r.startDate,
+                    r.returnDate || r.dueDate,
+                    r.baseFeePaid,
+                    r.donationPaid,
+                    0,
+                    `${r.status === 'returned' ? '已歸還' : '借出中'} - ${r.note}`
+                ]);
+            });
+
+            state.maintenanceLogs.forEach(m => {
+                const tool = getToolById(m.toolId);
+                const owner = tool ? getMemberById(tool.ownerId) : { name: '-' };
+                const borrower = m.borrowerId ? getMemberById(m.borrowerId) : { name: '定期保養' };
+                rows.push([
+                    '維修保養分攤',
+                    m.id,
+                    tool ? tool.name : '-',
+                    tool ? CATEGORIES[tool.category].label : '-',
+                    owner.name,
+                    borrower.name,
+                    m.date,
+                    m.date,
+                    m.totalCost,
+                    m.hubShare,
+                    m.borrowerShare,
+                    `${m.scenarioLabel} - ${m.reason}`
+                ]);
+            });
+
+            const csvContent = '\uFEFF' + rows.map(row => row.map(cell => `"${String(cell).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `共學堂裝備圖書館完整紀錄_${getOffsetDateStr(0)}.csv`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            URL.revokeObjectURL(url);
+            showToast('已匯出完整租借與維修分攤 CSV 報表！');
+        }
+
+        // =========================================================================
+        // 9. 初始化全部畫面渲染
+        // =========================================================================
+        function renderAll() {
+            renderStats();
+            renderCategoryDropdown();
+            renderCatalog();
+            renderRentalsAndQueues();
+            populateMemberSelects();
+            updateMaintCalc();
+            renderMaintenanceHistory();
+            renderAdminSection();
+        }
+
+        window.onload = function() {
+            renderAll();
+        };
+    </script>
+</body>
+</html>
