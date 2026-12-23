@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StoryEcho - 英文故事重複朗讀</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: 'Inter', 'Noto Sans TC', sans-serif; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    .pulse-ring { animation: pulseRing 1.8s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.05); opacity: 0.4; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-sm">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-bold text-slate-900 leading-tight">StoryEcho 故事朗讀</h1>
+          <p class="text-xs text-slate-500 hidden sm:block">自己的短故事 → 英文版貼進來 → 重複朗讀學英語</p>
+        </div>
+      </div>
+      <button id="openNewStoryBtn" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white text-sm font-medium px-4 py-2 rounded-xl shadow-sm transition cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+        <span>新增故事</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="max-w-6xl w-full mx-auto px-4 sm:px-6 py-6 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <aside class="lg:col-span-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between px-1">
+        <h2 class="text-sm font-semibold text-slate-700 uppercase tracking-wider">我的故事庫</h2>
+        <span id="storyCount" class="text-xs font-medium bg-slate-200 text-slate-700 px-2.5 py-0.5 rounded-full">1 則</span>
+      </div>
+      <div id="storyList" class="flex flex-col gap-2.5 max-h-[65vh] overflow-y-auto pr-1"></div>
+      <p class="text-xs text-slate-400 px-1">故事保存在這台裝置的瀏覽器裡，換裝置不會跟著走。</p>
+    </aside>
+
+    <section class="lg:col-span-8 flex flex-col gap-5">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-7 flex flex-col gap-5">
+        <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <div class="flex items-center gap-2 mb-1">
+              <span id="activeTag" class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">範本故事</span>
+              <span id="activeDate" class="text-xs text-slate-400"></span>
+            </div>
+            <h2 id="activeTitle" class="text-xl sm:text-2xl font-bold text-slate-900"></h2>
+          </div>
+          <button id="deleteStoryBtn" title="刪除此故事" class="text-slate-400 hover:text-rose-600 p-2 rounded-lg hover:bg-rose-50 transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+          </button>
+        </div>
+
+        <div id="vocabContainer" class="hidden flex-wrap items-center gap-2">
+          <span class="text-xs font-semibold text-slate-500">練習單字：</span>
+          <div id="vocabBadges" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="bg-slate-50 rounded-xl p-4 sm:p-5 border border-slate-200/70">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-emerald-700 uppercase tracking-wide">English Story</span>
+            <button id="copyEnglishBtn" class="text-xs text-slate-500 hover:text-emerald-700 flex items-center gap-1 cursor-pointer">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+              </svg>
+              <span>複製英文</span>
+            </button>
+          </div>
+          <p id="activeEnglish" class="text-base sm:text-lg leading-relaxed text-slate-800 whitespace-pre-wrap font-medium"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div id="mixedBox" class="bg-amber-50/70 rounded-xl p-4 border border-amber-200/70 hidden">
+            <span class="block text-xs font-semibold text-amber-800 mb-1.5">中英夾雜 5 次短文法</span>
+            <p id="activeMixed" class="text-sm leading-relaxed text-slate-700 whitespace-pre-wrap"></p>
+          </div>
+          <div id="chineseBox" class="bg-sky-50/70 rounded-xl p-4 border border-sky-200/70 hidden">
+            <span class="block text-xs font-semibold text-sky-800 mb-1.5">中文理解 / 原始輸入</span>
+            <p id="activeChinese" class="text-sm leading-relaxed text-slate-700 whitespace-pre-wrap"></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col gap-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+            <span id="statusText" class="text-sm font-medium text-slate-600">準備就緒，點擊播放開始朗讀</span>
+          </div>
+          <span id="repeatProgress" class="text-xs font-semibold bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full hidden">第 1 / 10 遍</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <button id="prevStoryBtn" title="上一則故事" class="p-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button id="playPauseBtn" class="relative inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 active:bg-emerald-800 text-white font-semibold px-7 py-3.5 rounded-full shadow-md transition cursor-pointer">
+            <svg id="playIcon" class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
+            <svg id="stopIcon" class="w-5 h-5 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h12v12H6z" /></svg>
+            <span id="playBtnLabel">開始重複朗讀</span>
+          </button>
+          <button id="nextStoryBtn" title="下一則故事" class="p-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-slate-100">
+          <div class="flex flex-col gap-1.5">
+            <label for="repeatSelect" class="text-xs font-semibold text-slate-600">重複朗讀次數</label>
+            <select id="repeatSelect" class="bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="1">1 遍</option>
+              <option value="3">3 遍</option>
+              <option value="5">5 遍</option>
+              <option value="10" selected>10 遍（推薦）</option>
+              <option value="999">無限循環</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between">
+              <label for="rateRange" class="text-xs font-semibold text-slate-600">朗讀語速</label>
+              <span id="rateValue" class="text-xs font-bold text-emerald-700">0.9x</span>
+            </div>
+            <input id="rateRange" type="range" min="0.6" max="1.4" step="0.1" value="0.9" class="w-full accent-emerald-600 cursor-pointer mt-1.5" />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="voiceSelect" class="text-xs font-semibold text-slate-600">英文發音</label>
+            <select id="voiceSelect" class="bg-slate-50 border border-slate-200 text-slate-800 text-sm rounded-xl px-3 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+              <option value="">自動選擇英文語音</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 新增故事 Modal：靜態網站沒有 AI 後端，英文版請先請 Muse / Gemini 改寫後貼上 -->
+  <div id="newStoryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-200 w-full max-w-xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">新增短故事</h3>
+          <p class="text-xs text-slate-500">這個頁面本身不會呼叫 AI。先把故事說給 Muse 或 Gemini，請它改寫成英文（和中英夾雜 5 句），再把結果貼到下面欄位。</p>
+        </div>
+        <button id="closeModalBtn" class="text-slate-400 hover:text-slate-600 p-1.5 rounded-lg hover:bg-slate-100 cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex flex-col gap-4">
+        <div>
+          <label for="inputTitle" class="block text-sm font-semibold text-slate-700 mb-1">故事標題（選填）</label>
+          <input id="inputTitle" type="text" placeholder="例如：菜園裡的烏頭翁" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div>
+          <label for="inputVocab" class="block text-sm font-semibold text-slate-700 mb-1">想加強練習的單字（選填，逗號分隔）</label>
+          <input id="inputVocab" type="text" placeholder="例如：shungiku, bulbul, garden" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+        </div>
+        <div>
+          <label for="inputEnglish" class="block text-sm font-semibold text-slate-700 mb-1">英文故事（貼上 AI 改寫結果）<span class="text-rose-500">*</span></label>
+          <textarea id="inputEnglish" rows="4" placeholder="把 Muse / Gemini 改寫好的英文短故事貼在這裡，這一欄會被朗讀。" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-y"></textarea>
+        </div>
+        <div>
+          <label for="inputMixed" class="block text-sm font-semibold text-slate-700 mb-1">中英夾雜 5 句（選填）</label>
+          <textarea id="inputMixed" rows="3" placeholder="一行一句，練習單字在中文句子裡重複出現 5 次。" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-y"></textarea>
+        </div>
+        <div>
+          <label for="inputChinese" class="block text-sm font-semibold text-slate-700 mb-1">中文原稿 / 對照（選填）</label>
+          <textarea id="inputChinese" rows="3" placeholder="你原本口述的中文故事，留著對照看。" class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-y"></textarea>
+        </div>
+        <div id="modalStatus" class="hidden rounded-xl px-4 py-3 text-sm"></div>
+      </div>
+
+      <div class="px-6 py-4 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-3">
+        <button id="cancelModalBtn" class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800 hover:bg-slate-200/70 rounded-xl transition cursor-pointer">取消</button>
+        <button id="generateStoryBtn" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-sm transition cursor-pointer">
+          <span>加入故事清單</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-sm px-4 py-2.5 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-300 z-50"></div>
+
+  <script>
+    const STORAGE_KEY = 'storyecho_stories_v1';
+    const ACTIVE_KEY = 'storyecho_active_v1';
+
+    const DEFAULT_STORIES = [
+      {
+        id: 'story-shungiku-01',
+        title: '菜園裡的春菊（Shungiku）',
+        tag: '範本故事',
+        vocab: ['shungiku', 'harvest', 'snipped', 'roots'],
+        english: "Once upon a time, my husband grew three rows of shungiku in his vegetable garden. Time passed. We had a good harvest. We just snipped the stems and didn't pull them out by the roots. After a while, they grew back again. What a great experience!",
+        mixed: "早安！買 shungiku 了嗎？\n冬天煮湯加 shungiku 最香。\n配豆腐和肉片，丟一把 shungiku 燙熟就好。\n陽台種 shungiku 也很簡單。\n隨時剪 shungiku 加菜，最新鮮！",
+        chinese: "從前，我先生在菜園裡種了三排春菊（shungiku）。時間過去，我們大豐收。我們只剪下莖部，沒有連根拔起。過了一陣子，它們又長回來了。真是太棒的經驗！",
+        createdAt: '2026/12/22'
+      }
+    ];
+
+    let stories = loadStories();
+    let activeIndex = loadActiveIndex();
+    let isPlaying = false;
+    let currentRepeat = 0;
+    let availableVoices = [];
+    let repeatTimeout = null;
+
+    const $ = (id) => document.getElementById(id);
+    const storyListEl = $('storyList'), storyCountEl = $('storyCount');
+    const activeTitleEl = $('activeTitle'), activeTagEl = $('activeTag'), activeDateEl = $('activeDate');
+    const activeEnglishEl = $('activeEnglish'), activeMixedEl = $('activeMixed'), activeChineseEl = $('activeChinese');
+    const mixedBoxEl = $('mixedBox'), chineseBoxEl = $('chineseBox');
+    const vocabContainerEl = $('vocabContainer'), vocabBadgesEl = $('vocabBadges');
+    const playPauseBtn = $('playPauseBtn'), playIcon = $('playIcon'), stopIcon = $('stopIcon'), playBtnLabel = $('playBtnLabel');
+    const statusDot = $('statusDot'), statusText = $('statusText'), repeatProgress = $('repeatProgress');
+    const repeatSelect = $('repeatSelect'), rateRange = $('rateRange'), rateValue = $('rateValue'), voiceSelect = $('voiceSelect');
+    const newStoryModal = $('newStoryModal'), modalStatus = $('modalStatus'), toastEl = $('toast');
+
+    function loadStories() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) { console.warn('讀取 localStorage 失敗，使用預設故事。', e); }
+      return [...DEFAULT_STORIES];
+    }
+    function loadActiveIndex() {
+      const n = parseInt(localStorage.getItem(ACTIVE_KEY), 10);
+      return Number.isInteger(n) && n >= 0 && n < stories.length ? n : 0;
+    }
+    function saveStories() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stories));
+        localStorage.setItem(ACTIVE_KEY, String(activeIndex));
+      } catch (e) { console.warn('儲存 localStorage 失敗。', e); }
+    }
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.remove('opacity-0');
+      setTimeout(() => toastEl.classList.add('opacity-0'), 2200);
+    }
+    function escapeHtml(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function renderStoryList() {
+      storyCountEl.textContent = stories.length + ' 則';
+      storyListEl.innerHTML = '';
+      stories.forEach((story, idx) => {
+        const isActive = idx === activeIndex;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.className = 'w-full text-left p-4 rounded-xl border transition cursor-pointer ' +
+          (isActive ? 'bg-emerald-50 border-emerald-400 shadow-sm' : 'bg-white border-slate-200 hover:border-emerald-300 hover:bg-slate-50');
+        card.innerHTML =
+          '<div class="flex items-center justify-between gap-2 mb-1">' +
+            '<span class="text-xs font-semibold ' + (isActive ? 'text-emerald-700' : 'text-slate-400') + '">#' + (idx + 1) + '</span>' +
+            '<span class="text-[11px] text-slate-400">' + escapeHtml(story.createdAt || '') + '</span>' +
+          '</div>' +
+          '<div class="text-sm font-semibold text-slate-800 leading-snug">' + escapeHtml(story.title || '未命名故事') + '</div>' +
+          '<div class="text-xs text-slate-500 mt-1 line-clamp-2">' + escapeHtml(story.english || '') + '</div>';
+        card.addEventListener('click', () => selectStory(idx));
+        storyListEl.appendChild(card);
+      });
+    }
+
+    function renderActive() {
+      const story = stories[activeIndex];
+      if (!story) return;
+      activeTitleEl.textContent = story.title || '未命名故事';
+      activeTagEl.textContent = story.tag || '我的故事';
+      activeDateEl.textContent = story.createdAt || '';
+      activeEnglishEl.textContent = story.english || '';
+      if (story.mixed) { activeMixedEl.textContent = story.mixed; mixedBoxEl.classList.remove('hidden'); }
+      else mixedBoxEl.classList.add('hidden');
+      if (story.chinese) { activeChineseEl.textContent = story.chinese; chineseBoxEl.classList.remove('hidden'); }
+      else chineseBoxEl.classList.add('hidden');
+      const vocab = Array.isArray(story.vocab) ? story.vocab.filter(Boolean) : [];
+      if (vocab.length) {
+        vocabBadgesEl.innerHTML = vocab.map((v) =>
+          '<span class="text-xs font-medium bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded-full">' + escapeHtml(v) + '</span>').join('');
+        vocabContainerEl.classList.remove('hidden');
+        vocabContainerEl.classList.add('flex');
+      } else {
+        vocabContainerEl.classList.add('hidden');
+        vocabContainerEl.classList.remove('flex');
+      }
+    }
+
+    function renderAll() { renderStoryList(); renderActive(); }
+
+    function selectStory(idx) {
+      stopSpeaking();
+      activeIndex = idx;
+      saveStories();
+      renderAll();
+    }
+
+    // ---- 語音朗讀 ----
+    function loadVoices() {
+      availableVoices = window.speechSynthesis ? speechSynthesis.getVoices() : [];
+      const en = availableVoices.filter((v) => /^en([-_]|$)/i.test(v.lang));
+      const current = voiceSelect.value;
+      voiceSelect.innerHTML = '<option value="">自動選擇英文語音</option>' +
+        en.map((v) => '<option value="' + escapeHtml(v.name) + '">' + escapeHtml(v.name) + ' (' + escapeHtml(v.lang) + ')</option>').join('');
+      if (current && en.some((v) => v.name === current)) voiceSelect.value = current;
+    }
+    if ('speechSynthesis' in window) {
+      loadVoices();
+      speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    function setPlayingUI(playing, label) {
+      isPlaying = playing;
+      playIcon.classList.toggle('hidden', playing);
+      stopIcon.classList.toggle('hidden', !playing);
+      playBtnLabel.textContent = playing ? '停止朗讀' : '開始重複朗讀';
+      playPauseBtn.classList.toggle('pulse-ring', playing);
+      statusDot.className = 'w-2.5 h-2.5 rounded-full ' + (playing ? 'bg-emerald-500' : 'bg-slate-300');
+      statusText.textContent = label || (playing ? '朗讀中…' : '準備就緒，點擊播放開始朗讀');
+      repeatProgress.classList.toggle('hidden', !playing);
+    }
+
+    function speakOnce(onDone) {
+      const story = stories[activeIndex];
+      const utter = new SpeechSynthesisUtterance(story.english);
+      utter.lang = 'en-US';
+      utter.rate = parseFloat(rateRange.value) || 0.9;
+      const chosen = availableVoices.find((v) => v.name === voiceSelect.value);
+      if (chosen) utter.voice = chosen;
+      utter.onend = onDone;
+      utter.onerror = (e) => { if (e.error !== 'interrupted' && e.error !== 'canceled') onDone(); };
+      speechSynthesis.speak(utter);
+    }
+
+    function startSpeaking() {
+      if (!('speechSynthesis' in window)) { showToast('這個瀏覽器不支援語音朗讀'); return; }
+      const story = stories[activeIndex];
+      if (!story || !story.english) return;
+      speechSynthesis.cancel();
+      const target = parseInt(repeatSelect.value, 10) || 10;
+      currentRepeat = 0;
+      setPlayingUI(true);
+      const next = () => {
+        if (!isPlaying) return;
+        currentRepeat += 1;
+        if (currentRepeat > target) {
+          setPlayingUI(false, '朗讀完成，共 ' + target + ' 遍');
+          return;
+        }
+        repeatProgress.textContent = target >= 999
+          ? '第 ' + currentRepeat + ' 遍（無限循環）'
+          : '第 ' + currentRepeat + ' / ' + target + ' 遍';
+        statusText.textContent = '朗讀中…';
+        speakOnce(() => {
+          if (!isPlaying) return;
+          repeatTimeout = setTimeout(next, 700);
+        });
+      };
+      next();
+    }
+
+    function stopSpeaking() {
+      if (repeatTimeout) { clearTimeout(repeatTimeout); repeatTimeout = null; }
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      if (isPlaying) setPlayingUI(false, '已停止');
+    }
+
+    playPauseBtn.addEventListener('click', () => { isPlaying ? stopSpeaking() : startSpeaking(); });
+    $('prevStoryBtn').addEventListener('click', () => selectStory((activeIndex - 1 + stories.length) % stories.length));
+    $('nextStoryBtn').addEventListener('click', () => selectStory((activeIndex + 1) % stories.length));
+    rateRange.addEventListener('input', () => { rateValue.textContent = parseFloat(rateRange.value).toFixed(1) + 'x'; });
+
+    $('deleteStoryBtn').addEventListener('click', () => {
+      if (stories.length <= 1) { showToast('至少保留一則故事'); return; }
+      const story = stories[activeIndex];
+      if (!confirm('刪除「' + (story.title || '未命名故事') + '」？')) return;
+      stopSpeaking();
+      stories.splice(activeIndex, 1);
+      if (activeIndex >= stories.length) activeIndex = stories.length - 1;
+      saveStories();
+      renderAll();
+      showToast('已刪除');
+    });
+
+    $('copyEnglishBtn').addEventListener('click', async () => {
+      const text = stories[activeIndex]?.english || '';
+      try { await navigator.clipboard.writeText(text); showToast('英文已複製'); }
+      catch (e) { showToast('複製失敗，請手動選取'); }
+    });
+
+    // ---- 新增故事 ----
+    function openModal() {
+      newStoryModal.classList.remove('hidden');
+      newStoryModal.classList.add('flex');
+      modalStatus.classList.add('hidden');
+    }
+    function closeModal() {
+      newStoryModal.classList.add('hidden');
+      newStoryModal.classList.remove('flex');
+    }
+    $('openNewStoryBtn').addEventListener('click', openModal);
+    $('closeModalBtn').addEventListener('click', closeModal);
+    $('cancelModalBtn').addEventListener('click', closeModal);
+    newStoryModal.addEventListener('click', (e) => { if (e.target === newStoryModal) closeModal(); });
+
+    $('generateStoryBtn').addEventListener('click', () => {
+      const english = $('inputEnglish').value.trim();
+      if (!english) {
+        modalStatus.textContent = '請先貼上英文故事（可以先請 Muse 或 Gemini 幫你改寫）。';
+        modalStatus.className = 'rounded-xl px-4 py-3 text-sm bg-rose-50 text-rose-700 border border-rose-200';
+        return;
+      }
+      const today = new Date();
+      const story = {
+        id: 'story-' + Date.now(),
+        title: $('inputTitle').value.trim() || '我的故事 ' + (stories.length + 1),
+        tag: '我的故事',
+        vocab: $('inputVocab').value.split(/[,，]/).map((s) => s.trim()).filter(Boolean),
+        english,
+        mixed: $('inputMixed').value.trim(),
+        chinese: $('inputChinese').value.trim(),
+        createdAt: today.getFullYear() + '/' + String(today.getMonth() + 1).padStart(2, '0') + '/' + String(today.getDate()).padStart(2, '0')
+      };
+      stories.push(story);
+      activeIndex = stories.length - 1;
+      saveStories();
+      renderAll();
+      ['inputTitle', 'inputVocab', 'inputEnglish', 'inputMixed', 'inputChinese'].forEach((id) => { $(id).value = ''; });
+      closeModal();
+      showToast('故事已加入清單');
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
