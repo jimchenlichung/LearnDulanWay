@@ -157,6 +157,44 @@
           </div>
         </div>
       </div>
+      <!-- 錄下自己的聲音 -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6 flex flex-col gap-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full bg-rose-50 border border-rose-200 flex items-center justify-center text-rose-600">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-14 0m7 7v3m-4 0h8M12 4a3 3 0 013 3v5a3 3 0 01-6 0V7a3 3 0 013-3z" />
+            </svg>
+          </span>
+          <div>
+            <h3 class="text-base font-bold text-slate-900">錄下自己的聲音</h3>
+            <p class="text-xs text-slate-500">跟著朗讀唸一遍，把自己的聲音錄下來聽聽看。</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="recordBtn" class="inline-flex items-center gap-2 bg-rose-600 hover:bg-rose-700 active:bg-rose-800 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-sm transition cursor-pointer">
+            <span id="recordDot" class="w-2.5 h-2.5 rounded-full bg-white"></span>
+            <span id="recordBtnLabel">開始錄音</span>
+          </button>
+          <span id="recordTimer" class="text-sm font-semibold text-slate-600 hidden">00:00</span>
+          <span id="recordStatus" class="text-sm text-slate-500">還沒有錄音</span>
+        </div>
+
+        <div id="recordPlaybackBox" class="hidden flex-col gap-3">
+          <audio id="recordAudio" controls class="w-full"></audio>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="rerecordBtn" class="text-sm font-medium px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">重新錄</button>
+            <button id="downloadRecordBtn" class="text-sm font-medium px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">下載錄音檔</button>
+            <button id="shareLineBtn" class="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white transition cursor-pointer">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3C6.48 3 2 6.64 2 11.13c0 4.03 3.55 7.4 8.35 7.98.33.07.77.22.88.5.09.22.06.57.03.8l-.13.82c-.04.25-.2 1 .87.55 1.07-.46 5.77-3.4 7.87-5.81C21.55 13.7 22 12.47 22 11.13 22 6.64 17.52 3 12 3z"/></svg>
+              <span>分享到 LINE</span>
+            </button>
+          </div>
+          <p class="text-xs text-slate-500 leading-relaxed">按「分享到 LINE」：手機有支援時會跳出分享選單，選 LINE、選「都蘭共學堂小習慣」群組就能把錄音傳過去。如果沒有跳出選單，先按「下載錄音檔」把檔案存下來，再打開 LINE 自己把檔案貼到群組裡。</p>
+        </div>
+
+        <p class="text-xs text-slate-400 leading-relaxed">錄音只會存在你自己的手機或電腦裡，不會上傳到任何網站，你不分享就沒有人聽得到。如果是在 LINE 裡面打開這個頁面，錄音功能可能不能用，請改用 Chrome 或 Safari 瀏覽器打開。</p>
+      </div>
     </section>
   </main>
 
@@ -460,6 +498,125 @@
       ['inputTitle', 'inputVocab', 'inputEnglish', 'inputMixed', 'inputChinese'].forEach((id) => { $(id).value = ''; });
       closeModal();
       showToast('故事已加入清單');
+    });
+
+    // ---- 錄音功能（只存在本機，不上傳） ----
+    const recordBtn = $('recordBtn'), recordBtnLabel = $('recordBtnLabel'), recordDot = $('recordDot');
+    const recordTimerEl = $('recordTimer'), recordStatusEl = $('recordStatus');
+    const recordPlaybackBox = $('recordPlaybackBox'), recordAudio = $('recordAudio');
+    let mediaRecorder = null, recordChunks = [], recordBlob = null, recordUrl = null;
+    let recordStartAt = 0, recordTimerInt = null;
+
+    function recordFileExt() {
+      const t = (recordBlob && recordBlob.type) || '';
+      if (t.includes('mp4')) return 'm4a';
+      if (t.includes('ogg')) return 'ogg';
+      return 'webm';
+    }
+    function recordFileName() {
+      const d = new Date();
+      const pad = (n) => String(n).padStart(2, '0');
+      return 'storyecho-recording-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()) + '.' + recordFileExt();
+    }
+    function fmtTime(sec) {
+      const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+      return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+    }
+    function setRecordingUI(recording) {
+      recordBtnLabel.textContent = recording ? '停止錄音' : '開始錄音';
+      recordBtn.classList.toggle('pulse-ring', recording);
+      recordDot.classList.toggle('bg-rose-200', recording);
+      recordTimerEl.classList.toggle('hidden', !recording && !recordBlob);
+    }
+    function clearRecording() {
+      if (recordUrl) { URL.revokeObjectURL(recordUrl); recordUrl = null; }
+      recordBlob = null;
+      recordAudio.removeAttribute('src');
+      recordPlaybackBox.classList.add('hidden');
+      recordPlaybackBox.classList.remove('flex');
+      recordTimerEl.textContent = '00:00';
+      recordTimerEl.classList.add('hidden');
+      recordStatusEl.textContent = '還沒有錄音';
+    }
+    async function startRecording() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+        showToast('這個瀏覽器不能錄音，請改用 Chrome 或 Safari 開啟');
+        return;
+      }
+      let stream;
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      } catch (e) {
+        showToast('沒有麥克風權限，無法錄音');
+        recordStatusEl.textContent = '麥克風沒有開啟，請允許使用麥克風再試一次';
+        return;
+      }
+      clearRecording();
+      const candidates = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'];
+      const mimeType = candidates.find((t) => { try { return MediaRecorder.isTypeSupported(t); } catch (e) { return false; } }) || '';
+      try {
+        mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+      } catch (e) {
+        mediaRecorder = new MediaRecorder(stream);
+      }
+      recordChunks = [];
+      mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) recordChunks.push(e.data); };
+      mediaRecorder.onstop = () => {
+        stream.getTracks().forEach((t) => t.stop());
+        if (recordTimerInt) { clearInterval(recordTimerInt); recordTimerInt = null; }
+        recordBlob = new Blob(recordChunks, { type: mediaRecorder.mimeType || 'audio/webm' });
+        recordUrl = URL.createObjectURL(recordBlob);
+        recordAudio.src = recordUrl;
+        recordPlaybackBox.classList.remove('hidden');
+        recordPlaybackBox.classList.add('flex');
+        recordStatusEl.textContent = '錄好了，按播放可以聽自己的聲音';
+        setRecordingUI(false);
+      };
+      mediaRecorder.start();
+      recordStartAt = Date.now();
+      recordTimerEl.textContent = '00:00';
+      recordStatusEl.textContent = '錄音中…跟著唸出來吧';
+      setRecordingUI(true);
+      recordTimerInt = setInterval(() => {
+        recordTimerEl.textContent = fmtTime((Date.now() - recordStartAt) / 1000);
+      }, 250);
+    }
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== 'inactive') mediaRecorder.stop();
+    }
+    recordBtn.addEventListener('click', () => {
+      if (mediaRecorder && mediaRecorder.state === 'recording') stopRecording();
+      else startRecording();
+    });
+    $('rerecordBtn').addEventListener('click', () => { clearRecording(); startRecording(); });
+    $('downloadRecordBtn').addEventListener('click', () => {
+      if (!recordBlob || !recordUrl) { showToast('還沒有錄音'); return; }
+      const a = document.createElement('a');
+      a.href = recordUrl;
+      a.download = recordFileName();
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      showToast('錄音檔已下載');
+    });
+    $('shareLineBtn').addEventListener('click', async () => {
+      const story = stories[activeIndex];
+      const shareText = '我用 StoryEcho 練習朗讀英文故事：' + (story ? (story.title || '') : '') + '\n' + location.href;
+      if (recordBlob && navigator.canShare) {
+        const file = new File([recordBlob], recordFileName(), { type: recordBlob.type || 'audio/webm' });
+        if (navigator.canShare({ files: [file] })) {
+          try {
+            await navigator.share({ files: [file], text: shareText });
+            return;
+          } catch (e) {
+            if (e && e.name === 'AbortError') return;
+          }
+        }
+      }
+      // 不支援檔案分享時：用 LINE 分享連結帶頁面網址，並提醒先下載錄音再到 LINE 貼上
+      if (recordBlob) showToast('這支手機不能直接分享錄音檔，請先按「下載錄音檔」，再到 LINE 群組貼上');
+      const lineUrl = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(location.href);
+      window.open(lineUrl, '_blank');
     });
 
     renderAll();
