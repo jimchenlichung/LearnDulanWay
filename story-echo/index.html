@@ -185,22 +185,29 @@
           <div class="flex flex-wrap items-center gap-2.5">
             <button id="rerecordBtn" class="text-sm font-medium px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">重新錄</button>
             <button id="downloadRecordBtn" class="text-sm font-medium px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">下載錄音檔</button>
-            <button id="shareLineBtn" class="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white transition cursor-pointer">
+            <button id="shareLineBtn" class="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2.5 rounded-xl bg-[#06C755] hover:bg-[#05b34c] active:bg-[#049c42] text-white shadow-sm transition cursor-pointer">
               <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3C6.48 3 2 6.64 2 11.13c0 4.03 3.55 7.4 8.35 7.98.33.07.77.22.88.5.09.22.06.57.03.8l-.13.82c-.04.25-.2 1 .87.55 1.07-.46 5.77-3.4 7.87-5.81C21.55 13.7 22 12.47 22 11.13 22 6.64 17.52 3 12 3z"/></svg>
-              <span>分享到 LINE</span>
+              <span>一鍵分享錄音到 LINE</span>
+            </button>
+            <button id="shareLineTextBtn" type="button" class="inline-flex items-center gap-1.5 text-sm font-semibold px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#069943] border border-emerald-200 transition cursor-pointer">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 3C6.48 3 2 6.64 2 11.13c0 4.03 3.55 7.4 8.35 7.98.33.07.77.22.88.5.09.22.06.57.03.8l-.13.82c-.04.25-.2 1 .87.55 1.07-.46 5.77-3.4 7.87-5.81C21.55 13.7 22 12.47 22 11.13 22 6.64 17.52 3 12 3z"/></svg>
+              <span>分享打卡文字到 LINE</span>
             </button>
           </div>
-          <p class="text-xs text-slate-500 leading-relaxed">按「分享到 LINE」：手機有支援時會跳出分享選單，選 LINE、選「都蘭共學堂小習慣」群組就能把錄音傳過去。有些手機錄的格式 LINE 不收，系統會先自動轉成通用格式再分享；如果還是沒跳出選單，會自動把錄音下載下來，並在下面告訴你怎麼傳。</p>
+          <p class="text-xs text-slate-500 leading-relaxed">目標群組：<strong class="text-emerald-700">「打卡共學堂小習慣」</strong>。按「一鍵分享錄音到 LINE」會自動喚起手機分享選單（並同步複製打卡文字），選 LINE → <strong>「打卡共學堂小習慣」</strong>就能傳送；若手機錄音格式 LINE 不支援，系統會自動轉成通用 wav 格式。若仍無法夾帶檔案，可點「分享打卡文字到 LINE」直接開啟 LINE 送出今日打卡。</p>
           <div id="shareHelpBox" class="hidden rounded-xl bg-emerald-50 border border-emerald-100 p-3.5">
-            <p class="text-sm font-semibold text-slate-700 mb-1.5">照這樣把錄音傳到群組：</p>
+            <p class="text-sm font-semibold text-slate-700 mb-1.5">照這樣把錄音傳到「打卡共學堂小習慣」群組：</p>
             <ol class="text-sm text-slate-600 leading-relaxed list-decimal pl-5 space-y-1">
               <li>錄音檔已經自動下載到你的手機了（在「下載」裡面）。</li>
-              <li>自己打開 LINE：按下面的「開啟 LINE」按鈕，或回手機主畫面點 LINE 圖示打開，都可以。</li>
-              <li>進「都蘭共學堂小習慣」群組。</li>
-              <li>按輸入框旁邊的 ＋，選「檔案」，選剛下載的錄音檔傳送。</li>
+              <li>點下面的「開啟 LINE 打卡分享」按鈕，或回手機主畫面點 LINE 圖示打開。</li>
+              <li>進入 <strong>「打卡共學堂小習慣」</strong> 群組。</li>
+              <li>按輸入框旁邊的 ＋，選「檔案」，選剛下載的錄音檔傳送（打卡文字已幫你複製好，可直接貼上）。</li>
             </ol>
             <p id="shareHelpWarn" class="hidden text-sm text-amber-700 leading-relaxed mt-2"></p>
-            <a href="https://line.me/R/" class="inline-flex items-center gap-2 mt-3 text-sm font-semibold px-4 py-2 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white transition">開啟 LINE</a>
+            <div class="flex flex-wrap gap-2 mt-3">
+              <a id="shareLineOpenLink" href="https://line.me/R/" class="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white transition">開啟 LINE</a>
+              <a id="shareLineTextFallback" href="https://line.me/R/share" target="_blank" rel="noopener" class="inline-flex items-center gap-2 text-sm font-semibold px-4 py-2 rounded-xl bg-white border border-emerald-300 text-[#069943] hover:bg-emerald-100 transition">開啟 LINE 打卡分享</a>
+            </div>
             <p class="text-xs text-slate-500 leading-relaxed mt-2">如果按了沒反應，直接回手機主畫面點 LINE 圖示打開也一樣。</p>
           </div>
         </div>
@@ -652,16 +659,33 @@
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
     }
-    $('shareLineBtn').addEventListener('click', async () => {
+    function buildCheckinShareText() {
       const story = stories[activeIndex];
-      const shareText = '我用 StoryEcho 練習朗讀英文故事：' + (story ? (story.title || '') : '') + '\n' + location.href;
+      const title = story ? (story.title || '英文短故事') : '英文短故事';
+      return '【打卡共學堂小習慣】StoryEcho 朗讀打卡\n故事：' + title + '\n練習連結：' + location.href;
+    }
+    function buildLineTextShareUrl(text) {
+      return 'https://line.me/R/share?text=' + encodeURIComponent(text);
+    }
+    $('shareLineTextBtn').addEventListener('click', () => {
+      const shareText = buildCheckinShareText();
+      try { navigator.clipboard.writeText(shareText); } catch (e) {}
+      window.open(buildLineTextShareUrl(shareText), '_blank', 'noopener');
+      showToast('已開啟 LINE，請選擇「打卡共學堂小習慣」群組送出');
+    });
+    $('shareLineBtn').addEventListener('click', async () => {
+      const shareText = buildCheckinShareText();
       if (!recordBlob) { showToast('還沒有錄音'); return; }
       $('shareHelpBox').classList.add('hidden');
+      const fallbackLink = $('shareLineTextFallback');
+      if (fallbackLink) fallbackLink.href = buildLineTextShareUrl(shareText);
+      try { navigator.clipboard.writeText(shareText); } catch (e) {}
       const srcType = baseMime(recordBlob.type);
       const isMp4 = srcType.includes('mp4');
       let file = new File([recordBlob], recordFileName(), { type: srcType || 'audio/webm' });
       let converted = false;
       if (!isMp4) {
+        showToast('正在轉成通用音檔格式…');
         try { const wav = await recordToWavFile(); if (wav) { file = wav; converted = true; } } catch (e) {}
       }
       if (navigator.canShare && navigator.canShare({ files: [file] })) {
@@ -676,12 +700,12 @@
       downloadFile(file);
       const warn = $('shareHelpWarn');
       if (!isMp4 && !converted) {
-        warn.textContent = '提醒：這支手機錄的是 webm 格式，LINE 可能不收。如果用檔案傳不過去，改在 LINE 群組裡直接按麥克風錄一段語音訊息，一樣可以把今天的練習交出去。';
+        warn.textContent = '提醒：這支手機錄的是 webm 格式，LINE 可能不收。如果用檔案傳不過去，改在「打卡共學堂小習慣」群組裡直接按麥克風錄一段語音訊息，一樣可以把今天的練習交出去。';
         warn.classList.remove('hidden');
       } else { warn.classList.add('hidden'); }
       $('shareHelpBox').classList.remove('hidden');
       $('shareHelpBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      showToast('錄音已下載，照下面的步驟傳到 LINE 群組');
+      showToast('錄音已下載，照下面的步驟傳到「打卡共學堂小習慣」');
     });
 
     renderAll();
