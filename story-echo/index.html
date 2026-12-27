@@ -190,7 +190,18 @@
               <span>分享到 LINE</span>
             </button>
           </div>
-          <p class="text-xs text-slate-500 leading-relaxed">按「分享到 LINE」：手機有支援時會跳出分享選單，選 LINE、選「都蘭共學堂小習慣」群組就能把錄音傳過去。如果沒有跳出選單，先按「下載錄音檔」把檔案存下來，再打開 LINE 自己把檔案貼到群組裡。</p>
+          <p class="text-xs text-slate-500 leading-relaxed">按「分享到 LINE」：手機有支援時會跳出分享選單，選 LINE、選「都蘭共學堂小習慣」群組就能把錄音傳過去。有些手機錄的格式 LINE 不收，系統會先自動轉成通用格式再分享；如果還是沒跳出選單，會自動把錄音下載下來，並在下面告訴你怎麼傳。</p>
+          <div id="shareHelpBox" class="hidden rounded-xl bg-emerald-50 border border-emerald-100 p-3.5">
+            <p class="text-sm font-semibold text-slate-700 mb-1.5">照這樣把錄音傳到群組：</p>
+            <ol class="text-sm text-slate-600 leading-relaxed list-decimal pl-5 space-y-1">
+              <li>錄音檔已經自動下載到你的手機了（在「下載」裡面）。</li>
+              <li>按下面的「開啟 LINE」。</li>
+              <li>進「都蘭共學堂小習慣」群組。</li>
+              <li>按輸入框旁邊的 ＋，選「檔案」，選剛下載的錄音檔傳送。</li>
+            </ol>
+            <p id="shareHelpWarn" class="hidden text-sm text-amber-700 leading-relaxed mt-2"></p>
+            <a href="https://line.me/R/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 mt-3 text-sm font-semibold px-4 py-2 rounded-xl bg-[#06C755] hover:bg-[#05b34c] text-white transition">開啟 LINE</a>
+          </div>
         </div>
 
         <p class="text-xs text-slate-400 leading-relaxed">錄音只會存在你自己的手機或電腦裡，不會上傳到任何網站，你不分享就沒有人聽得到。如果是在 LINE 裡面打開這個頁面，錄音功能可能不能用，請改用 Chrome 或 Safari 瀏覽器打開。</p>
@@ -534,6 +545,7 @@
       recordAudio.removeAttribute('src');
       recordPlaybackBox.classList.add('hidden');
       recordPlaybackBox.classList.remove('flex');
+      const shb = $('shareHelpBox'); if (shb) shb.classList.add('hidden');
       recordTimerEl.textContent = '00:00';
       recordTimerEl.classList.add('hidden');
       recordStatusEl.textContent = '還沒有錄音';
@@ -599,24 +611,76 @@
       a.remove();
       showToast('錄音檔已下載');
     });
+    function baseMime(t) { return (t || '').split(';')[0].trim(); }
+    function encodeWav(audioBuffer) {
+      const sampleRate = audioBuffer.sampleRate, len = audioBuffer.length;
+      const ch0 = audioBuffer.getChannelData(0);
+      let samples = ch0;
+      if (audioBuffer.numberOfChannels > 1) {
+        const ch1 = audioBuffer.getChannelData(1);
+        samples = new Float32Array(len);
+        for (let i = 0; i < len; i++) samples[i] = (ch0[i] + ch1[i]) / 2;
+      }
+      const buffer = new ArrayBuffer(44 + len * 2), v = new DataView(buffer);
+      const wstr = (off, str) => { for (let i = 0; i < str.length; i++) v.setUint8(off + i, str.charCodeAt(i)); };
+      wstr(0, 'RIFF'); v.setUint32(4, 36 + len * 2, true); wstr(8, 'WAVE'); wstr(12, 'fmt ');
+      v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+      v.setUint32(24, sampleRate, true); v.setUint32(28, sampleRate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+      wstr(36, 'data'); v.setUint32(40, len * 2, true);
+      for (let i = 0, off = 44; i < len; i++, off += 2) {
+        const x = Math.max(-1, Math.min(1, samples[i]));
+        v.setInt16(off, x < 0 ? x * 0x8000 : x * 0x7FFF, true);
+      }
+      return new Blob([buffer], { type: 'audio/wav' });
+    }
+    async function recordToWavFile() {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC || !recordBlob) return null;
+      const raw = await recordBlob.arrayBuffer();
+      const ctx = new AC();
+      try {
+        const decoded = await ctx.decodeAudioData(raw.slice(0));
+        const wav = encodeWav(decoded);
+        return new File([wav], recordFileName().replace(/\.[^.]+$/, '.wav'), { type: 'audio/wav' });
+      } finally { try { ctx.close(); } catch (e) {} }
+    }
+    function downloadFile(file) {
+      const url = URL.createObjectURL(file);
+      const a = document.createElement('a');
+      a.href = url; a.download = file.name;
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 4000);
+    }
     $('shareLineBtn').addEventListener('click', async () => {
       const story = stories[activeIndex];
       const shareText = '我用 StoryEcho 練習朗讀英文故事：' + (story ? (story.title || '') : '') + '\n' + location.href;
-      if (recordBlob && navigator.canShare) {
-        const file = new File([recordBlob], recordFileName(), { type: recordBlob.type || 'audio/webm' });
-        if (navigator.canShare({ files: [file] })) {
-          try {
-            await navigator.share({ files: [file], text: shareText });
-            return;
-          } catch (e) {
-            if (e && e.name === 'AbortError') return;
-          }
+      if (!recordBlob) { showToast('還沒有錄音'); return; }
+      $('shareHelpBox').classList.add('hidden');
+      const srcType = baseMime(recordBlob.type);
+      const isMp4 = srcType.includes('mp4');
+      let file = new File([recordBlob], recordFileName(), { type: srcType || 'audio/webm' });
+      let converted = false;
+      if (!isMp4) {
+        try { const wav = await recordToWavFile(); if (wav) { file = wav; converted = true; } } catch (e) {}
+      }
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], text: shareText });
+          if (converted) showToast('已自動轉成通用格式再分享');
+          return;
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;
         }
       }
-      // 不支援檔案分享時：用 LINE 分享連結帶頁面網址，並提醒先下載錄音再到 LINE 貼上
-      if (recordBlob) showToast('這支手機不能直接分享錄音檔，請先按「下載錄音檔」，再到 LINE 群組貼上');
-      const lineUrl = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(location.href);
-      window.open(lineUrl, '_blank');
+      downloadFile(file);
+      const warn = $('shareHelpWarn');
+      if (!isMp4 && !converted) {
+        warn.textContent = '提醒：這支手機錄的是 webm 格式，LINE 可能不收。如果用檔案傳不過去，改在 LINE 群組裡直接按麥克風錄一段語音訊息，一樣可以把今天的練習交出去。';
+        warn.classList.remove('hidden');
+      } else { warn.classList.add('hidden'); }
+      $('shareHelpBox').classList.remove('hidden');
+      $('shareHelpBox').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      showToast('錄音已下載，照下面的步驟傳到 LINE 群組');
     });
 
     renderAll();
