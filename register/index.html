@@ -205,67 +205,6 @@
         
         <div class="register-form-panel">
 
-          <!-- 十二月免費企劃與生活小事部落格導引 -->
-          <div class="september-enroll-guide" style="border-left: 4px solid #10B981; background: rgba(16, 185, 129, 0.12); margin-bottom: 0.75rem;">
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-              <span class="guide-tag" style="background: #059669;">🧠 12月免費特別企劃</span>
-              <span style="font-size: 0.85rem; color: #6ee7b7; font-weight: 700;">全免費線上共學 ‧ 每日 07:00 首播</span>
-            </div>
-            <strong style="color: var(--text-primary); font-size: 1.05rem;">欲參加「啟動大腦新迴路：小習慣 × AI × 快樂學英文 × 線上靜心」？</strong>
-            <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.6; margin: 0;">
-              免報名費！每日早上 07:00 於官網《生活小事》部落格、YouTube 與 LINE 同步推播；每晚 20:30 英語共學（2026/12/6 起須事先預約，無預約則不上線）、20:55 線上靜心自由連線參加。
-            </p>
-            <div style="margin-top: 0.45rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-              <a href="../december/index.html" class="btn-guide-link" style="background: #059669;">
-                📘 查看 12 月企劃與 30 天課表 ➡️
-              </a>
-              <a href="../blog/index.html" class="btn-guide-link" style="background: #d97706;">
-                🌿 閱讀《生活小事》官網部落格 ➡️
-              </a>
-              <a href="https://line.me/R/ti/g/vGGfKYgvSw" target="_blank" class="btn-guide-link" style="background: #0284c7;">
-                ✅ 加入 LINE 打卡共學群組 ➡️
-              </a>
-            </div>
-          </div>
-          
-          <!-- 十月活動專屬導引 -->
-          <div class="september-enroll-guide" style="border-left: 4px solid #D97706; background: rgba(217, 119, 6, 0.08);">
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-              <span class="guide-tag" style="background: #D97706;">🔥 10月網路免費實踐</span>
-              <span style="font-size: 0.75rem; color: #FCD34D; font-weight: 600;">30天生命躍遷 ╳ 6大資產盤點</span>
-            </div>
-            <strong style="color: var(--text-primary); font-size: 0.95rem;">欲參與「人生 70 才開始：如何創造財富」10 月活動？</strong>
-            <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; margin: 0;">
-              10月活動提供每日早晨 07:00 YouTube 首播影音、3分鐘極簡練習、LINE 打卡群組與專屬 1 對 1 官方管家！
-              <br><span style="color: #FCD34D;">💡 增設「1對1諮詢付費每小時1000元 (可網路，也可親臨四季八里自然莊園，感受真實的力量)」，可於下方選單選擇預約！</span>
-            </p>
-            <div style="margin-top: 0.25rem;">
-              <a href="../wealth_index/index.html" class="btn-guide-link" style="background: #D97706;">
-                前往十月活動專屬網頁 ➡️
-              </a>
-            </div>
-          </div>
-
-          <!-- 十月民宿實戰營專屬導引 -->
-          <div class="september-enroll-guide" style="border-left: 4px solid #10B981; background: rgba(16, 185, 129, 0.08); margin-top: 0.75rem;">
-            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-              <span class="guide-tag" style="background: #10B981;">🏡 10月實體營隊</span>
-              <span style="font-size: 0.75rem; color: #6EE7B7; font-weight: 600;">10/9-10/11 三天兩夜 ‧ 零風險微型創業支持</span>
-            </div>
-            <strong style="color: var(--text-primary); font-size: 0.95rem;">欲預約「10月從零到民宿經營管理實戰營」？</strong>
-            <p style="font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; margin: 0;">
-              東台灣三大名宿案例剖析、AI 助理一人營運與四季八里水電機具房務實務。建議直接前往專屬 Google 表單（自動同步試算表）完成預約！
-            </p>
-            <div style="margin-top: 0.35rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
-              <a href="../homestay/index.html" class="btn-guide-link" style="background: #059669;">
-                前往實戰營專屬網頁 ➡️
-              </a>
-              <a href="https://docs.google.com/forms/d/e/1FAIpQLSfPKSKU0ThH9_ZTl3ikBDJbkMo9la1p9gdq-ZDJEkGfIbJcig/viewform" target="_blank" class="btn-guide-link btn-homestay-gform-link" style="background: #D97706;">
-                📋 前往專屬 Google 表單報名（連動試算表） ➡️
-              </a>
-            </div>
-          </div>
-
           <form id="enrollmentForm" action="#" method="POST">
             
             <div class="form-group">
@@ -288,17 +227,13 @@
             <div class="form-group">
               <label for="courseSelect">欲選讀的課程或體驗項目 <span class="required">*</span></label>
               <select id="courseSelect" name="course_select" class="form-select" required>
-                <option value="" disabled>請選擇您想預約的課程...</option>
+                <option value="" disabled selected>請選擇您想預約的課程...</option>
                 <optgroup label="💻 AI 與慢活科技">
-                  <option value="12月免費企劃：啟動大腦新迴路（小習慣×AI×快樂學英文×線上靜心）" selected>🧠 【12月免費企劃】啟動大腦新迴路：小習慣 × AI × 快樂學英文 × 線上靜心</option>
-                  <option value="英語會話微練習 App (70歲學英文)">英語會話微練習 App (阿鐘 ‧ 70歲自學免費工具)</option>
-                  <option value="人生70才開始：如何創造財富">人生 70 才開始：如何創造財富 (10月30天實踐)</option>
-                  <option value="人生70才開始:如何創造財富1對1諮詢">人生70才開始:如何創造財富1對1諮詢 (每小時 $1,000 ‧ 網路/莊園)</option>
-                  <option value="一人開創的理想生活：從零到民宿經營管理實戰營">一人開創的理想生活：從零到民宿經營管理實戰營 (10/9-10/11 實體營隊)</option>
-                  <option value="用 AI 翻轉人生">用 AI 翻轉人生 (阿中)</option>
+                                    <option value="英語會話微練習 App (70歲學英文)">英語會話微練習 App (阿鐘 ‧ 70歲自學免費工具)</option>
+                                    <option value="人生70才開始:如何創造財富1對1諮詢">人生70才開始:如何創造財富1對1諮詢 (每小時 $1,000 ‧ 網路/莊園)</option>
+                                    <option value="用 AI 翻轉人生">用 AI 翻轉人生 (阿中)</option>
                   <option value="哈爸 AI 慢活共創營">哈爸 AI 慢活共創營 (哈爸 ╳ 在地助教群)</option>
-                  <option value="用 AI 翻轉人生九月活動">用 AI 翻轉人生九月活動 (已圓滿結業成果)</option>
-                </optgroup>
+                                  </optgroup>
                 <optgroup label="🌱 生態與山海實作">
                   <option value="綠光食物森林學校">綠光食物森林學校 (施炳霖)</option>
                   <option value="都蘭山定點觀察">都蘭山定點觀察 (每月首週日 ‧ 施炳霖 / 荒野台東)</option>
@@ -366,6 +301,7 @@
         </div>
 
       </div>
+      <p style="text-align: center; margin-top: 1.5rem; font-size: 0.95rem; color: var(--text-secondary); line-height: 1.7;">📲 聯絡我們：LINE 官方帳號「都蘭共學堂小習慣」<a href="https://line.me/R/ti/p/@050qooge" target="_blank" style="color: #06C755; font-weight: bold; text-decoration: none;">@050qooge</a> ｜ 📞 電話：<a href="tel:0908853322" style="color: var(--text-primary); font-weight: bold; text-decoration: none;">0908-853322</a></p>
     </div>
   </section>
 <!-- Submission Success Modal -->
@@ -377,18 +313,12 @@
       <div class="modal-summary glass-card" id="modalSummary" style="text-align: left; margin: 1.25rem 0; font-size: 0.9rem; line-height: 1.6;">
         <!-- Will be filled by JS -->
       </div>
-      <div id="emailActivationNotice" style="display: none; background: rgba(245, 158, 11, 0.15); border: 1.5px solid #F59E0B; color: #FCD34D; padding: 0.75rem; border-radius: 0.75rem; font-size: 0.82rem; margin-bottom: 0.75rem; text-align: left; line-height: 1.5;">
-        ⚠️ <strong>初次啟用提醒：</strong>系統已向您的 Gmail（<code>jimchenlichung@gmail.com</code>）寄發 FormSubmit 啟用信，請至 Gmail 收件匣或垃圾郵件匣點擊 <strong>「Activate Form」</strong>，往後每筆報名即可正常自動入信！
-      </div>
       <div style="display: flex; flex-direction: column; gap: 0.65rem; margin-top: 1rem;">
         <button type="button" id="btnCopyBookingText" class="btn btn-primary" style="background: linear-gradient(135deg, #10B981, #059669); border: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; font-weight: bold; cursor: pointer;">
           📋 一鍵複製完整預約資料
         </button>
-        <a id="btnHomeLineCoachNotify" href="https://line.me/ti/p/~0908853322" target="_blank" class="btn btn-primary" style="background: #06C755; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; font-weight: bold;">
-          📲 加阿中教練 LINE（ID: 0908853322）直接洽詢
-        </a>
-        <a id="btnEmailDirectFallback" href="mailto:jimchenlichung@gmail.com" class="btn btn-secondary" style="border: 1.5px solid #3B82F6; color: #60A5FA; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; font-weight: bold; background: rgba(59,130,246,0.08);">
-          ✉️ 透過 Email 直接寄送預約單給主辦人
+        <a id="btnHomeLineCoachNotify" href="https://line.me/R/ti/p/@050qooge" target="_blank" class="btn btn-primary" style="background: #06C755; border: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; font-weight: bold;">
+          📲 加 LINE 官方帳號「都蘭共學堂小習慣」（@050qooge）直接洽詢
         </a>
         <a href="tel:0908853322" class="btn btn-secondary" style="border: 1.5px solid #F59E0B; color: #FCD34D; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; text-decoration: none; font-weight: bold; background: rgba(245,158,11,0.08);">
           📞 電話直接聯繫阿中教練：0908-853322
