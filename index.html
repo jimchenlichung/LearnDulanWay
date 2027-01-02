@@ -21,6 +21,26 @@
   
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css?v=20261201_3layer">
+  <!-- 首頁主線區塊樣式（沿用 style.css 的 CSS 變數與字體） -->
+  <style>
+    .story-lead-section { padding: 8.5rem 0 0.5rem; position: relative; z-index: 2; }
+    .story-lead-card {
+      padding: 2.5rem 2rem; text-align: center; border-radius: 20px;
+    }
+    .story-lead-quote {
+      font-family: 'Noto Serif TC', serif; font-weight: 700;
+      font-size: 1.7rem; line-height: 1.6; color: var(--text-primary);
+      margin: 1.2rem auto 1rem; max-width: 40rem;
+    }
+    .story-lead-intro {
+      color: var(--text-secondary); font-size: 1rem; line-height: 1.9;
+      max-width: 42rem; margin: 0 auto 1.6rem;
+    }
+    @media (max-width: 768px) {
+      .story-lead-card { padding: 2rem 1.25rem; }
+      .story-lead-quote { font-size: 1.35rem; }
+    }
+  </style>
 </head>
 <body>
 
@@ -56,6 +76,18 @@
       </div>
     </div>
   </header>
+
+  <!-- 0. 主線區塊：我在都蘭的日子（官網改版第二步，置於首頁最上方、第一張卡之前） -->
+  <section class="story-lead-section" id="my-dulan-days">
+    <div class="container">
+      <div class="story-lead-card glass-card">
+        <span class="badge">🌿 我在都蘭的日子</span>
+        <p class="story-lead-quote">「在這裡，親近水一直是生活的一部分。」</p>
+        <p class="story-lead-intro">都蘭村，前面有太平洋，後面有都蘭山。我在這裡租了地，實驗秀明自然農法——曾經是名副其實的酒鬼，後來接受戒酒，用小習慣一點一滴、一步一步站穩；2026 年，AI 代理人的出現，驗證了「一人公司」的雛形，都蘭共學堂正朝這個方向往前走。</p>
+        <a href="/dulan-days/" class="btn btn-primary">📖 讀他的故事</a>
+      </div>
+    </div>
+  </section>
 
   <!-- 1. Hero Section (精簡主視覺區) -->
   <section class="hero-section" id="hero">
